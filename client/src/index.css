@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all;
+  }
+
+  .textarea-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-y;
+  }
+}
+
+/* Markdown content styling */
+.markdown-content h1 { @apply text-2xl font-bold mt-6 mb-3; }
+.markdown-content h2 { @apply text-xl font-bold mt-5 mb-2; }
+.markdown-content h3 { @apply text-lg font-semibold mt-4 mb-2; }
+.markdown-content p { @apply my-2 leading-relaxed; }
+.markdown-content ul { @apply list-disc pl-6 my-2; }
+.markdown-content ol { @apply list-decimal pl-6 my-2; }
+.markdown-content li { @apply my-1; }
+.markdown-content code { @apply bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono; }
+.markdown-content pre { @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-3; }
+.markdown-content pre code { @apply bg-transparent p-0; }
+.markdown-content blockquote { @apply border-l-4 border-primary-400 pl-4 italic my-3 text-gray-600; }
+.markdown-content table { @apply w-full border-collapse my-3; }
+.markdown-content th { @apply border border-gray-300 px-3 py-2 bg-gray-50 font-semibold text-left; }
+.markdown-content td { @apply border border-gray-300 px-3 py-2; }

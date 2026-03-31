@@ -1,0 +1,71 @@
+const axios = require('axios');
+const xml2js = require('xml2js');
+const config = require('../../config');
+const logger = require('../../utils/logger');
+
+async function searchPapers(query, maxResults = 10, start = 0, options = {}) {
+  try {
+    let searchQuery = `all:${query}`;
+
+    if (options.dateFrom || options.dateTo) {
+      const from = options.dateFrom
+        ? options.dateFrom.replace(/-/g, '') + '0000'
+        : '190001010000';
+      const to = options.dateTo
+        ? options.dateTo.replace(/-/g, '') + '2359'
+        : '209912312359';
+      searchQuery += `+AND+submittedDate:[${from}+TO+${to}]`;
+    }
+
+    const params = {
+      search_query: searchQuery,
+      start,
+      max_results: maxResults,
+      sortBy: 'submittedDate',
+      sortOrder: 'descending',
+    };
+
+    const response = await axios.get(config.arxiv.apiUrl, { params });
+    const parsed = await xml2js.parseStringPromise(response.data, {
+      explicitArray: false,
+    });
+
+    const feed = parsed.feed;
+    if (!feed.entry) {
+      return [];
+    }
+
+    const entries = Array.isArray(feed.entry) ? feed.entry : [feed.entry];
+
+    return entries.map((entry) => {
+      const authors = Array.isArray(entry.author)
+        ? entry.author.map((a) => a.name)
+        : [entry.author.name];
+
+      const categories = Array.isArray(entry.category)
+        ? entry.category.map((c) => c.$.term)
+        : [entry.category.$.term];
+
+      const pdfLink = Array.isArray(entry.link)
+        ? entry.link.find((l) => l.$.title === 'pdf')?.$.href
+        : null;
+
+      return {
+        title: entry.title.replace(/\s+/g, ' ').trim(),
+        authors,
+        abstract: entry.summary.replace(/\s+/g, ' ').trim(),
+        published: entry.published,
+        updated: entry.updated,
+        categories,
+        arxivId: entry.id.split('/abs/').pop(),
+        pdfUrl: pdfLink || '',
+        source: 'arxiv',
+      };
+    });
+  } catch (err) {
+    logger.error('Arxiv search failed', err);
+    throw new Error(`Arxiv 搜索失败: ${err.message}`);
+  }
+}
+
+module.exports = { searchPapers };

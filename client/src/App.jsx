@@ -1,0 +1,72 @@
+import { Routes, Route, NavLink } from 'react-router-dom';
+import {
+  Search,
+  Lightbulb,
+  Database,
+  BookCheck,
+  GraduationCap,
+} from 'lucide-react';
+import ResearchPage from './pages/ResearchPage';
+import InnovationPage from './pages/InnovationPage';
+import RagPage from './pages/RagPage';
+import ReferencePage from './pages/ReferencePage';
+
+const navItems = [
+  { to: '/', icon: Search, label: '文献调研' },
+  { to: '/innovation', icon: Lightbulb, label: '创新点分析' },
+  { to: '/rag', icon: Database, label: '知识库问答' },
+  { to: '/reference', icon: BookCheck, label: '参考文献确认' },
+];
+
+export default function App() {
+  return (
+    <div className="flex h-screen">
+      {/* Sidebar */}
+      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
+        <div className="p-5 border-b border-gray-200">
+          <div className="flex items-center gap-2">
+            <GraduationCap className="w-7 h-7 text-primary-600" />
+            <h1 className="text-lg font-bold text-gray-900">AI 学术助手</h1>
+          </div>
+          <p className="text-xs text-gray-500 mt-1">
+            文献检索 · 创新分析 · 智能问答
+          </p>
+        </div>
+
+        <nav className="flex-1 p-3 space-y-1">
+          {navItems.map(({ to, icon: Icon, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={to === '/'}
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-primary-50 text-primary-700'
+                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                }`
+              }
+            >
+              <Icon className="w-5 h-5" />
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="p-4 border-t border-gray-200 text-xs text-gray-400">
+          Academic Helper v1.0
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 overflow-y-auto bg-gray-50">
+        <Routes>
+          <Route path="/" element={<ResearchPage />} />
+          <Route path="/innovation" element={<InnovationPage />} />
+          <Route path="/rag" element={<RagPage />} />
+          <Route path="/reference" element={<ReferencePage />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
