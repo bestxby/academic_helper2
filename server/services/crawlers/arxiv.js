@@ -25,7 +25,23 @@ async function searchPapers(query, maxResults = 10, start = 0, options = {}) {
       sortOrder: 'descending',
     };
 
-    const response = await axios.get(config.arxiv.apiUrl, { params });
+    // Retry with exponential backoff for rate limiting (429)
+    let response;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        response = await axios.get(config.arxiv.apiUrl, { params });
+        break;
+      } catch (reqErr) {
+        if (reqErr.response?.status === 429 && attempt < 2) {
+          const wait = (attempt + 1) * 3000;
+          logger.warn(`Arxiv rate limited (429), retrying in ${wait / 1000}s...`);
+          await new Promise((r) => setTimeout(r, wait));
+        } else {
+          throw reqErr;
+        }
+      }
+    }
+
     const parsed = await xml2js.parseStringPromise(response.data, {
       explicitArray: false,
     });

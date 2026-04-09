@@ -40,11 +40,13 @@ const crawlRoutes = require('./routes/crawl');
 const innovationRoutes = require('./routes/innovation');
 const ragRoutes = require('./routes/rag');
 const referenceRoutes = require('./routes/reference');
+const paperWritingRoutes = require('./routes/paper-writing');
 
 app.use('/api/crawl', crawlRoutes);
 app.use('/api/innovation', innovationRoutes);
 app.use('/api/rag', ragRoutes);
 app.use('/api/reference', referenceRoutes);
+app.use('/api/paper-writing', paperWritingRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

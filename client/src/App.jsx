@@ -5,15 +5,18 @@ import {
   Database,
   BookCheck,
   GraduationCap,
+  FileEdit,
 } from 'lucide-react';
 import ResearchPage from './pages/ResearchPage';
 import InnovationPage from './pages/InnovationPage';
 import RagPage from './pages/RagPage';
 import ReferencePage from './pages/ReferencePage';
+import PaperWritingPage from './pages/PaperWritingPage';
 
 const navItems = [
   { to: '/', icon: Search, label: '文献调研' },
   { to: '/innovation', icon: Lightbulb, label: '创新点分析' },
+  { to: '/paper-writing', icon: FileEdit, label: '论文写作' },
   { to: '/rag', icon: Database, label: '知识库问答' },
   { to: '/reference', icon: BookCheck, label: '参考文献确认' },
 ];
@@ -65,6 +68,7 @@ export default function App() {
           <Route path="/innovation" element={<InnovationPage />} />
           <Route path="/rag" element={<RagPage />} />
           <Route path="/reference" element={<ReferencePage />} />
+          <Route path="/paper-writing" element={<PaperWritingPage />} />
         </Routes>
       </main>
     </div>

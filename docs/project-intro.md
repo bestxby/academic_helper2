@@ -2,7 +2,7 @@
 
 ## 项目简介
 
-基于 Node.js 的网页端 AI 学术助手，提供文献调研、创新点分析、知识库问答、参考文献确认四大核心功能。
+基于 Node.js 的网页端 AI 学术助手，提供文献调研、创新点分析、论文写作（写作助手/论文评审/写作润色）、知识库问答、参考文献确认五大核心功能。集成了 academic-research-skills 和 research-writing-skill 两套专业学术 Skill 体系。
 
 ## 技术栈
 
@@ -26,17 +26,23 @@ academic_helper/
 ├── docs/
 │   └── project-intro.md      # 本文档
 ├── skills/                   # Prompt 模板（md 格式）
-│   ├── research-report.md    # 调研报告生成
-│   ├── precise-research.md   # 精确调研报告
-│   ├── innovation-points.md  # 创新点分析
+│   ├── research-report.md    # 调研报告生成（融合 deep-research 方法论）
+│   ├── precise-research.md   # 精确调研报告（融合 FINER + CER 论证链）
+│   ├── innovation-points.md  # 创新点分析（融合 argument_builder 框架）
+│   ├── paper-writing-guide.md # 论文写作助手
+│   ├── paper-review-guide.md  # 论文评审
+│   ├── writing-polish-guide.md # 写作润色/去AI化
 │   ├── rag-qa.md             # RAG 问答
-│   └── reference-check.md    # 参考文献确认
+│   ├── reference-check.md    # 参考文献确认
+│   ├── academic-research-skills-main/  # 学术研究 Skill 体系（完整保留）
+│   └── research-writing-skill-main/    # 科研写作 Skill 体系（完整保留）
 ├── server/                   # Express 后端
 │   ├── index.js              # 服务入口
 │   ├── config/index.js       # 统一配置
 │   ├── routes/               # API 路由
 │   │   ├── crawl.js          # /api/crawl/*
 │   │   ├── innovation.js     # /api/innovation/*
+│   │   ├── paper-writing.js  # /api/paper-writing/*
 │   │   ├── rag.js            # /api/rag/*
 │   │   └── reference.js      # /api/reference/*
 │   ├── services/             # 业务逻辑
@@ -49,6 +55,7 @@ academic_helper/
 │   │   ├── pdf-parser.js     # PDF 解析 + 分块
 │   │   ├── vector-db.js      # LanceDB 向量数据库
 │   │   ├── innovation.js     # 创新点分析
+│   │   ├── paper-writing.js  # 论文写作服务（写作助手/评审/润色）
 │   │   └── reference-checker.js  # 参考文献校验
 │   ├── utils/
 │   │   ├── logger.js         # Winston 日志
@@ -60,7 +67,7 @@ academic_helper/
 │   ├── vite.config.js
 │   ├── src/
 │   │   ├── App.jsx           # 路由 + 侧边栏布局
-│   │   ├── pages/            # 四个功能页面
+│   │   ├── pages/            # 五个功能页面
 │   │   ├── components/       # 通用组件
 │   │   ├── utils/download.js # Markdown/文本下载工具
 │   │   └── services/api.js   # 前端 API 封装
@@ -81,18 +88,24 @@ academic_helper/
 ### 2. 创新点分析 (`/api/innovation`)
 - 上传参考文献 PDF → 提取文本 → LLM 分析创新方向
 - 从方法、应用、理论、数据四个维度给出建议
+- 融合 Claim-Evidence-Reasoning 论证链分析
 
-### 3. 知识库问答 (`/api/rag`)
+### 3. 论文写作 (`/api/paper-writing`)
+**写作助手**：输入论文类型/学科/题目/研究方法 → 生成论文大纲、章节写作建议、论证框架、去AI化要点
+**论文评审**：上传论文 PDF → 5维度量化评分(0-100) + 逐节审查 + 修改路线图
+**写作润色**：粘贴文本 → AI痕迹检测 + 学术润色 + 修改对照表
+
+### 4. 知识库问答 (`/api/rag`)
 - **建库**：上传 PDF → 文本分块 → Embedding → 存入 LanceDB
 - **问答**：用户提问 → 向量检索 Top-K → LLM 基于检索结果回答
 - 支持多知识库集合管理
 
-### 4. 参考文献确认 (`/api/reference`)
+### 5. 参考文献确认 (`/api/reference`)
 - 手动输入或从 PDF 自动提取参考文献
 - 通过 Google Scholar 镜像站 (scholar.lanfanshu.cn) 逐条验证
 - 返回验证状态 + 标准引用格式（GB/T 7714、BibTeX）
 
-### 5. 通用功能
+### 6. 通用功能
 - **下载功能**：所有生成的调研报告、创新点分析、知识库回答、参考文献验证结果均可下载为 Markdown/文本文件
 - **局域网访问**：服务器绑定 `0.0.0.0`，同一局域网内的设备可通过 IP 地址访问
 
@@ -118,6 +131,9 @@ npm run dev
 | POST | `/api/crawl/report` | 生成调研报告（支持时间范围） |
 | POST | `/api/crawl/precise-report` | 精确调研报告 |
 | POST | `/api/innovation/analyze` | 创新点分析（上传 PDF） |
+| POST | `/api/paper-writing/plan` | 论文写作规划 |
+| POST | `/api/paper-writing/review` | 论文评审（上传 PDF） |
+| POST | `/api/paper-writing/polish` | 写作润色/去AI化 |
 | POST | `/api/rag/upload` | 上传文档到知识库 |
 | POST | `/api/rag/ask` | 知识库问答 |
 | GET | `/api/rag/collections` | 列出知识库集合 |
@@ -134,3 +150,28 @@ npm run dev
   - 新增精确调研模式（关键词 + 应用场景 + 研究目标）
   - 所有生成内容支持下载为文件
   - 支持局域网访问（HOST=0.0.0.0）
+- **v1.2.0** (2026-03-31)：
+  - 集成 academic-research-skills-main，强化文献调研和创新点分析的方法论
+  - 集成 research-writing-skill-main，新增「论文写作」模块（写作助手/论文评审/写作润色）
+  - 文献调研报告融入 Deep Research 6阶段方法论（研究问题界定、来源可信度评估、Gap Analysis）
+  - 创新点分析融入 Claim-Evidence-Reasoning 论证链框架
+  - 论文写作助手支持 7 种论文类型 × 18 个学科领域
+  - 论文评审支持 5 维度量化评分（原创性/方法/证据/论证/写作）
+  - 写作润色支持去AI化检测（25个AI高频词 + 结构模式检测）
+
+## Skill 体系说明
+
+本项目集成了两套专业学术 Skill：
+
+### academic-research-skills-main
+- **deep-research**：13-agent 深度研究流程，用于强化调研报告质量
+- **academic-paper**：12-agent 论文写作流程，提供论证构建（CER）、结构设计等方法论
+- **academic-paper-reviewer**：7-agent 多视角评审，提供量化评分框架
+- 原始文件完整保留在 `skills/academic-research-skills-main/`
+
+### research-writing-skill-main
+- **brainstorming-research**：7轮对话式头脑风暴
+- **writing-core**：去AI化写作规范
+- **peer-review**：投稿前自审检查
+- **writing-humanities/medical/law**：学科专业化写作模块
+- 原始文件完整保留在 `skills/research-writing-skill-main/`

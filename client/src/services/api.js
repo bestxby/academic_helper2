@@ -94,5 +94,35 @@ export const referenceApi = {
   },
 };
 
+// 论文写作
+export const paperWritingApi = {
+  generatePlan: (params) =>
+    request('/paper-writing/plan', {
+      method: 'POST',
+      body: JSON.stringify(params),
+    }),
+
+  generatePaper: (params) =>
+    request('/paper-writing/generate', {
+      method: 'POST',
+      body: JSON.stringify(params),
+    }),
+
+  reviewPaper: (files) => {
+    const formData = new FormData();
+    files.forEach((file) => formData.append('files', file));
+    return request('/paper-writing/review', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+
+  polishWriting: (text, polishType) =>
+    request('/paper-writing/polish', {
+      method: 'POST',
+      body: JSON.stringify({ text, polishType }),
+    }),
+};
+
 // 健康检查
 export const healthCheck = () => request('/health');
