@@ -40,3 +40,5 @@
 还有什么需要确认的吗
 
 #######################################################################################################################
+现在的工程文档在docs\project-intro.md，在实现功能时没有完全按照skill运行，修改代码使得完全使用
+skills\academic-research-skills-main和skills\research-writing-skill-main

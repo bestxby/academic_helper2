@@ -2,7 +2,7 @@
 
 ## 项目简介
 
-基于 Node.js 的网页端 AI 学术助手，提供文献调研、创新点分析、论文写作（写作助手/论文评审/写作润色）、知识库问答、参考文献确认五大核心功能。集成了 academic-research-skills 和 research-writing-skill 两套专业学术 Skill 体系。
+基于 Node.js 的网页端 AI 学术助手，提供文献调研、创新点分析、论文写作（写作助手/论文评审/写作润色）、知识库问答、参考文献确认、论文先修罗盘六大核心功能。集成了 academic-research-skills 和 research-writing-skill 两套专业学术 Skill 体系。
 
 ## 技术栈
 
@@ -35,13 +35,15 @@ academic_helper/
 │   ├── rag-qa.md             # RAG 问答
 │   ├── reference-check.md    # 参考文献确认
 │   ├── academic-research-skills-main/  # 学术研究 Skill 体系（完整保留）
-│   └── research-writing-skill-main/    # 科研写作 Skill 体系（完整保留）
+│   ├── research-writing-skill-main/    # 科研写作 Skill 体系（完整保留）
+│   └── paper-compass/        # 论文先修罗盘 Skill（完整保留）
 ├── server/                   # Express 后端
 │   ├── index.js              # 服务入口
 │   ├── config/index.js       # 统一配置
 │   ├── routes/               # API 路由
 │   │   ├── crawl.js          # /api/crawl/*
-│   │   ├── innovation.js     # /api/innovation/*
+│   │   ├── innovation.js     # /api/innovation/* (创新点分析)
+│   │   ├── paper-compass.js  # /api/paper-compass/* (论文先修罗盘)
 │   │   ├── paper-writing.js  # /api/paper-writing/*
 │   │   ├── rag.js            # /api/rag/*
 │   │   └── reference.js      # /api/reference/*
@@ -56,6 +58,7 @@ academic_helper/
 │   │   ├── vector-db.js      # LanceDB 向量数据库
 │   │   ├── innovation.js     # 创新点分析
 │   │   ├── paper-writing.js  # 论文写作服务（写作助手/评审/润色）
+│   │   ├── paper-compass.js  # 论文先修罗盘
 │   │   └── reference-checker.js  # 参考文献校验
 │   ├── utils/
 │   │   ├── logger.js         # Winston 日志
@@ -85,10 +88,17 @@ academic_helper/
 - **报告生成**：检索结果经 LLM 生成结构化调研报告
 - **精确调研**：提供关键词 + 应用场景 + 研究目标，每源仅检索 5 篇高相关论文生成深度报告
 
-### 2. 创新点分析 (`/api/innovation`)
+### 2. 论文分析 (`/api/paper-analysis`)
+#### 创新点分析
 - 上传参考文献 PDF → 提取文本 → LLM 分析创新方向
 - 从方法、应用、理论、数据四个维度给出建议
 - 融合 Claim-Evidence-Reasoning 论证链分析
+
+#### 论文先修罗盘
+- 输入 arXiv ID/链接 或上传 PDF，生成论文阅读前的先修知识路径
+- 自动识别论文的核心概念、方法和实验细节
+- 支持用户 memory.md 个性化（标记已掌握/熟悉/基础/未知概念）
+- 输出包含：必学先修知识、桥接知识、学习资源推荐、30分钟快速起步
 
 ### 3. 论文写作 (`/api/paper-writing`)
 **写作助手**：输入论文类型/学科/题目/研究方法 → 生成论文大纲、章节写作建议、论证框架、去AI化要点
@@ -105,7 +115,14 @@ academic_helper/
 - 通过 Google Scholar 镜像站 (scholar.lanfanshu.cn) 逐条验证
 - 返回验证状态 + 标准引用格式（GB/T 7714、BibTeX）
 
-### 6. 通用功能
+### 6. 论文先修罗盘 (`/api/paper-compass`)
+- 输入 arXiv ID/链接/PDF，生成论文阅读前的先修知识路径
+- 自动识别论文的核心概念、方法和实验细节
+- 提供按依赖排序的学习顺序（基础→桥接→论文特有）
+- 支持用户 memory.md 个性化（标记已掌握/熟悉/基础/未知概念）
+- 输出包含：必学先修知识、桥接知识、学习资源推荐、30分钟快速起步
+
+### 7. 通用功能
 - **下载功能**：所有生成的调研报告、创新点分析、知识库回答、参考文献验证结果均可下载为 Markdown/文本文件
 - **局域网访问**：服务器绑定 `0.0.0.0`，同一局域网内的设备可通过 IP 地址访问
 
@@ -131,6 +148,7 @@ npm run dev
 | POST | `/api/crawl/report` | 生成调研报告（支持时间范围） |
 | POST | `/api/crawl/precise-report` | 精确调研报告 |
 | POST | `/api/innovation/analyze` | 创新点分析（上传 PDF） |
+| POST | `/api/paper-compass/analyze` | 论文先修罗盘（arXiv ID/链接/PDF） |
 | POST | `/api/paper-writing/plan` | 论文写作规划 |
 | POST | `/api/paper-writing/review` | 论文评审（上传 PDF） |
 | POST | `/api/paper-writing/polish` | 写作润色/去AI化 |
@@ -140,6 +158,7 @@ npm run dev
 | DELETE | `/api/rag/collections/:name` | 删除知识库集合 |
 | POST | `/api/reference/check` | 验证参考文献列表 |
 | POST | `/api/reference/check-pdf` | 从 PDF 提取并验证参考文献 |
+| POST | `/api/paper-compass/analyze` | 生成论文先修罗盘 |
 | GET | `/api/health` | 健康检查 |
 
 ## 更新日志
@@ -158,6 +177,11 @@ npm run dev
   - 论文写作助手支持 7 种论文类型 × 18 个学科领域
   - 论文评审支持 5 维度量化评分（原创性/方法/证据/论证/写作）
   - 写作润色支持去AI化检测（25个AI高频词 + 结构模式检测）
+- **v1.3.0** (2026-04-13)：
+  - 新增论文先修罗盘功能（paper-compass）
+  - 输入 arXiv ID/链接/PDF，自动生成先修知识学习路径
+  - 支持用户 memory.md 个性化定制学习路径
+  - 支持中英文输出
 
 ## Skill 体系说明
 
@@ -175,3 +199,10 @@ npm run dev
 - **peer-review**：投稿前自审检查
 - **writing-humanities/medical/law**：学科专业化写作模块
 - 原始文件完整保留在 `skills/research-writing-skill-main/`
+
+### paper-compass
+- **user_invocable**: true，可作为斜杠命令直接调用
+- **输入**：arXiv ID/链接/本地 PDF
+- **输出**：先修知识学习路径报告
+- **特色**：证据锚点、难度星级、memory.md 个性化、多源资源推荐
+- 原始文件完整保留在 `skills/paper-compass/`

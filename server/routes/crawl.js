@@ -1,13 +1,26 @@
+/**
+ * Crawl Routes - Paper search and report generation
+ *
+ * Refactored to use deep-research skill:
+ * - /search - parallel paper search (unchanged)
+ * - /report - deep-research full mode
+ * - /precise-report - deep-research quick mode
+ */
+
 const express = require('express');
 const router = express.Router();
+const path = require('path');
 const arxiv = require('../services/crawlers/arxiv');
 const googleScholar = require('../services/crawlers/google-scholar');
 const ieee = require('../services/crawlers/ieee');
-const { chat } = require('../services/llm');
-const { loadPrompt } = require('../utils/prompt-loader');
+const { jobManager } = require('../services/skill-orchestrator');
+const config = require('../config');
 const logger = require('../utils/logger');
 
-// 搜索论文（多源）
+// Skill paths
+const DEEP_RESEARCH_SKILL = path.join(config.paths.skills, 'academic-research-skills-main', 'deep-research');
+
+// Search papers (多源)
 router.post('/search', async (req, res) => {
   try {
     const { query, sources = ['arxiv'], maxResults = 10, dateFrom, dateTo } = req.body;
@@ -50,7 +63,7 @@ router.post('/search', async (req, res) => {
   }
 });
 
-// 生成调研报告
+// Generate research report using deep-research skill
 router.post('/report', async (req, res) => {
   try {
     const { query, sources = ['arxiv'], maxResults = 10, dateFrom, dateTo } = req.body;
@@ -61,7 +74,7 @@ router.post('/report', async (req, res) => {
 
     const dateOpts = { dateFrom, dateTo };
 
-    // 1. 搜索论文
+    // 1. Search papers (parallel)
     const allPapers = [];
     const errors = {};
 
@@ -94,7 +107,7 @@ router.post('/report', async (req, res) => {
       });
     }
 
-    // 2. 格式化论文信息
+    // 2. Format papers for deep-research
     const papersText = allPapers
       .map(
         (p, i) =>
@@ -102,23 +115,54 @@ router.post('/report', async (req, res) => {
       )
       .join('\n\n');
 
-    // 3. 生成报告
-    const systemPrompt = loadPrompt('research-report');
-    const messages = [
-      { role: 'system', content: systemPrompt },
-      {
-        role: 'user',
-        content: `研究方向: ${query}\n\n以下是检索到的 ${allPapers.length} 篇论文信息:\n\n${papersText}`,
-      },
-    ];
+    const userMessage = [
+      `# 深度研究请求`,
+      ``,
+      `## 研究主题`,
+      query,
+      ``,
+      `## 已检索到的论文 (${allPapers.length} 篇)`,
+      ``,
+      papersText,
+      ``,
+      `请基于以上论文，进行深度研究，生成结构化的调研报告。`
+    ].join('\n');
 
-    const report = await chat(messages, { temperature: 0.7 });
+    // Create job for async execution
+    const jobId = jobManager.createJob({
+      type: 'research-report',
+      skillPath: DEEP_RESEARCH_SKILL,
+      userMessage,
+      mode: 'full',
+      options: {
+        temperature: 0.7,
+        maxTokens: 8192,
+        maxRevisionLoops: 1
+      },
+      context: {
+        papers: allPapers,
+        query
+      }
+    });
+
+    // Start job
+    const result = await jobManager.startJob(jobId);
+
+    if (!result.success) {
+      return res.status(500).json({
+        error: result.error || '调研报告生成失败',
+        errors
+      });
+    }
 
     res.json({
-      report,
+      jobId,
+      report: result.finalOutput,
       papersCount: allPapers.length,
       papers: allPapers,
+      artifacts: Object.fromEntries(result.artifacts || new Map()),
       errors,
+      status: result.completed ? 'completed' : 'paused'
     });
   } catch (err) {
     logger.error('Report generation error', err);
@@ -126,7 +170,7 @@ router.post('/report', async (req, res) => {
   }
 });
 
-// 精确调研报告
+// Precise research report using deep-research quick mode
 router.post('/precise-report', async (req, res) => {
   try {
     const {
@@ -147,7 +191,7 @@ router.post('/precise-report', async (req, res) => {
       ? `${query} ${scenario}`
       : query;
 
-    // 少而精：每源仅取 5 篇
+    //少而精：每源仅取 5 篇
     const maxResults = 5;
     const allPapers = [];
     const errors = {};
@@ -178,6 +222,7 @@ router.post('/precise-report', async (req, res) => {
       return res.status(404).json({ error: '未找到相关论文', errors });
     }
 
+    // Format papers
     const papersText = allPapers
       .map(
         (p, i) =>
@@ -185,22 +230,61 @@ router.post('/precise-report', async (req, res) => {
       )
       .join('\n\n');
 
-    const systemPrompt = loadPrompt('precise-research');
-    const messages = [
-      { role: 'system', content: systemPrompt },
-      {
-        role: 'user',
-        content: `关键词: ${query}\n应用场景: ${scenario || '未指定'}\n研究目标: ${goal || '未指定'}\n\n以下是检索到的 ${allPapers.length} 篇高相关论文:\n\n${papersText}`,
-      },
-    ];
+    const userMessage = [
+      `# 精确调研请求`,
+      ``,
+      `## 关键词`,
+      query,
+      ``,
+      `## 应用场景`,
+      scenario || '未指定',
+      ``,
+      `## 研究目标`,
+      goal || '未指定',
+      ``,
+      `## 已检索到的高相关论文 (${allPapers.length} 篇)`,
+      ``,
+      papersText,
+      ``,
+      `请针对上述应用场景和研究目标，对这 ${allPapers.length} 篇论文进行深度分析，生成精确调研报告。`
+    ].join('\n');
 
-    const report = await chat(messages, { temperature: 0.7 });
+    // Create job
+    const jobId = jobManager.createJob({
+      type: 'precise-report',
+      skillPath: DEEP_RESEARCH_SKILL,
+      userMessage,
+      mode: 'quick',
+      options: {
+        temperature: 0.7,
+        maxTokens: 4096,
+        maxRevisionLoops: 1
+      },
+      context: {
+        papers: allPapers,
+        query,
+        scenario,
+        goal
+      }
+    });
+
+    const result = await jobManager.startJob(jobId);
+
+    if (!result.success) {
+      return res.status(500).json({
+        error: result.error || '精确调研报告生成失败',
+        errors
+      });
+    }
 
     res.json({
-      report,
+      jobId,
+      report: result.finalOutput,
       papersCount: allPapers.length,
       papers: allPapers,
+      artifacts: Object.fromEntries(result.artifacts || new Map()),
       errors,
+      status: result.completed ? 'completed' : 'paused'
     });
   } catch (err) {
     logger.error('Precise report generation error', err);

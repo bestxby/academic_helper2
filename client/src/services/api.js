@@ -10,7 +10,15 @@ async function request(url, options = {}) {
     ...options,
   });
 
-  const data = await response.json();
+  let data;
+  try {
+    data = await response.json();
+  } catch (err) {
+    // Server returned non-JSON response (likely HTML error page)
+    const text = await response.text().catch(() => '');
+    const errorMsg = text.slice(0, 200) || `请求失败 (${response.status}) - 非 JSON 响应`;
+    throw new Error(errorMsg);
+  }
 
   if (!response.ok) {
     throw new Error(data.error || `请求失败 (${response.status})`);
@@ -126,3 +134,21 @@ export const paperWritingApi = {
 
 // 健康检查
 export const healthCheck = () => request('/health');
+
+// 论文分析（创新点分析 + 论文先修罗盘）
+export const paperCompassApi = {
+  analyze: (params) => {
+    // params: { paperInput?, files?, memoryPath?, lang? }
+    const formData = new FormData();
+    if (params.paperInput) formData.append('paperInput', params.paperInput);
+    if (params.memoryPath) formData.append('memoryPath', params.memoryPath);
+    if (params.lang) formData.append('lang', params.lang);
+    if (params.files) {
+      params.files.forEach((file) => formData.append('files', file));
+    }
+    return request('/paper-compass/analyze', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+};
