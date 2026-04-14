@@ -53,7 +53,7 @@ function InnovationTab() {
           accept=".pdf"
           multiple
           files={files}
-          onChange={setFiles}
+          onFilesSelected={setFiles}
         />
 
         <button
@@ -211,7 +211,7 @@ function CompassTab() {
                 accept=".pdf"
                 multiple={false}
                 files={files}
-                onChange={setFiles}
+                onFilesSelected={setFiles}
               />
             </div>
           </div>

@@ -78,8 +78,12 @@ router.post('/analyze', upload.array('files', 10), async (req, res, next) => {
     const templatePath = lang === 'en' ? pc.TEMPLATE_EN : pc.TEMPLATE_ZH;
     const template = fs.readFileSync(templatePath, 'utf-8');
 
+    logger.info(`Paper Compass: calling buildAnalysisPrompt, hasPdfUpload=${hasPdfUpload}, filesCount=${files ? files.length : 0}, normalized.type=${normalized.type}`);
+
     // Build analysis prompt
     const prompt = await buildAnalysisPrompt(normalized, memoryLevels, lang, template, hasPdfUpload ? files : null);
+
+    logger.info(`Paper Compass: prompt built, paperTitle=${prompt.paperTitle}, messages length=${prompt.messages.length}`);
 
     // Call LLM
     const result = await chat(prompt.messages, prompt.options);
