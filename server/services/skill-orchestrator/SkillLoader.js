@@ -64,9 +64,11 @@ function parseAgentRoster(content) {
 
   for (const row of table) {
     if (row['#'] && row['Agent']) {
-      const agentName = row['Agent'].trim();
-      const role = row['Role'] ? row['Role'].trim() : '';
-      const phase = row['Phase'] ? row['Phase'].trim() : '';
+      // Strip markdown formatting (backticks, bold/italic markers) from agent names
+      // Use [`*~] to preserve underscores in agent names like bibliography_agent
+      const agentName = row['Agent'].replace(/[`*~]/g, '').trim();
+      const role = row['Role'] ? row['Role'].replace(/[`*~]/g, '').trim() : '';
+      const phase = row['Phase'] ? row['Phase'].replace(/[`*~]/g, '').trim() : '';
 
       agents.set(agentName, {
         name: agentName,

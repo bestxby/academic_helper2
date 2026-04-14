@@ -31,7 +31,8 @@ function extractSection(content, sectionName) {
   if (!pattern) return null;
 
   const match = content.match(pattern);
-  return match ? match[1].trim() : null;
+  if (!match || !match[1]) return null;
+  return match[1].trim();
 }
 
 /**

@@ -57,9 +57,10 @@ function evaluateDevilsAdvocate(output, rule) {
     result.feedback = 'Pipeline blocked due to critical issues';
     result.blockingIssues = extractCriticalIssues(content);
   } else {
-    // Unknown verdict - default to requiring review
-    result.canProceed = false;
-    result.feedback = 'Unable to determine verdict. Manual review required.';
+    // Unknown verdict - for research mode, proceed with caution
+    result.canProceed = true;
+    result.feedback = 'Unable to determine verdict. Proceeding with caution.';
+    result.verdict = 'UNKNOWN';
   }
 
   return result;

@@ -13,7 +13,9 @@
       "Bash(node start-server.js)",
       "Bash(PORT=3000 node start-server.js)",
       "Bash(node index.js)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Bash(*_~/g/g\" SkillLoader.js && grep -n \"agentName.replace\" SkillLoader.js)",
+      "Bash(sed -i \"s/agentName.replace\\(\\\\/\\\\^[\\\\`\\\\*_\\\\]\\\\/g/agentName.replace\\(\\\\/`*_~/g/g\" SkillLoader.js && grep -n \"agentName.replace\" SkillLoader.js)"
     ]
   }
 }
