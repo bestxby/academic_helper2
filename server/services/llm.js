@@ -249,15 +249,22 @@ async function chat(messages, options = {}) {
       stream: options.stream || false,
     };
 
-    // Add tools if not streaming
-    if (!requestOptions.stream) {
+    // Add tools if not streaming and not explicitly disabled
+    if (!requestOptions.stream && options.tools !== false) {
       requestOptions.tools = TOOL_DEFINITIONS;
     }
 
-    const response = await client.chat.completions.create(requestOptions);
+    const response = await client.chat.completions.create(
+      requestOptions,
+      options.timeout ? { timeout: options.timeout } : undefined
+    );
 
     if (options.stream) {
       return response;
+    }
+
+    if (options.tools === false) {
+      return response.choices[0].message.content;
     }
 
     // Handle tool calls recursively

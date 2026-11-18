@@ -12,23 +12,12 @@ const config = {
     model: process.env.LLM_MODEL || 'gpt-4o',
   },
 
-  embedding: {
-    baseUrl: process.env.EMBEDDING_API_BASE_URL,
-    apiKey: process.env.EMBEDDING_API_KEY,
-    model: process.env.EMBEDDING_MODEL || 'text-embedding-3-small',
-    dimensions: parseInt(process.env.EMBEDDING_DIMENSIONS, 10) || 1536,
-  },
-
   arxiv: {
     apiUrl: process.env.ARXIV_API_URL || 'https://export.arxiv.org/api/query',
   },
 
   googleScholar: {
     mirrorUrl: process.env.GOOGLE_SCHOLAR_MIRROR_URL || 'https://scholar.lanfanshu.cn/',
-  },
-
-  ieee: {
-    url: process.env.IEEE_XPLORE_URL || 'https://ieeexplore.ieee.org',
   },
 
   paths: {

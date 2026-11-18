@@ -2,23 +2,17 @@ import { Routes, Route, NavLink } from 'react-router-dom';
 import {
   Search,
   FileText,
-  Database,
-  BookCheck,
   GraduationCap,
   FileEdit,
 } from 'lucide-react';
 import ResearchPage from './pages/ResearchPage';
 import PaperAnalysisPage from './pages/PaperAnalysisPage';
-import RagPage from './pages/RagPage';
-import ReferencePage from './pages/ReferencePage';
 import PaperWritingPage from './pages/PaperWritingPage';
 
 const navItems = [
   { to: '/', icon: Search, label: '文献调研' },
   { to: '/paper-analysis', icon: FileText, label: '论文分析' },
   { to: '/paper-writing', icon: FileEdit, label: '论文写作' },
-  { to: '/rag', icon: Database, label: '知识库问答' },
-  { to: '/reference', icon: BookCheck, label: '参考文献确认' },
 ];
 
 export default function App() {
@@ -32,7 +26,7 @@ export default function App() {
             <h1 className="text-lg font-bold text-gray-900">AI 学术助手</h1>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            文献检索 · 创新分析 · 智能问答
+            文献检索 · 创新分析 · 论文写作
           </p>
         </div>
 
@@ -66,8 +60,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<ResearchPage />} />
           <Route path="/paper-analysis" element={<PaperAnalysisPage />} />
-          <Route path="/rag" element={<RagPage />} />
-          <Route path="/reference" element={<ReferencePage />} />
           <Route path="/paper-writing" element={<PaperWritingPage />} />
         </Routes>
       </main>

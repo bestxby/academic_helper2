@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { BookCheck, Plus, X, AlertCircle, Upload, Download } from 'lucide-react';
 import { referenceApi } from '../services/api';
 import { downloadText } from '../utils/download';
-import FileUpload from '../components/FileUpload';
-import LoadingSpinner from '../components/LoadingSpinner';
-import MarkdownRenderer from '../components/MarkdownRenderer';
+import FileUpload from './FileUpload';
+import LoadingSpinner from './LoadingSpinner';
+import MarkdownRenderer from './MarkdownRenderer';
 
 const STATUS_LABELS = {
   found: { text: '已确认', color: 'text-green-700 bg-green-50 border-green-200' },
@@ -13,7 +13,7 @@ const STATUS_LABELS = {
   error: { text: '检查失败', color: 'text-gray-700 bg-gray-50 border-gray-200' },
 };
 
-export default function ReferencePage() {
+export default function ReferenceTab() {
   const [mode, setMode] = useState('text'); // 'text' | 'pdf'
   const [references, setReferences] = useState(['']);
   const [file, setFile] = useState(null);
@@ -53,14 +53,13 @@ export default function ReferencePage() {
   };
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
-      <h2 className="text-2xl font-bold mb-1">参考文献确认</h2>
-      <p className="text-gray-500 text-sm mb-6">
+    <div className="space-y-6">
+      <p className="text-gray-500 text-sm">
         通过 Google Scholar 镜像验证参考文献是否存在，并提供标准引用格式
       </p>
 
       {/* Mode Switch */}
-      <div className="flex gap-2 mb-6">
+      <div className="flex gap-2">
         <button
           onClick={() => setMode('text')}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -84,7 +83,7 @@ export default function ReferencePage() {
         </button>
       </div>
 
-      <div className="card mb-6">
+      <div className="card">
         {mode === 'text' ? (
           <>
             <label className="block text-sm font-medium text-gray-700 mb-3">
@@ -153,7 +152,7 @@ export default function ReferencePage() {
       )}
 
       {error && (
-        <div className="card border-red-200 bg-red-50 flex items-start gap-2 text-red-700 mb-6">
+        <div className="card border-red-200 bg-red-50 flex items-start gap-2 text-red-700">
           <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
           <span>{error}</span>
         </div>

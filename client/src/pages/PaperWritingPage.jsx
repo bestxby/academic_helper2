@@ -7,18 +7,21 @@ import {
   Download,
   Send,
   FileText,
+  BookCheck,
 } from 'lucide-react';
 import { paperWritingApi } from '../services/api';
 import { downloadMarkdown } from '../utils/download';
 import FileUpload from '../components/FileUpload';
 import LoadingSpinner from '../components/LoadingSpinner';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+import ReferenceTab from '../components/ReferenceTab';
 
 const TABS = [
   { key: 'generate', label: '完整论文', icon: FileText },
   { key: 'plan', label: '写作助手', icon: PenTool },
   { key: 'review', label: '论文评审', icon: ClipboardCheck },
   { key: 'polish', label: '写作润色', icon: Sparkles },
+  { key: 'reference', label: '参考文献确认', icon: BookCheck },
 ];
 
 const PAPER_TYPES = [
@@ -687,7 +690,7 @@ export default function PaperWritingPage() {
     <div className="p-6 max-w-4xl mx-auto">
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-900">论文写作</h2>
-        <p className="text-gray-500 mt-1">完整论文 · 写作规划 · 论文评审 · 写作润色</p>
+        <p className="text-gray-500 mt-1">完整论文 · 写作规划 · 论文评审 · 写作润色 · 参考文献确认</p>
       </div>
 
       {/* Tab Navigation */}
@@ -713,6 +716,7 @@ export default function PaperWritingPage() {
       {activeTab === 'plan' && <WritingPlanTab />}
       {activeTab === 'review' && <PaperReviewTab />}
       {activeTab === 'polish' && <WritingPolishTab />}
+      {activeTab === 'reference' && <ReferenceTab />}
     </div>
   );
 }

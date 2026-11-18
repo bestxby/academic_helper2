@@ -1,11 +1,17 @@
 const axios = require('axios');
 const xml2js = require('xml2js');
+const { HttpsProxyAgent } = require('https-proxy-agent');
 const config = require('../../config');
 const logger = require('../../utils/logger');
 
+const proxyUrl = process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
+const proxyAgent = proxyUrl ? new HttpsProxyAgent(proxyUrl) : undefined;
+
 async function searchPapers(query, maxResults = 10, start = 0, options = {}) {
   try {
-    let searchQuery = `all:${query}`;
+    const trimmed = query.trim();
+    const term = /\s/.test(trimmed) ? `"${trimmed}"` : trimmed;
+    let searchQuery = `all:${term}`;
 
     if (options.dateFrom || options.dateTo) {
       const from = options.dateFrom
@@ -29,7 +35,12 @@ async function searchPapers(query, maxResults = 10, start = 0, options = {}) {
     let response;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        response = await axios.get(config.arxiv.apiUrl, { params });
+        response = await axios.get(config.arxiv.apiUrl, {
+          params,
+          timeout: 20000,
+          httpsAgent: proxyAgent,
+          proxy: false,
+        });
         break;
       } catch (reqErr) {
         if (reqErr.response?.status === 429 && attempt < 2) {

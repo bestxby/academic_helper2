@@ -38,7 +38,6 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 const crawlRoutes = require('./routes/crawl');
 const innovationRoutes = require('./routes/innovation');
-const ragRoutes = require('./routes/rag');
 const referenceRoutes = require('./routes/reference');
 const paperWritingRoutes = require('./routes/paper-writing');
 const jobRoutes = require('./routes/jobs');
@@ -46,7 +45,6 @@ const paperCompassRoutes = require('./routes/paper-compass');
 
 app.use('/api/crawl', crawlRoutes);
 app.use('/api/innovation', innovationRoutes);
-app.use('/api/rag', ragRoutes);
 app.use('/api/reference', referenceRoutes);
 app.use('/api/paper-writing', paperWritingRoutes);
 app.use('/api/jobs', jobRoutes);

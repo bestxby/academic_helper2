@@ -1,7 +1,11 @@
 const axios = require('axios');
 const cheerio = require('cheerio');
+const { HttpsProxyAgent } = require('https-proxy-agent');
 const config = require('../../config');
 const logger = require('../../utils/logger');
+
+const proxyUrl = process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
+const proxyAgent = proxyUrl ? new HttpsProxyAgent(proxyUrl) : undefined;
 
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
@@ -23,7 +27,14 @@ async function searchPapers(query, maxResults = 10, options = {}) {
         params,
         headers: { 'User-Agent': USER_AGENT },
         timeout: 15000,
+        httpsAgent: proxyAgent,
+        proxy: false,
       });
+
+      const finalUrl = response.request?.res?.responseUrl || '';
+      if (finalUrl.includes('/user/sign-in')) {
+        throw new Error('镜像站要求登录，Google Scholar 暂不可用');
+      }
 
       const $ = cheerio.load(response.data);
       const items = $('.gs_r.gs_or.gs_scl');

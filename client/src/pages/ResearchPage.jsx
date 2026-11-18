@@ -8,7 +8,6 @@ import MarkdownRenderer from '../components/MarkdownRenderer';
 const SOURCE_OPTIONS = [
   { value: 'arxiv', label: 'Arxiv' },
   { value: 'google_scholar', label: 'Google Scholar' },
-  { value: 'ieee', label: 'IEEE Xplore' },
 ];
 
 const currentYear = new Date().getFullYear();
@@ -95,18 +94,18 @@ export default function ResearchPage() {
     <div className="p-6 max-w-5xl mx-auto">
       <h2 className="text-2xl font-bold mb-1">文献调研</h2>
       <p className="text-gray-500 text-sm mb-6">
-        搜索 Arxiv、Google Scholar、IEEE 等来源，自动生成调研报告
+        搜索 Arxiv、Google Scholar 等来源，支持多关键词检索，基于摘要快速生成简要调研报告
       </p>
 
       <form onSubmit={handleSubmit} className="card mb-6">
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            研究方向 / 关键词
+            研究方向 / 关键词（支持多个，用逗号分隔）
           </label>
           <input
             type="text"
             className="input-field"
-            placeholder="例如：large language model agent"
+            placeholder="例如：large language model agent, diffusion model（多关键词用逗号分隔）"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

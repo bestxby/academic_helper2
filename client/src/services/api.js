@@ -60,30 +60,6 @@ export const innovationApi = {
   },
 };
 
-// RAG 知识库
-export const ragApi = {
-  upload: (files, collection) => {
-    const formData = new FormData();
-    files.forEach((file) => formData.append('files', file));
-    if (collection) formData.append('collection', collection);
-    return request('/rag/upload', {
-      method: 'POST',
-      body: formData,
-    });
-  },
-
-  ask: (question, collection, topK) =>
-    request('/rag/ask', {
-      method: 'POST',
-      body: JSON.stringify({ question, collection, topK }),
-    }),
-
-  listCollections: () => request('/rag/collections'),
-
-  deleteCollection: (name) =>
-    request(`/rag/collections/${name}`, { method: 'DELETE' }),
-};
-
 // 参考文献确认
 export const referenceApi = {
   check: (references) =>
