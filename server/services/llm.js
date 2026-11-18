@@ -154,23 +154,21 @@ async function handleToolCalls(response, messages) {
   if (message.tool_calls && message.tool_calls.length > 0) {
     logger.info(`LLM requested ${message.tool_calls.length} tool call(s)`);
 
+    // Add assistant message with tool calls once, before any tool results
+    messages.push({
+      role: 'assistant',
+      content: message.content || '',
+      tool_calls: message.tool_calls
+    });
+
     for (const toolCall of message.tool_calls) {
       const toolName = toolCall.function.name;
-      const toolArgs = JSON.parse(toolCall.function.arguments);
-
-      logger.info(`Executing tool: ${toolName}`, toolArgs);
 
       try {
+        const toolArgs = JSON.parse(toolCall.function.arguments);
+        logger.info(`Executing tool: ${toolName}`, toolArgs);
         const result = await executeTool(toolName, toolArgs);
 
-        // Add assistant message with tool call
-        messages.push({
-          role: 'assistant',
-          content: message.content || '',
-          tool_calls: message.tool_calls
-        });
-
-        // Add tool result message
         messages.push({
           role: 'tool',
           tool_call_id: toolCall.id,
