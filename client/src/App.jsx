@@ -1,4 +1,4 @@
-import { Routes, Route, NavLink, Navigate } from 'react-router-dom';
+import { Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom';
 import {
   Search,
   FileText,
@@ -24,6 +24,7 @@ const navItems = [
 
 function Shell() {
   const { user, loading, logout } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -90,12 +91,25 @@ function Shell() {
       </aside>
 
       {/* Main Content */}
+      {/* 页面切换时保持挂载（仅隐藏），避免进行中的任务状态和结果因卸载而丢失 */}
       <main className="flex-1 overflow-y-auto bg-gray-50">
+        <div className={location.pathname === '/' ? '' : 'hidden'}>
+          <ResearchPage />
+        </div>
+        <div className={location.pathname === '/paper-analysis' ? '' : 'hidden'}>
+          <PaperAnalysisPage />
+        </div>
+        <div className={location.pathname === '/paper-writing' ? '' : 'hidden'}>
+          <PaperWritingPage />
+        </div>
+        <div className={location.pathname === '/settings' ? '' : 'hidden'}>
+          <SettingsPage />
+        </div>
         <Routes>
-          <Route path="/" element={<ResearchPage />} />
-          <Route path="/paper-analysis" element={<PaperAnalysisPage />} />
-          <Route path="/paper-writing" element={<PaperWritingPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/" element={null} />
+          <Route path="/paper-analysis" element={null} />
+          <Route path="/paper-writing" element={null} />
+          <Route path="/settings" element={null} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
