@@ -29,4 +29,19 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024 }, // 50MB
 });
 
+const DOC_EXTS = ['.tex', '.docx', '.txt', '.md'];
+const docFileFilter = (req, file, cb) => {
+  if (DOC_EXTS.includes(path.extname(file.originalname).toLowerCase())) {
+    cb(null, true);
+  } else {
+    cb(new Error('仅支持 .tex / .docx / .txt / .md 文件'), false);
+  }
+};
+
+upload.docUpload = multer({
+  storage,
+  fileFilter: docFileFilter,
+  limits: { fileSize: 20 * 1024 * 1024 }, // 20MB
+});
+
 module.exports = upload;

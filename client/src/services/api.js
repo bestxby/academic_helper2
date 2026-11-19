@@ -41,6 +41,39 @@ async function request(url, options = {}) {
   return data;
 }
 
+async function requestBlob(url, body) {
+  const token = getToken();
+  const response = await fetch(`${API_BASE}${url}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      clearToken();
+      window.dispatchEvent(new Event('auth:expired'));
+    }
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      // non-JSON error body
+    }
+    const error = new Error(data.error || `导出失败 (${response.status})`);
+    error.status = response.status;
+    error.code = data.code;
+    throw error;
+  }
+
+  const disposition = response.headers.get('Content-Disposition') || '';
+  const match = disposition.match(/filename="?([^";]+)"?/);
+  return { blob: await response.blob(), filename: match ? match[1] : 'download' };
+}
+
 // 账号
 export const authApi = {
   register: (username, password) =>
@@ -132,32 +165,28 @@ export const referenceApi = {
 
 // 论文写作
 export const paperWritingApi = {
-  generatePlan: (params) =>
-    request('/paper-writing/plan', {
+  relatedWork: (abstract) =>
+    request('/paper-writing/related-work', {
       method: 'POST',
-      body: JSON.stringify(params),
+      body: JSON.stringify({ abstract }),
     }),
 
-  generatePaper: (params) =>
-    request('/paper-writing/generate', {
+  polishWriting: (text, polishType, format) =>
+    request('/paper-writing/polish', {
       method: 'POST',
-      body: JSON.stringify(params),
+      body: JSON.stringify({ text, polishType, format }),
     }),
 
-  reviewPaper: (files) => {
+  parseDoc: (file) => {
     const formData = new FormData();
-    files.forEach((file) => formData.append('files', file));
-    return request('/paper-writing/review', {
+    formData.append('file', file);
+    return request('/paper-writing/parse-doc', {
       method: 'POST',
       body: formData,
     });
   },
 
-  polishWriting: (text, polishType) =>
-    request('/paper-writing/polish', {
-      method: 'POST',
-      body: JSON.stringify({ text, polishType }),
-    }),
+  exportDoc: (params) => requestBlob('/paper-writing/export', params),
 };
 
 // 健康检查

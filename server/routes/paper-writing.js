@@ -1,73 +1,76 @@
 const express = require('express');
 const router = express.Router();
 const upload = require('../middleware/upload');
-const { generateWritingPlan, reviewPaper, polishWriting, generatePaper } = require('../services/paper-writing');
+const { generateRelatedWork, polishWriting } = require('../services/paper-writing');
+const { parseUploadedDoc, buildDocxBuffer, buildLatexExport } = require('../services/document-format');
 const logger = require('../utils/logger');
 
-// 论文写作助手 — 生成写作规划
-router.post('/plan', async (req, res) => {
+function handleError(res, err, label) {
+  logger.error(label, err);
+  res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
+}
+
+// 相关工作生成 — 摘要 → Arxiv 检索 → 中文综述（带引用）
+router.post('/related-work', async (req, res) => {
   try {
-    const { paperType, discipline, title, background, method } = req.body;
-    const result = await generateWritingPlan({ paperType, discipline, title, background, method });
+    const { abstract } = req.body;
+    const result = await generateRelatedWork({ abstract });
     res.json(result);
   } catch (err) {
-    logger.error('Paper writing plan endpoint error', err);
-    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
+    handleError(res, err, 'Related work endpoint error');
   }
 });
 
-// 论文评审 — 上传 PDF 进行评审
-router.post('/review', upload.array('files', 5), async (req, res) => {
-  try {
-    const result = await reviewPaper(req.files);
-    res.json(result);
-  } catch (err) {
-    logger.error('Paper review endpoint error', err);
-    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
-  }
-});
-
-// 写作润色 — 文本润色与去AI化
+// 写作润色 — 支持 LaTeX / Word 格式
 router.post('/polish', async (req, res) => {
   try {
-    const { text, polishType } = req.body;
-    const result = await polishWriting({ text, polishType });
+    const { text, polishType, format } = req.body;
+    const result = await polishWriting({ text, polishType, format });
     res.json(result);
   } catch (err) {
-    logger.error('Writing polish endpoint error', err);
-    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
+    handleError(res, err, 'Writing polish endpoint error');
   }
 });
 
-// 完整论文生成 — 使用 academic-paper 流水线
-router.post('/generate', async (req, res) => {
+// 解析上传的 .tex / .docx / .txt / .md 文件为文本
+router.post('/parse-doc', upload.docUpload.single('file'), async (req, res) => {
   try {
-    const {
-      topic,
-      paperType,
-      discipline,
-      targetJournal,
-      citationFormat,
-      outputFormat,
-      language,
-      wordCount,
-      existingMaterials,
-    } = req.body;
-    const result = await generatePaper({
-      topic,
-      paperType,
-      discipline,
-      targetJournal,
-      citationFormat,
-      outputFormat,
-      language,
-      wordCount,
-      existingMaterials,
-    });
+    if (!req.file) {
+      return res.status(400).json({ error: '请上传文件' });
+    }
+    const result = await parseUploadedDoc(req.file.path, req.file.originalname);
     res.json(result);
   } catch (err) {
-    logger.error('Paper generation endpoint error', err);
-    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
+    handleError(res, err, 'Parse doc endpoint error');
+  }
+});
+
+// 导出 LaTeX (.tex / .zip 含 .bib) 或 Word (.docx)
+router.post('/export', async (req, res) => {
+  try {
+    const { content, format, title, papers, latexSource } = req.body;
+    if (!content || !content.trim()) {
+      return res.status(400).json({ error: '导出内容为空' });
+    }
+
+    let output;
+    if (format === 'latex') {
+      output = await buildLatexExport(content, { title, papers, latexSource });
+    } else if (format === 'docx') {
+      output = {
+        buffer: await buildDocxBuffer(content, title),
+        filename: 'document.docx',
+        contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      };
+    } else {
+      return res.status(400).json({ error: '不支持的导出格式（latex / docx）' });
+    }
+
+    res.setHeader('Content-Type', output.contentType);
+    res.setHeader('Content-Disposition', `attachment; filename="${output.filename}"`);
+    res.send(output.buffer);
+  } catch (err) {
+    handleError(res, err, 'Export endpoint error');
   }
 });
 
