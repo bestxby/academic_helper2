@@ -10,6 +10,9 @@ client/node_modules/
 # Data
 data/uploads/
 data/vector-store/
+data/users/
+data/app.db
+data/app.db-*
 
 # Build output
 client/dist/

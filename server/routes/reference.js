@@ -57,7 +57,7 @@ router.post('/check', async (req, res) => {
     });
   } catch (err) {
     logger.error('Reference check endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -113,7 +113,7 @@ router.post('/check-pdf', upload.single('file'), async (req, res) => {
     });
   } catch (err) {
     logger.error('Reference check-pdf endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 

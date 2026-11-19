@@ -12,6 +12,7 @@ const path = require('path');
 const SkillOrchestrator = require('./SkillOrchestrator');
 const SkillLoader = require('./SkillLoader');
 const skillRegistry = require('./skill-registry');
+const { llmContext } = require('../llm');
 const logger = require('../../utils/logger');
 
 /**
@@ -55,6 +56,7 @@ class JobManager {
    */
   createJob(request) {
     const jobId = this.generateJobId();
+    const store = llmContext.getStore() || {};
 
     const job = {
       id: jobId,
@@ -64,6 +66,8 @@ class JobManager {
       mode: request.mode || 'full',
       options: request.options || {},
       context: request.context || {},
+      userId: request.userId ?? store.userId ?? null,
+      llmConfig: request.llmConfig || store.llmConfig || null,
       status: JOB_STATUS.PENDING,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -95,24 +99,27 @@ class JobManager {
     job.updatedAt = new Date().toISOString();
 
     try {
-      const result = await this.orchestrator.orchestrate({
-        skillPath: job.skillPath,
-        userMessage: job.userMessage,
-        mode: job.mode,
-        options: job.options,
-        context: job.context,
-        onCheckpoint: (checkpointResult) => {
-          // Handle checkpoint - pause for user confirmation
-          if (checkpointResult.requiresUserConfirmation) {
-            job.status = JOB_STATUS.AWAITING_CONFIRMATION;
-            job.confirmationInfo = {
-              checkpoint: checkpointResult,
-              pausedAt: new Date().toISOString()
-            };
-            job.updatedAt = new Date().toISOString();
+      const result = await llmContext.run(
+        { userId: job.userId, llmConfig: job.llmConfig },
+        () => this.orchestrator.orchestrate({
+          skillPath: job.skillPath,
+          userMessage: job.userMessage,
+          mode: job.mode,
+          options: job.options,
+          context: job.context,
+          onCheckpoint: (checkpointResult) => {
+            // Handle checkpoint - pause for user confirmation
+            if (checkpointResult.requiresUserConfirmation) {
+              job.status = JOB_STATUS.AWAITING_CONFIRMATION;
+              job.confirmationInfo = {
+                checkpoint: checkpointResult,
+                pausedAt: new Date().toISOString()
+              };
+              job.updatedAt = new Date().toISOString();
+            }
           }
-        }
-      });
+        })
+      );
 
       if (result.paused) {
         // Job paused for confirmation
@@ -157,6 +164,7 @@ class JobManager {
     return {
       id: job.id,
       type: job.type,
+      userId: job.userId,
       status: job.status,
       createdAt: job.createdAt,
       updatedAt: job.updatedAt,
@@ -204,7 +212,10 @@ class JobManager {
 
     try {
       // Create a new orchestrator with the previous state
-      const result = await this.orchestrator.resume(serializedState, confirmation);
+      const result = await llmContext.run(
+        { userId: job.userId, llmConfig: job.llmConfig },
+        () => this.orchestrator.resume(serializedState, confirmation)
+      );
 
       if (result.completed) {
         job.status = JOB_STATUS.COMPLETED;
@@ -259,6 +270,10 @@ class JobManager {
    */
   listJobs(filter = {}) {
     let jobs = Array.from(this.jobs.values());
+
+    if (filter.userId !== undefined && filter.userId !== null) {
+      jobs = jobs.filter(j => j.userId === filter.userId);
+    }
 
     if (filter.status) {
       jobs = jobs.filter(j => j.status === filter.status);

@@ -24,7 +24,7 @@ router.post('/search', async (req, res) => {
     res.json({ results, errors });
   } catch (err) {
     logger.error('Search endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -53,7 +53,7 @@ router.post('/report', async (req, res) => {
     });
   } catch (err) {
     logger.error('Report generation error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -89,7 +89,7 @@ router.post('/precise-report', async (req, res) => {
     });
   } catch (err) {
     logger.error('Precise report generation error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 

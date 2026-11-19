@@ -12,7 +12,7 @@ router.post('/plan', async (req, res) => {
     res.json(result);
   } catch (err) {
     logger.error('Paper writing plan endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -23,7 +23,7 @@ router.post('/review', upload.array('files', 5), async (req, res) => {
     res.json(result);
   } catch (err) {
     logger.error('Paper review endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -35,7 +35,7 @@ router.post('/polish', async (req, res) => {
     res.json(result);
   } catch (err) {
     logger.error('Writing polish endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -67,7 +67,7 @@ router.post('/generate', async (req, res) => {
     res.json(result);
   } catch (err) {
     logger.error('Paper generation endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 

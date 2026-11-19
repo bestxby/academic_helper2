@@ -7,13 +7,23 @@ const router = express.Router();
 const { jobManager, JOB_STATUS } = require('../services/skill-orchestrator');
 const logger = require('../utils/logger');
 
+// 只允许访问自己的 job
+function getOwnedJob(req, res) {
+  const job = jobManager.getJob(req.params.id);
+  if (!job || job.userId !== req.user.id) {
+    res.status(404).json({ error: 'Job not found' });
+    return null;
+  }
+  return job;
+}
+
 /**
- * GET /api/jobs - List all jobs
+ * GET /api/jobs - List current user's jobs
  */
 router.get('/', (req, res) => {
   try {
     const { status, type } = req.query;
-    const jobs = jobManager.listJobs({ status, type });
+    const jobs = jobManager.listJobs({ status, type, userId: req.user.id });
     res.json({ jobs });
   } catch (err) {
     logger.error('List jobs error', err);
@@ -26,10 +36,8 @@ router.get('/', (req, res) => {
  */
 router.get('/:id', (req, res) => {
   try {
-    const job = jobManager.getJob(req.params.id);
-    if (!job) {
-      return res.status(404).json({ error: 'Job not found' });
-    }
+    const job = getOwnedJob(req, res);
+    if (!job) return;
     res.json(job);
   } catch (err) {
     logger.error('Get job error', err);
@@ -42,10 +50,8 @@ router.get('/:id', (req, res) => {
  */
 router.get('/:id/result', (req, res) => {
   try {
-    const job = jobManager.getJob(req.params.id);
-    if (!job) {
-      return res.status(404).json({ error: 'Job not found' });
-    }
+    const job = getOwnedJob(req, res);
+    if (!job) return;
 
     if (job.status !== JOB_STATUS.COMPLETED) {
       return res.json({
@@ -70,6 +76,7 @@ router.get('/:id/result', (req, res) => {
  */
 router.post('/:id/confirm', async (req, res) => {
   try {
+    if (!getOwnedJob(req, res)) return;
     const { confirmed, adjustments } = req.body;
 
     const result = await jobManager.confirmJob(req.params.id, {
@@ -83,7 +90,7 @@ router.post('/:id/confirm', async (req, res) => {
     });
   } catch (err) {
     logger.error('Confirm job error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 
@@ -92,10 +99,7 @@ router.post('/:id/confirm', async (req, res) => {
  */
 router.delete('/:id', (req, res) => {
   try {
-    const job = jobManager.getJob(req.params.id);
-    if (!job) {
-      return res.status(404).json({ error: 'Job not found' });
-    }
+    if (!getOwnedJob(req, res)) return;
 
     jobManager.cancelJob(req.params.id);
 

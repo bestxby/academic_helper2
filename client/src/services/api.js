@@ -1,11 +1,18 @@
 const API_BASE = '/api';
+const TOKEN_KEY = 'auth_token';
+
+export const getToken = () => localStorage.getItem(TOKEN_KEY);
+export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
+export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 
 async function request(url, options = {}) {
+  const token = getToken();
   const response = await fetch(`${API_BASE}${url}`, {
     headers: {
       ...(options.body instanceof FormData
         ? {}
         : { 'Content-Type': 'application/json' }),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     ...options,
   });
@@ -21,11 +28,56 @@ async function request(url, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(data.error || `请求失败 (${response.status})`);
+    if (response.status === 401 && !url.startsWith('/auth/')) {
+      clearToken();
+      window.dispatchEvent(new Event('auth:expired'));
+    }
+    const error = new Error(data.error || `请求失败 (${response.status})`);
+    error.status = response.status;
+    error.code = data.code;
+    throw error;
   }
 
   return data;
 }
+
+// 账号
+export const authApi = {
+  register: (username, password) =>
+    request('/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    }),
+
+  login: (username, password) =>
+    request('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    }),
+
+  logout: () => request('/auth/logout', { method: 'POST' }),
+
+  me: () => request('/auth/me'),
+};
+
+// 个人设置（API Key 等）
+export const settingsApi = {
+  getLlm: () => request('/settings/llm'),
+
+  saveLlm: (config) =>
+    request('/settings/llm', {
+      method: 'PUT',
+      body: JSON.stringify(config),
+    }),
+
+  clearLlm: () => request('/settings/llm', { method: 'DELETE' }),
+
+  testLlm: (config) =>
+    request('/settings/llm/test', {
+      method: 'POST',
+      body: JSON.stringify(config),
+    }),
+};
 
 // 文献调研
 export const crawlApi = {

@@ -21,7 +21,7 @@ router.post('/analyze', upload.array('files', 10), async (req, res) => {
     });
   } catch (err) {
     logger.error('Innovation analysis endpoint error', err);
-    res.status(500).json({ error: err.message });
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({ error: err.message, code: err.code });
   }
 });
 

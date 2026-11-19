@@ -36,19 +36,31 @@ app.use(express.urlencoded({ extended: true }));
 });
 
 // Routes
+const authRoutes = require('./routes/auth');
+const settingsRoutes = require('./routes/settings');
 const crawlRoutes = require('./routes/crawl');
 const innovationRoutes = require('./routes/innovation');
 const referenceRoutes = require('./routes/reference');
 const paperWritingRoutes = require('./routes/paper-writing');
 const jobRoutes = require('./routes/jobs');
 const paperCompassRoutes = require('./routes/paper-compass');
+const { authRequired } = require('./middleware/auth');
+const { seedInitialUser } = require('./db');
+const { migrateLegacyUploads, usersBaseDir } = require('./services/user-storage');
 
-app.use('/api/crawl', crawlRoutes);
-app.use('/api/innovation', innovationRoutes);
-app.use('/api/reference', referenceRoutes);
-app.use('/api/paper-writing', paperWritingRoutes);
-app.use('/api/jobs', jobRoutes);
-app.use('/api/paper-compass', paperCompassRoutes);
+// 初始化账号体系：创建初始账号并迁移历史上传文件
+if (!fs.existsSync(usersBaseDir)) fs.mkdirSync(usersBaseDir, { recursive: true });
+const initialUser = seedInitialUser();
+if (initialUser) migrateLegacyUploads(initialUser.id);
+
+app.use('/api/auth', authRoutes);
+app.use('/api/settings', authRequired, settingsRoutes);
+app.use('/api/crawl', authRequired, crawlRoutes);
+app.use('/api/innovation', authRequired, innovationRoutes);
+app.use('/api/reference', authRequired, referenceRoutes);
+app.use('/api/paper-writing', authRequired, paperWritingRoutes);
+app.use('/api/jobs', authRequired, jobRoutes);
+app.use('/api/paper-compass', authRequired, paperCompassRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

@@ -100,8 +100,9 @@ router.post('/analyze', upload.array('files', 10), async (req, res, next) => {
   } catch (err) {
     logger.error('Paper Compass analysis error', err);
     // Return structured error so client can show meaningful message
-    res.status(500).json({
+    res.status(err.code === 'LLM_CONFIG_MISSING' ? 400 : 500).json({
       error: err.message || '服务器内部错误',
+      code: err.code,
       type: err.name || 'Error',
       stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
     });

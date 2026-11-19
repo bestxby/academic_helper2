@@ -1,11 +1,37 @@
 const OpenAI = require('openai');
+const { AsyncLocalStorage } = require('async_hooks');
 const config = require('../config');
 const logger = require('../utils/logger');
 
-const client = new OpenAI({
-  baseURL: config.llm.baseUrl,
-  apiKey: config.llm.apiKey,
-});
+// 每个请求/任务的用户上下文：{ userId, llmConfig: { apiKey, baseUrl, model } }
+const llmContext = new AsyncLocalStorage();
+
+const clientCache = new Map();
+
+function getContextConfig() {
+  const store = llmContext.getStore();
+  if (!store || !store.llmConfig || !store.llmConfig.apiKey) {
+    const err = new Error('尚未配置 API Key，请先到「设置」页面配置你的 API Key');
+    err.code = 'LLM_CONFIG_MISSING';
+    throw err;
+  }
+  return store.llmConfig;
+}
+
+function getClient() {
+  const cfg = getContextConfig();
+  const cacheKey = `${cfg.baseUrl}|${cfg.apiKey}`;
+  let client = clientCache.get(cacheKey);
+  if (!client) {
+    client = new OpenAI({ baseURL: cfg.baseUrl, apiKey: cfg.apiKey });
+    clientCache.set(cacheKey, client);
+  }
+  return client;
+}
+
+function getModel() {
+  return getContextConfig().model || config.llm.model;
+}
 
 /**
  * Tool definitions for function calling
@@ -185,8 +211,8 @@ async function handleToolCalls(response, messages) {
     }
 
     // Recursive call to get final response after tool results
-    const nextResponse = await client.chat.completions.create({
-      model: config.llm.model,
+    const nextResponse = await getClient().chat.completions.create({
+      model: getModel(),
       messages,
       temperature: 0.3,
       max_tokens: 8000,
@@ -220,8 +246,8 @@ async function handleToolCalls(response, messages) {
         });
 
         // Recursive call to get final response
-        const nextResponse = await client.chat.completions.create({
-          model: config.llm.model,
+        const nextResponse = await getClient().chat.completions.create({
+          model: getModel(),
           messages,
           temperature: 0.3,
           max_tokens: 8000,
@@ -241,8 +267,9 @@ async function handleToolCalls(response, messages) {
 
 async function chat(messages, options = {}) {
   try {
+    const client = getClient();
     const requestOptions = {
-      model: options.model || config.llm.model,
+      model: options.model || getModel(),
       messages,
       temperature: options.temperature ?? 0.7,
       max_tokens: options.maxTokens,
@@ -270,6 +297,7 @@ async function chat(messages, options = {}) {
     // Handle tool calls recursively
     return await handleToolCalls(response, messages);
   } catch (err) {
+    if (err.code === 'LLM_CONFIG_MISSING') throw err;
     logger.error('LLM API call failed', err);
     throw new Error(`LLM 调用失败: ${err.message}`);
   }
@@ -279,4 +307,4 @@ async function chatStream(messages, options = {}) {
   return chat(messages, { ...options, stream: true });
 }
 
-module.exports = { chat, chatStream, TOOL_DEFINITIONS };
+module.exports = { chat, chatStream, TOOL_DEFINITIONS, llmContext };
