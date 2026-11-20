@@ -1,9 +1,16 @@
 import { useEffect, useState } from 'react';
 import { KeyRound, CheckCircle2, AlertCircle } from 'lucide-react';
-import { settingsApi } from '../services/api';
+import { settingsApi, getLocalLlmConfig, setLocalLlmConfig, clearLocalLlmConfig } from '../services/api';
+
+function maskKey(key) {
+  if (!key) return '';
+  if (key.length <= 8) return '****';
+  return `${key.slice(0, 4)}****${key.slice(-4)}`;
+}
 
 export default function SettingsPage() {
-  const [info, setInfo] = useState(null);
+  const [serverDefault, setServerDefault] = useState(null);
+  const [local, setLocal] = useState(() => getLocalLlmConfig());
   const [apiKey, setApiKey] = useState('');
   const [baseUrl, setBaseUrl] = useState('');
   const [model, setModel] = useState('');
@@ -14,29 +21,32 @@ export default function SettingsPage() {
     settingsApi
       .getLlm()
       .then((data) => {
-        setInfo(data);
-        setBaseUrl(data.baseUrl || '');
-        setModel(data.model || '');
+        setServerDefault(data);
+        const saved = getLocalLlmConfig();
+        setBaseUrl(saved?.baseUrl || data.baseUrl || '');
+        setModel(saved?.model || data.model || '');
       })
       .catch((err) => setMessage({ type: 'error', text: err.message }));
   }, []);
 
   const flash = (type, text) => setMessage({ type, text });
 
-  const handleSave = async (e) => {
+  const usingLocal = !!(local && local.apiKey);
+  const configured = usingLocal || !!(serverDefault && serverDefault.configured);
+  const activeMasked = usingLocal ? maskKey(local.apiKey) : serverDefault?.apiKeyMasked || '';
+  const activeModel = (usingLocal ? local.model : serverDefault?.model) || 'Qwen/Qwen3-8B';
+
+  const handleSave = (e) => {
     e.preventDefault();
-    setBusy(true);
-    setMessage(null);
-    try {
-      const data = await settingsApi.saveLlm({ apiKey, baseUrl, model });
-      setInfo((prev) => ({ ...prev, ...data }));
-      setApiKey('');
-      flash('success', '配置已保存到你自己的账号空间');
-    } catch (err) {
-      flash('error', err.message);
-    } finally {
-      setBusy(false);
-    }
+    const cfg = {
+      apiKey: apiKey.trim(),
+      baseUrl: baseUrl.trim(),
+      model: model.trim(),
+    };
+    setLocalLlmConfig(cfg);
+    setLocal(cfg);
+    setApiKey('');
+    flash('success', '配置已保存到本浏览器，后续请求将使用它');
   };
 
   const handleTest = async () => {
@@ -52,27 +62,16 @@ export default function SettingsPage() {
     }
   };
 
-  const handleClear = async () => {
-    setBusy(true);
-    setMessage(null);
-    try {
-      const data = await settingsApi.clearLlm();
-      setInfo((prev) => ({ ...prev, ...data }));
-      setApiKey('');
-      setBaseUrl(data.baseUrl || '');
-      setModel(data.model || '');
-      flash(
-        'success',
-        data.configured ? '已恢复服务器默认配置' : '已清除配置，使用 AI 功能前请重新配置 API Key'
-      );
-    } catch (err) {
-      flash('error', err.message);
-    } finally {
-      setBusy(false);
-    }
+  const handleReset = () => {
+    clearLocalLlmConfig();
+    setLocal(null);
+    setApiKey('');
+    setBaseUrl(serverDefault?.baseUrl || '');
+    setModel(serverDefault?.model || '');
+    flash('success', '已恢复服务器默认配置');
   };
 
-  if (!info) {
+  if (!serverDefault) {
     return <div className="text-sm text-gray-500">加载设置中…</div>;
   }
 
@@ -81,56 +80,54 @@ export default function SettingsPage() {
       <div>
         <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
           <KeyRound className="w-5 h-5 text-primary-600" />
-          API Key 设置
+          模型设置
         </h2>
         <p className="text-sm text-gray-500 mt-1">
-          配置保存在你自己的账号文件夹中，其他用户无法访问。密钥不会以明文回显。
+          默认使用硅基流动 Qwen/Qwen3-8B。填写自己的 API Key（可改 Base URL 与模型）即可更换模型；配置仅保存在本浏览器，密钥随请求加密传输，服务器不存储。
         </p>
       </div>
 
-      {info.configured ? (
+      {configured ? (
         <div className="flex items-center gap-2 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
-          已配置 API Key：<span className="font-mono">{info.apiKeyMasked}</span>
-          {info.isInitial && <span className="text-gray-500">（初始账号默认使用服务器配置）</span>}
+          当前生效：<span className="font-mono">{activeMasked}</span>
+          <span className="text-gray-500">· {activeModel}（{usingLocal ? '本浏览器配置' : '服务器默认'}）</span>
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          尚未配置 API Key，文献报告、论文分析等 AI 功能暂不可用，请在下方填写。
+          尚未配置 API Key，文献报告、论文写作等 AI 功能暂不可用，请在下方填写。
         </div>
       )}
 
       <form onSubmit={handleSave} className="card space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            API Key <span className="text-red-500">*</span>
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">API Key</label>
           <input
             className="input-field font-mono"
             type="password"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            placeholder={info.configured ? `已保存 ${info.apiKeyMasked}，输入新值可替换` : 'sk-...'}
+            placeholder={usingLocal ? `已保存 ${maskKey(local.apiKey)}，输入新值可替换` : 'sk-...（留空则使用服务器默认 Key）'}
             autoComplete="off"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Base URL（可选）</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Base URL</label>
           <input
             className="input-field font-mono"
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
-            placeholder="https://api.deepseek.com/v1"
+            placeholder="https://api.siliconflow.cn/v1"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">模型（可选）</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">模型</label>
           <input
             className="input-field font-mono"
             value={model}
             onChange={(e) => setModel(e.target.value)}
-            placeholder="deepseek-flash"
+            placeholder="Qwen/Qwen3-8B"
           />
         </div>
 
@@ -141,25 +138,29 @@ export default function SettingsPage() {
         )}
 
         <div className="flex gap-3">
-          <button type="submit" className="btn-primary" disabled={busy || !apiKey.trim()}>
-            保存
+          <button
+            type="submit"
+            className="btn-primary"
+            disabled={busy || (!apiKey.trim() && !baseUrl.trim() && !model.trim())}
+          >
+            保存到本浏览器
           </button>
           <button
             type="button"
             onClick={handleTest}
             className="px-4 py-2 rounded-lg text-sm font-medium border border-gray-300 text-gray-700 hover:bg-gray-100"
-            disabled={busy || (!apiKey.trim() && !info.configured)}
+            disabled={busy || (!apiKey.trim() && !configured)}
           >
             测试连接
           </button>
-          {info.configured && (
+          {local && (
             <button
               type="button"
-              onClick={handleClear}
+              onClick={handleReset}
               className="px-4 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50"
               disabled={busy}
             >
-              {info.isInitial ? '恢复默认' : '清除配置'}
+              恢复默认
             </button>
           )}
         </div>

@@ -20,6 +20,7 @@ export default function ResearchPage() {
   const [dateTo, setDateTo] = useState('');
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState(null);
+  const [streamText, setStreamText] = useState('');
   const [papers, setPapers] = useState([]);
   const [error, setError] = useState('');
   const [mode, setMode] = useState('report'); // 'report' | 'search' | 'precise'
@@ -41,6 +42,7 @@ export default function ResearchPage() {
     setLoading(true);
     setError('');
     setReport(null);
+    setStreamText('');
     setPapers([]);
 
     try {
@@ -52,8 +54,13 @@ export default function ResearchPage() {
         dateTo: dateTo || undefined,
       };
 
+      const onEvent = (ev) => {
+        if (ev.type === 'papers') setPapers(ev.papers || []);
+        else if (ev.type === 'delta') setStreamText((t) => t + ev.text);
+      };
+
       if (mode === 'report') {
-        const data = await crawlApi.generateReport(params);
+        const data = await crawlApi.generateReport(params, onEvent);
         setReport(data.report);
         setPapers(data.papers || []);
       } else if (mode === 'precise') {
@@ -61,7 +68,7 @@ export default function ResearchPage() {
           ...params,
           scenario,
           goal,
-        });
+        }, onEvent);
         setReport(data.report);
         setPapers(data.papers || []);
       } else {
@@ -73,6 +80,7 @@ export default function ResearchPage() {
       setError(err.message);
     } finally {
       setLoading(false);
+      setStreamText('');
     }
   };
 
@@ -243,7 +251,7 @@ export default function ResearchPage() {
         </button>
       </form>
 
-      {loading && (
+      {loading && !streamText && (
         <div className="card flex justify-center py-12">
           <LoadingSpinner
             text={
@@ -254,6 +262,15 @@ export default function ResearchPage() {
                   : '正在检索论文...'
             }
           />
+        </div>
+      )}
+
+      {loading && streamText && (
+        <div className="card mb-6">
+          <div className="mb-4">
+            <LoadingSpinner text="报告生成中，实时输出..." />
+          </div>
+          <MarkdownRenderer content={streamText} />
         </div>
       )}
 

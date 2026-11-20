@@ -35,3 +35,15 @@ Thumbs.db
 # Temp
 tmp/
 temp/
+
+# 论坛/比赛材料（与应用无关）
+docs/forum-assets/
+docs/forum-post.md
+dev/chrome-forum-profile/
+dev/competition-text.txt
+dev/forum-shots.mjs
+算法大赛-天池大赛-阿里云的赛制.html
+算法大赛-天池大赛-阿里云的赛制_files/
+
+# 旧账号系统数据库 schema（Sites 版无数据库）
+schema.sql

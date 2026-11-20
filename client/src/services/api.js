@@ -1,18 +1,30 @@
-const API_BASE = '/api';
-const TOKEN_KEY = 'auth_token';
+const API_BASE = '/functions/v1/app/api';
+const LLM_CONFIG_KEY = 'llm_config';
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY);
-export const setToken = (token) => localStorage.setItem(TOKEN_KEY, token);
-export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+export function getLocalLlmConfig() {
+  try {
+    const raw = localStorage.getItem(LLM_CONFIG_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export const setLocalLlmConfig = (cfg) => localStorage.setItem(LLM_CONFIG_KEY, JSON.stringify(cfg));
+export const clearLocalLlmConfig = () => localStorage.removeItem(LLM_CONFIG_KEY);
+
+function llmHeaders() {
+  const cfg = getLocalLlmConfig();
+  return cfg ? { 'X-LLM-Config': encodeURIComponent(JSON.stringify(cfg)) } : {};
+}
 
 async function request(url, options = {}) {
-  const token = getToken();
   const response = await fetch(`${API_BASE}${url}`, {
     headers: {
       ...(options.body instanceof FormData
         ? {}
         : { 'Content-Type': 'application/json' }),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...llmHeaders(),
     },
     ...options,
   });
@@ -21,17 +33,12 @@ async function request(url, options = {}) {
   try {
     data = await response.json();
   } catch (err) {
-    // Server returned non-JSON response (likely HTML error page)
     const text = await response.text().catch(() => '');
     const errorMsg = text.slice(0, 200) || `请求失败 (${response.status}) - 非 JSON 响应`;
     throw new Error(errorMsg);
   }
 
   if (!response.ok) {
-    if (response.status === 401 && !url.startsWith('/auth/')) {
-      clearToken();
-      window.dispatchEvent(new Event('auth:expired'));
-    }
     const error = new Error(data.error || `请求失败 (${response.status})`);
     error.status = response.status;
     error.code = data.code;
@@ -41,22 +48,91 @@ async function request(url, options = {}) {
   return data;
 }
 
+// SSE 流式请求：长任务（报告/相关工作/润色/参考文献）逐事件回调，done 事件为最终结果
+async function requestSSE(url, body, onEvent) {
+  const isForm = body instanceof FormData;
+  const response = await fetch(`${API_BASE}${url}`, {
+    method: 'POST',
+    headers: {
+      ...(isForm ? {} : { 'Content-Type': 'application/json' }),
+      ...llmHeaders(),
+    },
+    body: isForm ? body : JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    let data = {};
+    try {
+      data = await response.json();
+    } catch {
+      // non-JSON error body
+    }
+    const error = new Error(data.error || `请求失败 (${response.status})`);
+    error.status = response.status;
+    error.code = data.code;
+    throw error;
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('text/event-stream')) {
+    return response.json();
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+  let donePayload = null;
+  let streamError = null;
+
+  const handleFrame = (frame) => {
+    const dataLines = frame
+      .split('\n')
+      .filter((l) => l.startsWith('data:'))
+      .map((l) => l.slice(5).trim());
+    if (dataLines.length === 0) return;
+    let event;
+    try {
+      event = JSON.parse(dataLines.join('\n'));
+    } catch {
+      return;
+    }
+    if (event.type === 'done') donePayload = event;
+    else if (event.type === 'error') streamError = event;
+    else if (onEvent) onEvent(event);
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf('\n\n')) !== -1) {
+      handleFrame(buf.slice(0, idx));
+      buf = buf.slice(idx + 2);
+    }
+  }
+  if (buf.trim()) handleFrame(buf);
+
+  if (streamError) {
+    const error = new Error(streamError.error || '请求失败');
+    error.code = streamError.code;
+    throw error;
+  }
+  if (!donePayload) throw new Error('连接中断，未收到完整结果，请重试');
+  return donePayload;
+}
+
 async function requestBlob(url, body) {
-  const token = getToken();
   const response = await fetch(`${API_BASE}${url}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...llmHeaders(),
     },
     body: JSON.stringify(body),
   });
 
   if (!response.ok) {
-    if (response.status === 401) {
-      clearToken();
-      window.dispatchEvent(new Event('auth:expired'));
-    }
     let data = {};
     try {
       data = await response.json();
@@ -74,36 +150,9 @@ async function requestBlob(url, body) {
   return { blob: await response.blob(), filename: match ? match[1] : 'download' };
 }
 
-// 账号
-export const authApi = {
-  register: (username, password) =>
-    request('/auth/register', {
-      method: 'POST',
-      body: JSON.stringify({ username, password }),
-    }),
-
-  login: (username, password) =>
-    request('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ username, password }),
-    }),
-
-  logout: () => request('/auth/logout', { method: 'POST' }),
-
-  me: () => request('/auth/me'),
-};
-
-// 个人设置（API Key 等）
+// 个人设置（默认配置展示 + 连接测试；用户配置存浏览器本地）
 export const settingsApi = {
   getLlm: () => request('/settings/llm'),
-
-  saveLlm: (config) =>
-    request('/settings/llm', {
-      method: 'PUT',
-      body: JSON.stringify(config),
-    }),
-
-  clearLlm: () => request('/settings/llm', { method: 'DELETE' }),
 
   testLlm: (config) =>
     request('/settings/llm/test', {
@@ -120,62 +169,28 @@ export const crawlApi = {
       body: JSON.stringify(params),
     }),
 
-  generateReport: (params) =>
-    request('/crawl/report', {
-      method: 'POST',
-      body: JSON.stringify(params),
-    }),
+  generateReport: (params, onEvent) => requestSSE('/crawl/report', params, onEvent),
 
-  preciseReport: (params) =>
-    request('/crawl/precise-report', {
-      method: 'POST',
-      body: JSON.stringify(params),
-    }),
-};
-
-// 创新点分析
-export const innovationApi = {
-  analyze: (files) => {
-    const formData = new FormData();
-    files.forEach((file) => formData.append('files', file));
-    return request('/innovation/analyze', {
-      method: 'POST',
-      body: formData,
-    });
-  },
+  preciseReport: (params, onEvent) => requestSSE('/crawl/precise-report', params, onEvent),
 };
 
 // 参考文献确认
 export const referenceApi = {
-  check: (references) =>
-    request('/reference/check', {
-      method: 'POST',
-      body: JSON.stringify({ references }),
-    }),
+  check: (references, onEvent) => requestSSE('/reference/check', { references }, onEvent),
 
-  checkPdf: (file) => {
+  checkPdf: (file, onEvent) => {
     const formData = new FormData();
     formData.append('file', file);
-    return request('/reference/check-pdf', {
-      method: 'POST',
-      body: formData,
-    });
+    return requestSSE('/reference/check-pdf', formData, onEvent);
   },
 };
 
 // 论文写作
 export const paperWritingApi = {
-  relatedWork: (abstract) =>
-    request('/paper-writing/related-work', {
-      method: 'POST',
-      body: JSON.stringify({ abstract }),
-    }),
+  relatedWork: (abstract, onEvent) => requestSSE('/paper-writing/related-work', { abstract }, onEvent),
 
-  polishWriting: (text, polishType, format) =>
-    request('/paper-writing/polish', {
-      method: 'POST',
-      body: JSON.stringify({ text, polishType, format }),
-    }),
+  polishWriting: (text, polishType, format, onEvent) =>
+    requestSSE('/paper-writing/polish', { text, polishType, format }, onEvent),
 
   parseDoc: (file) => {
     const formData = new FormData();
@@ -191,21 +206,3 @@ export const paperWritingApi = {
 
 // 健康检查
 export const healthCheck = () => request('/health');
-
-// 论文分析（创新点分析 + 论文先修罗盘）
-export const paperCompassApi = {
-  analyze: (params) => {
-    // params: { paperInput?, files?, memoryPath?, lang? }
-    const formData = new FormData();
-    if (params.paperInput) formData.append('paperInput', params.paperInput);
-    if (params.memoryPath) formData.append('memoryPath', params.memoryPath);
-    if (params.lang) formData.append('lang', params.lang);
-    if (params.files) {
-      params.files.forEach((file) => formData.append('files', file));
-    }
-    return request('/paper-compass/analyze', {
-      method: 'POST',
-      body: formData,
-    });
-  },
-};

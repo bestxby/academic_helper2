@@ -19,6 +19,7 @@ export default function ReferenceTab() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
+  const [checkedCount, setCheckedCount] = useState(0);
   const [error, setError] = useState('');
 
   const addRef = () => setReferences([...references, '']);
@@ -33,16 +34,21 @@ export default function ReferenceTab() {
     setLoading(true);
     setError('');
     setResults(null);
+    setCheckedCount(0);
+
+    const onEvent = (ev) => {
+      if (ev.type === 'result') setCheckedCount((c) => c + 1);
+    };
 
     try {
       if (mode === 'text') {
         const validRefs = references.filter((r) => r.trim());
         if (validRefs.length === 0) return;
-        const data = await referenceApi.check(validRefs);
+        const data = await referenceApi.check(validRefs, onEvent);
         setResults(data);
       } else {
         if (!file) return;
-        const data = await referenceApi.checkPdf(file);
+        const data = await referenceApi.checkPdf(file, onEvent);
         setResults(data);
       }
     } catch (err) {
@@ -147,7 +153,7 @@ export default function ReferenceTab() {
 
       {loading && (
         <div className="card flex justify-center py-12">
-          <LoadingSpinner text="正在逐条验证参考文献，请耐心等待..." />
+          <LoadingSpinner text={`正在逐条验证参考文献（已完成 ${checkedCount} 条），请耐心等待...`} />
         </div>
       )}
 

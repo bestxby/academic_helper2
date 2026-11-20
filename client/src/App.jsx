@@ -1,42 +1,17 @@
 import { Routes, Route, NavLink, Navigate, useLocation } from 'react-router-dom';
-import {
-  Search,
-  FileText,
-  GraduationCap,
-  FileEdit,
-  Settings,
-  LogOut,
-  UserCircle,
-} from 'lucide-react';
+import { Search, GraduationCap, FileEdit, Settings } from 'lucide-react';
 import ResearchPage from './pages/ResearchPage';
-import PaperAnalysisPage from './pages/PaperAnalysisPage';
 import PaperWritingPage from './pages/PaperWritingPage';
-import LoginPage from './pages/LoginPage';
 import SettingsPage from './pages/SettingsPage';
-import { AuthProvider, useAuth } from './context/AuthContext';
 
 const navItems = [
   { to: '/', icon: Search, label: '文献调研' },
-  { to: '/paper-analysis', icon: FileText, label: '论文分析' },
   { to: '/paper-writing', icon: FileEdit, label: '论文写作' },
   { to: '/settings', icon: Settings, label: '设置' },
 ];
 
 function Shell() {
-  const { user, loading, logout } = useAuth();
   const location = useLocation();
-
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center text-sm text-gray-500">
-        加载中…
-      </div>
-    );
-  }
-
-  if (!user) {
-    return <LoginPage />;
-  }
 
   return (
     <div className="flex h-screen">
@@ -48,7 +23,7 @@ function Shell() {
             <h1 className="text-lg font-bold text-gray-900">AI 学术助手</h1>
           </div>
           <p className="text-xs text-gray-500 mt-1">
-            文献检索 · 创新分析 · 论文写作
+            文献检索 · 论文写作 · 参考文献
           </p>
         </div>
 
@@ -73,20 +48,7 @@ function Shell() {
         </nav>
 
         <div className="p-4 border-t border-gray-200">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 min-w-0">
-              <UserCircle className="w-5 h-5 text-gray-400 shrink-0" />
-              <span className="text-sm text-gray-700 truncate">{user.username}</span>
-            </div>
-            <button
-              onClick={logout}
-              title="退出登录"
-              className="text-gray-400 hover:text-red-600 transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
-          </div>
-          <p className="text-xs text-gray-400 mt-2">Academic Helper v1.0</p>
+          <p className="text-xs text-gray-400">Academic Helper · QSite</p>
         </div>
       </aside>
 
@@ -96,9 +58,6 @@ function Shell() {
         <div className={location.pathname === '/' ? '' : 'hidden'}>
           <ResearchPage />
         </div>
-        <div className={location.pathname === '/paper-analysis' ? '' : 'hidden'}>
-          <PaperAnalysisPage />
-        </div>
         <div className={location.pathname === '/paper-writing' ? '' : 'hidden'}>
           <PaperWritingPage />
         </div>
@@ -107,7 +66,6 @@ function Shell() {
         </div>
         <Routes>
           <Route path="/" element={null} />
-          <Route path="/paper-analysis" element={null} />
           <Route path="/paper-writing" element={null} />
           <Route path="/settings" element={null} />
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -118,9 +76,5 @@ function Shell() {
 }
 
 export default function App() {
-  return (
-    <AuthProvider>
-      <Shell />
-    </AuthProvider>
-  );
+  return <Shell />;
 }

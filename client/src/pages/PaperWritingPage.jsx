@@ -127,6 +127,8 @@ function RelatedWorkTab() {
   const [abstract, setAbstract] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
+  const [streamText, setStreamText] = useState('');
+  const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [exporting, setExporting] = useState('');
 
@@ -136,13 +138,25 @@ function RelatedWorkTab() {
     setLoading(true);
     setError('');
     setResult(null);
+    setStreamText('');
+    setStatus('');
     try {
-      const data = await paperWritingApi.relatedWork(abstract.trim());
+      const data = await paperWritingApi.relatedWork(abstract.trim(), (ev) => {
+        if (ev.type === 'progress' && ev.stage === 'keywords') {
+          setStatus(`已提取关键词：${(ev.keywords || []).join('、')}，正在检索论文...`);
+        } else if (ev.type === 'progress' && ev.stage === 'papers') {
+          setStatus(`检索到 ${ev.papers.length} 篇论文，正在生成综述...`);
+        } else if (ev.type === 'delta') {
+          setStreamText((t) => t + ev.text);
+        }
+      });
       setResult(data);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
+      setStreamText('');
+      setStatus('');
     }
   };
 
@@ -181,7 +195,7 @@ function RelatedWorkTab() {
           className="btn-primary w-full flex items-center justify-center gap-2"
         >
           {loading ? (
-            <LoadingSpinner text="正在检索论文并生成相关工作综述..." />
+            <LoadingSpinner text={status || '正在检索论文并生成相关工作综述...'} />
           ) : (
             <>
               <BookOpen className="w-4 h-4" />
@@ -192,6 +206,15 @@ function RelatedWorkTab() {
       </form>
 
       <ErrorCard error={error} />
+
+      {loading && streamText && (
+        <div className="card">
+          <div className="mb-3">
+            <LoadingSpinner text="综述生成中，实时输出..." />
+          </div>
+          <MarkdownRenderer content={streamText} />
+        </div>
+      )}
 
       {result && (
         <div className="card">

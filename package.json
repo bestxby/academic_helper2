@@ -32,7 +32,9 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
-    "nodemon": "^3.1.4"
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.1.4",
+    "unpdf": "^1.7.0"
   },
   "nodemonConfig": {
     "ignore": [
