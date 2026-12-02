@@ -85,7 +85,7 @@ test -f .env || cp .env.example .env
 
 #### 模式 B：实验室私有离线部署（本地 GPU + 混合检索）
 
-项目实测环境为两张 A100 80 GB，需要预先准备模型权重、CUDA 以及包含 vLLM、PyTorch、Transformers 的 Python 环境。在启动终端导出 `CUDA_VENV`、`LLM_MODEL_PATH`、`VERIFIER_MODEL_PATH`、`EMBEDDING_MODEL_PATH`、`RERANKER_MODEL_PATH`，并在 `.env` 中将各模型服务地址指向本机回环 IP、模型名与 [模型启动脚本](scripts/start_local_models.sh) 对齐：
+需要预先准备本地多卡大显存 GPU 环境、模型权重、CUDA 以及包含 vLLM、PyTorch、Transformers 的 Python 环境。在启动终端导出 `CUDA_VENV`、`LLM_MODEL_PATH`、`VERIFIER_MODEL_PATH`、`EMBEDDING_MODEL_PATH`、`RERANKER_MODEL_PATH`，并在 `.env` 中将各模型服务地址指向本机回环 IP、模型名与 [模型启动脚本](scripts/start_local_models.sh) 对齐：
 
 ```bash
 HF_HUB_OFFLINE=1 ./scripts/start_local_models.sh
@@ -135,7 +135,7 @@ HF_HUB_OFFLINE=1 ./scripts/start_local_models.sh
 
 | 评测项 | 实测结果与实验口径 |
 | --- | --- |
-| 固定 16 题基准（Run 4） | 双 A100、单任务并发、单题预算 240s：16/16 完成，16/16 作答/拒答判断正确；中位耗时 135.1s，P95 224.0s。在 13 份未拒答报告中，引文元数据有效率 100%，论断支持率 73.91%，子问题覆盖率 84.62%。 |
+| 固定 16 题基准（Run 4） | 本地多卡 GPU 私有部署、单任务并发、单题预算 240s：16/16 完成，16/16 作答/拒答判断正确；中位耗时 135.1s，P95 224.0s。在 13 份未拒答报告中，引文元数据有效率 100%，论断支持率 73.91%，子问题覆盖率 84.62%。 |
 | 跨学科扩展 24 题 | 原始运行中 18 题生成报告，作答/拒答判断正确 6/24；末段 3 题遭遇模型连接错误，题目跨度与服务稳定性均影响了最终表现。 |
 | 大体积 PDF 入库与检索 | 单份 125 页、7.22 MB 的 PDF 入库耗时 42.469s；入库后 5 次混合检索中位耗时 0.652s。 |
 
