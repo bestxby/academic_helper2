@@ -1,0 +1,29 @@
+[
+  {
+    "task": 1,
+    "seconds": 8.582,
+    "status": "finished",
+    "stop_reason": "duplicate_query",
+    "verifier_traces": [
+      "Qwen3-30B-A3B-Instruct-2507"
+    ]
+  },
+  {
+    "task": 2,
+    "seconds": 10.256,
+    "status": "finished",
+    "stop_reason": "duplicate_query",
+    "verifier_traces": [
+      "Qwen3-30B-A3B-Instruct-2507"
+    ]
+  },
+  {
+    "task": 3,
+    "seconds": 10.085,
+    "status": "finished",
+    "stop_reason": "duplicate_query",
+    "verifier_traces": [
+      "Qwen3-30B-A3B-Instruct-2507"
+    ]
+  }
+]

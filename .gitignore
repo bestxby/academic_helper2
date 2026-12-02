@@ -13,6 +13,18 @@ data/vector-store/
 data/users/
 data/app.db
 data/app.db-*
+data/research_v2.db
+data/research_v2.db-*
+data/pdf_cache/
+
+# Python / uv
+.venv/
+ai_service/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 
 # Build output
 client/dist/
@@ -35,3 +47,25 @@ Thumbs.db
 # Temp
 tmp/
 temp/
+
+# Local per-task databases and downloaded source PDFs for evaluation
+docs/competition-evidence/eval_runs/.work_*/
+/data/eval_work/
+
+# Isolated databases created by the browser and backend regression suites
+/ai_service/tests/*.db
+/ai_service/tests/*.db-*
+/ai_service/tests/*.sqlite*
+
+# Temporary environment file during credential rotation
+/.public-demo-*/
+
+# Local assistant config, internal sprint checklists, templates, and legacy media
+.claude/settings.local.json
+/ask.txt
+/优化清单.md
+/冲刺优化清单_v2.md
+/优化与测试清单_v3.md
+/Academic_Helper_2.0_竞赛作品开发实施总纲.pdf
+/*作品说明文档（模板）.docx
+/docs/competition-evidence/sprint-v3/研途演示_1080p.mp4

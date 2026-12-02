@@ -54,6 +54,14 @@ function verifyPassword(user, password) {
   return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(user.password_hash, 'hex'));
 }
 
+const changePassword = db.transaction((userId, password) => {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const updated = db.prepare('UPDATE users SET password_hash=?, salt=? WHERE id=?')
+    .run(hashPassword(password, salt), salt, userId);
+  if (!updated.changes) throw new Error('账号不存在');
+  db.prepare('DELETE FROM sessions WHERE user_id=?').run(userId);
+});
+
 function createSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
   db.prepare('INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)').run(
@@ -88,6 +96,9 @@ function seedInitialUser() {
 
   const username = process.env.INITIAL_USERNAME || 'admin';
   let password = process.env.INITIAL_PASSWORD;
+  if (config.publicDemo && (!password || password.length < 16)) {
+    throw new Error('公网实例首次启动前需配置至少 16 位的 INITIAL_PASSWORD');
+  }
   let generated = false;
   if (!password) {
     password = crypto.randomBytes(9).toString('base64url');
@@ -108,6 +119,7 @@ module.exports = {
   getUserByUsername,
   getUserById,
   verifyPassword,
+  changePassword,
   createSession,
   getSessionUser,
   deleteSession,

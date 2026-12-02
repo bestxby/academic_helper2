@@ -1,0 +1,6 @@
+{
+  "verdict": "unverified",
+  "issue_type": "verifier_error",
+  "degraded": true,
+  "notes": "核验模型调用失败: APIConnectionError"
+}

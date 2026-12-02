@@ -1,3 +1,6 @@
+import { useAuth } from '../context/AuthContext';
+import ProjectDraft, { RevisionReview } from '../components/ProjectDraft';
+import { useDraft } from '../context/ProjectContext';
 import { useRef, useState } from 'react';
 import {
   BookOpen,
@@ -17,6 +20,7 @@ import MarkdownRenderer from '../components/MarkdownRenderer';
 import ReferenceTab from '../components/ReferenceTab';
 
 const TABS = [
+  { key: "draft", label: "项目草稿", icon: BookOpen },
   { key: 'related', label: '相关工作生成', icon: BookOpen },
   { key: 'polish', label: '写作润色', icon: Sparkles },
   { key: 'reference', label: '参考文献确认', icon: BookCheck },
@@ -124,7 +128,7 @@ function DocInput({ value, onChange, accept, placeholder, rows = 10, label }) {
 
 // ==================== Tab 0: 相关工作生成 ====================
 function RelatedWorkTab() {
-  const [abstract, setAbstract] = useState('');
+  const [abstract, setAbstract] = useDraft("related-abstract", '');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -234,7 +238,7 @@ function RelatedWorkTab() {
 // ==================== Tab 1: 写作润色 ====================
 function WritingPolishTab() {
   const [format, setFormat] = useState('word'); // 'word' | 'latex'
-  const [text, setText] = useState('');
+  const [text, setText, saveStatus] = useDraft("polish-text", '');
   const [polishType, setPolishType] = useState('full');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -249,7 +253,7 @@ function WritingPolishTab() {
     setResult(null);
     try {
       const data = await paperWritingApi.polishWriting(text.trim(), polishType, format);
-      setResult(data);
+      setResult({ ...data, original: text });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -382,6 +386,9 @@ function WritingPolishTab() {
                   : '导出 Word (.docx)'}
             </button>
           </div>
+          {result.original === text && <RevisionReview original={text} suggested={result.polished} apply={value => {
+            setText(value); setResult({...result, original: null, polished: value, result: value});
+          }} />}
           {format === 'latex' ? (
             <pre className="whitespace-pre-wrap text-sm bg-gray-50 border border-gray-200 rounded-lg p-4 max-h-[600px] overflow-y-auto font-mono">
               {result.polished}
@@ -397,7 +404,10 @@ function WritingPolishTab() {
 
 // ==================== 主页面 ====================
 export default function PaperWritingPage() {
-  const [activeTab, setActiveTab] = useState('related');
+  const { site } = useAuth();
+  const [activeTab, setActiveTab] = useDraft("writing-tab", 'related');
+
+  if (site?.publicDemo) return <div className="p-4 sm:p-6"><ProjectDraft /></div>;
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
@@ -406,7 +416,7 @@ export default function PaperWritingPage() {
         <p className="text-gray-500 mt-1">相关工作生成 · 写作润色 · 参考文献确认</p>
       </div>
 
-      <div className="flex gap-1 mb-6 bg-gray-100 rounded-lg p-1">
+      <div className="flex flex-wrap gap-1 mb-6 bg-gray-100 rounded-lg p-1">
         {TABS.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
@@ -423,6 +433,7 @@ export default function PaperWritingPage() {
         ))}
       </div>
 
+      {activeTab === 'draft' && <ProjectDraft />}
       {activeTab === 'related' && <RelatedWorkTab />}
       {activeTab === 'polish' && <WritingPolishTab />}
       {activeTab === 'reference' && <ReferenceTab />}

@@ -1,0 +1,35 @@
+[
+  {
+    "task": 1,
+    "job_id": "job_b4d32cddfc3b",
+    "errors": [],
+    "seconds": 60.621,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "verifier_traces": [
+      "Qwen3-30B-A3B-Instruct-2507"
+    ]
+  },
+  {
+    "task": 2,
+    "job_id": "job_5ac9c496e027",
+    "errors": [],
+    "seconds": 68.744,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "verifier_traces": [
+      "Qwen3-30B-A3B-Instruct-2507"
+    ]
+  },
+  {
+    "task": 3,
+    "job_id": "job_a00a388aec40",
+    "errors": [],
+    "seconds": 62.705,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "verifier_traces": [
+      "Qwen3-30B-A3B-Instruct-2507"
+    ]
+  }
+]

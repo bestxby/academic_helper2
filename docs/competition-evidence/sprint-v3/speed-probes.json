@@ -1,0 +1,56 @@
+[
+  {
+    "model": "Qwen3.5-122B-A10B",
+    "repeat": 1,
+    "completion_tokens": 200,
+    "ttft_s": 0.2958,
+    "total_s": 3.7298,
+    "observed_tokens_per_s": 53.6,
+    "text": "**结论：不支持。**\n\n**证据边界解释：**\n\n1.  **实验场景不匹配（核心矛盾）**：\n    *   **材料事实**：实验是在\"Kubernetes 技术文档问答”这一特定任务上进行的。这属于自然语言处理（NLP）领域的文本生成或检索任务。\n    *   **目标场景**：需要证明的是\"6G 运维”场景。6G 运维涉及无线通信网络管理、信号处理、资源调度等实时性要求极高的通信工程领域。\n    *   **边界判定**：文档问答的模型微调效果（如准确率、响应速度）无法直接推导或迁移到 6G 网络运维的时延表现上。两者在数据分布、任务逻辑和系统架构上完全不同。\n\n2.  **关键指标缺失**：\n    *   **材料事实**：材料仅提及实验对象和任务类型，未提及任何关于“时延”的具体"
+  },
+  {
+    "model": "Qwen3.5-122B-A10B",
+    "repeat": 2,
+    "completion_tokens": 200,
+    "ttft_s": 0.2238,
+    "total_s": 2.361,
+    "observed_tokens_per_s": 84.7,
+    "text": "**结论：不支持。**\n\n**证据边界解释：**\n\n1.  **实验场景不匹配（核心矛盾）**：\n    *   **材料事实**：实验是在\"Kubernetes 技术文档问答”这一特定任务上进行的。这属于自然语言处理（NLP）领域的文本生成或检索任务。\n    *   **目标场景**：需要证明的是\"6G 运维”场景。6G 运维涉及无线通信网络管理、信号处理、资源调度等实时性要求极高的通信工程领域。\n    *   **边界判定**：文档问答的模型微调效果（如准确率、响应速度）无法直接推导或迁移到 6G 网络运维的时延表现上。两者在数据分布、任务逻辑和系统架构上完全不同。\n\n2.  **关键指标缺失**：\n    *   **材料事实**：材料仅提及实验对象和任务类型，未提及任何关于“时延”的具体"
+  },
+  {
+    "model": "Qwen3.5-122B-A10B",
+    "repeat": 3,
+    "completion_tokens": 200,
+    "ttft_s": 0.1662,
+    "total_s": 2.9119,
+    "observed_tokens_per_s": 68.7,
+    "text": "**结论：不支持。**\n\n**证据边界解释：**\n\n1.  **实验场景不匹配（核心矛盾）**：\n    *   **材料事实**：实验是在\"Kubernetes 技术文档问答”这一特定任务上进行的。这属于自然语言处理（NLP）领域的文本生成或检索任务。\n    *   **目标场景**：需要证明的是\"6G 运维”场景。6G 运维涉及无线通信网络管理、信号处理、资源调度等实时性要求极高的通信工程领域。\n    *   **边界判定**：文档问答的模型微调效果（如准确率、响应速度）无法直接推导或迁移到 6G 网络运维的时延表现上。两者在数据分布、任务逻辑和系统架构上存在本质差异。\n\n2.  **关键指标缺失**：\n    *   **材料事实**：材料仅提及实验对象和任务类型，未提及任何关于“时延"
+  },
+  {
+    "model": "Qwen3-30B-A3B-Instruct-2507",
+    "repeat": 1,
+    "completion_tokens": 200,
+    "ttft_s": 0.1011,
+    "total_s": 1.4403,
+    "observed_tokens_per_s": 138.9,
+    "text": "结论：不能证明 LoRA 在 6G 运维中降低 20% 时延。\n\n解释证据边界：\n\n1. 实验条件：  \n   - 该实验在 Kubernetes 技术文档问答任务上进行，即：使用 LoRA（Low-Rank Adaptation）方法对 Kubernetes 相关文档问答模型进行的训练或 adaptation 实验。  \n   - 该任务属于 NLP 问答系统，涉及 model fine-tuning on technical documentation，但不涉及 6G 网络、 wireless communication、或 real-time network operation。  \n   - 实验环境：基于 Kubernetes 的 documentation QA， likely using standard NLP datasets (如 SQuAD-like) and LLMs (如 BERT, LLaMA, etc.) with LoRA adaptation.  \n   - 没有提及 6G 网络 infrastructure、基站、用户设备、 or network control plane。\n\n2. 指标：  \n"
+  },
+  {
+    "model": "Qwen3-30B-A3B-Instruct-2507",
+    "repeat": 2,
+    "completion_tokens": 200,
+    "ttft_s": 0.0493,
+    "total_s": 1.3888,
+    "observed_tokens_per_s": 144.0,
+    "text": "结论：不能证明 LoRA 在 6G 运维中降低 20% 时延。\n\n解释证据边界：\n\n1. 实验条件：  \n   - 该 LoRA 实验在 Kubernetes 技术文档问答任务上进行。  \n   - 这意味着实验的场景是 Kubernetes 的文档问答，即基于文本的检索或生成任务，而非 real-time network operation（如 6G 网络切片、基站调度、用户移动管理等）。  \n   - 实验的 deployment environment 是 Kubernetes 集群，但 Kubernetes 本身是 container orchestration 平台，用于 managing cloud-native applications，不直接 represent 6G 网络 infrastructure。  \n   - 实验的 input 是 technical documentation queries（如 “How to scale a Kubernetes service?”），输出是 text-based answers，而非 network control signals or real-time data processing。\n\n2. 指标：  \n   - 实验的 evaluation metric"
+  },
+  {
+    "model": "Qwen3-30B-A3B-Instruct-2507",
+    "repeat": 3,
+    "completion_tokens": 200,
+    "ttft_s": 0.0322,
+    "total_s": 1.3721,
+    "observed_tokens_per_s": 145.8,
+    "text": "结论：不能证明 LoRA 在 6G 运维中降低 20% 时延。\n\n解释证据边界：\n\n1. 实验条件：  \n   - 该 LoRA 实验在 Kubernetes 技术文档问答任务上进行。  \n   - 这意味着实验的场景是 Kubernetes 的文档问答，即基于文本检索和问答的 NLP 任务，而非 6G 网络运维的 real-time 网络 control 或 data transmission 任务。  \n   - 实验的 hardware/infrastructure 环境、网络 topology、 latency-sensitive 业务场景（如 URLLC）未提及，因此无法 infer 与 6G 网络的 1ms 级 latency 要求对应。\n\n2. 指标：  \n   - 实验的 evaluation metric 是 问答任务的 accuracy、F1 score 或 response time in document retrieval —— 这些 are not equivalent to"
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "task": "X22",
+    "job_id": "job_X22_851999",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "Curated LLM: Synergy of LLMs and Data Curation for tabular augmentation in low-data regimes",
+        "year": 2024,
+        "doi": "10.48550/arxiv.2312.12112",
+        "arxiv_id": "2312.12112",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Data Augmentation using LLMs: Data Perspectives, Learning Paradigms and Challenges",
+        "year": 2024,
+        "doi": "10.18653/v1/2024.findings-acl.97",
+        "arxiv_id": null,
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Demystifying Instruction Mixing for Fine-tuning Large Language Models",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2312.10793",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Evaluating Fine-Tuning Efficiency of Human-Inspired Learning Strategies in Medical Question Answering",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2408.07888",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Holistic Data Scheduler for LLM Pre-training via Multi-Objective Reinforcement Learning",
+        "year": 2026,
+        "doi": "10.1145/3770854.3780325",
+        "arxiv_id": "2606.24133",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Privacy Measurement in Tabular Synthetic Data: State of the Art and Future Research Directions",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2311.17453",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429",
+      "pdf_download(IVOA Recommendation error"
+    ]
+  },
+  {
+    "task": "X23",
+    "job_id": "job_X23_fa189a",
+    "year_from": 2025,
+    "year_to": 2026,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv error",
+      "openalex 429",
+      "openalex error"
+    ]
+  },
+  {
+    "task": "X24",
+    "job_id": "job_X24_27ff98",
+    "year_from": 2024,
+    "year_to": 2024,
+    "status": "finished",
+    "stop_reason": "insufficient_relevance",
+    "evidence": [
+      {
+        "title": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2410.05779",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "LuminiRAG: Vision-Enhanced Graph RAG for Complex Multi-Modal Document Understanding",
+        "year": 2024,
+        "doi": "10.36227/techrxiv.173386549.94077641/v1",
+        "arxiv_id": null,
+        "verified_status": "metadata_grounded"
+      }
+    ],
+    "verdicts": {
+      "unverified": 2
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": []
+  }
+]

@@ -1,0 +1,2 @@
+{"cold_start_s": 2.054, "profile": "laptop", "retrieval_mode": "sparse", "offline": false, "status": "full_text", "hit_page": 2, "dense": false}
+{"cold_start_s": 2.022, "profile": "private", "retrieval_mode": "hybrid", "offline": true, "status": "full_text", "hit_page": 2, "dense": true, "job_status": "finished", "stop_reason": "max_iterations_reached", "pages": [2]}

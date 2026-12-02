@@ -4,7 +4,6 @@ const upload = require('../middleware/upload');
 const { checkReferences } = require('../services/reference-checker');
 const { extractText } = require('../services/pdf-parser');
 const { chat } = require('../services/llm');
-const { loadPrompt } = require('../utils/prompt-loader');
 const logger = require('../utils/logger');
 
 // 直接提交参考文献列表进行确认
@@ -18,42 +17,13 @@ router.post('/check', async (req, res) => {
 
     const results = await checkReferences(references);
 
-    // 用 LLM 生成标准引用格式
-    const systemPrompt = loadPrompt('reference-check');
-    const foundRefs = results.filter((r) => r.status === 'found');
-
-    let formattedResults = results;
-
-    if (foundRefs.length > 0) {
-      const refsText = foundRefs
-        .map(
-          (r, i) =>
-            `[${i + 1}] 原文: ${r.original}\n搜索结果: ${r.found?.title || ''} | ${r.found?.meta || ''}`
-        )
-        .join('\n\n');
-
-      const messages = [
-        { role: 'system', content: systemPrompt },
-        {
-          role: 'user',
-          content: `请为以下已确认的参考文献生成标准引用格式（GB/T 7714 和 BibTeX）:\n\n${refsText}`,
-        },
-      ];
-
-      const formatResult = await chat(messages, { temperature: 0.3 });
-
-      formattedResults = results.map((r) => ({
-        ...r,
-        formattedCitations: r.status === 'found' ? formatResult : null,
-      }));
-    }
-
     res.json({
       total: references.length,
       found: results.filter((r) => r.status === 'found').length,
       uncertain: results.filter((r) => r.status === 'uncertain').length,
       notFound: results.filter((r) => r.status === 'not_found').length,
-      results: formattedResults,
+      formattedSummary: null,
+      results,
     });
   } catch (err) {
     logger.error('Reference check endpoint error', err);

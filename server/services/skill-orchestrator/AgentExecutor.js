@@ -13,24 +13,24 @@ const logger = require('../../utils/logger');
 
 // Section extraction patterns from agent markdown
 const SECTION_PATTERNS = [
-  { name: 'role', pattern: /^## Role Definition\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'corePrinciples', pattern: /^## Core Principles\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'process', pattern: /^## Process\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'outputFormat', pattern: /^## Output Format\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'qualityCriteria', pattern: /^## Quality Criteria\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'socraticMode', pattern: /^## Socratic Mode[^\n]*\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'antiPatterns', pattern: /^## Anti-Patterns[^\n]*\n([\s\S]*?)(?=^## |\Z)/m },
-  { name: 'synthesisMethods', pattern: /^## Synthesis Methods\n([\s\S]*?)(?=^## |\Z)/m },
+  { name: 'role', pattern: /^## Role Definition\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'corePrinciples', pattern: /^## Core Principles\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'process', pattern: /^## Process\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'outputFormat', pattern: /^## Output Format\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'qualityCriteria', pattern: /^## Quality Criteria\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'socraticMode', pattern: /^## Socratic Mode[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'antiPatterns', pattern: /^## Anti-Patterns[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
+  { name: 'synthesisMethods', pattern: /^## Synthesis Methods\n([\s\S]*?)(?=^## |(?![\s\S]))/m },
 ];
 
 /**
  * Extract a section from agent markdown content
  */
 function extractSection(content, sectionName) {
-  const pattern = SECTION_PATTERNS.find(s => s.name === sectionName);
-  if (!pattern) return null;
+  const entry = SECTION_PATTERNS.find(s => s.name === sectionName);
+  if (!entry) return null;
 
-  const match = content.match(pattern);
+  const match = content.match(entry.pattern);
   if (!match || !match[1]) return null;
   return match[1].trim();
 }

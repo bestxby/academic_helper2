@@ -1,0 +1,14 @@
+{
+  "total_tasks": 16,
+  "failure_count": 0,
+  "task_completion_rate": 1.0,
+  "abstention_accuracy": 0.8125,
+  "mean_citation_validity": 0.7731,
+  "mean_claim_support": 0.7424,
+  "mean_sub_question_coverage": 0.9563,
+  "mean_invalid_citations": 0.125,
+  "mean_iterations": 0.5,
+  "latency_p50_ms": 106133.0,
+  "latency_p95_ms": 178489.0,
+  "mean_tokens": 14644.4375
+}

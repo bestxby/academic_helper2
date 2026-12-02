@@ -1,0 +1,24 @@
+{
+  "job": "job_138054045936",
+  "claim": "C03",
+  "evidence": "E02",
+  "original": "In 6G network intelligent operations, self-adaptive RAG systems achieve a trade-off between real-time latency and accuracy through LoRA adaptation, where different LoRA configurations on Llama-3 models are evaluated on groundedness and correctness.",
+  "historical_verdict": "supported",
+  "paper": "Analyzing Quality-Latency-Resource Trade-offs in a Technical Documentation RAG Assistant Using LoRA Adaptation",
+  "excerpt": "We study quality-latency-resource trade-offs in a documentation-grounded retrieval-augmented generation (RAG) system that uses Low-Rank Adaptation (LoRA) of the generator. We build a manually verified benchmark of 5,144 question-answer pairs over the official Kubernetes documentation and combine it with a fixed hybrid-retrieval pipeline (BGE-M3 dense, BGE-M3 native sparse, Reciprocal Rank Fusion, cross-encoder reranking). Over this benchmark we ablate 20 LoRA configurations on Llama-3.2-3B-Instruct and Llama-3.1-8B-Instruct across rank and targ",
+  "model": "Qwen3-30B-A3B-Instruct-2507",
+  "current": {
+    "claim_id": "C03",
+    "text": "该引文报告的是其他场景中的实验，目标网络场景的效果仍需单独验证。",
+    "evidence_ids": [
+      "E02"
+    ],
+    "verdict": "insufficient",
+    "confidence": 0.95,
+    "issue_type": "scope_mismatch",
+    "revised_from": "In 6G network intelligent operations, self-adaptive RAG systems achieve a trade-off between real-time latency and accuracy through LoRA adaptation, where different LoRA configurations on Llama-3 models are evaluated on groundedness and correctness.",
+    "notes": "当前引文未直接证明论断所述条件或场景。引用材料没有给出论断所述网络代际的实验。",
+    "degraded": false
+  },
+  "tokens": 1266
+}

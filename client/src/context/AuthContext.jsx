@@ -6,6 +6,13 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [site, setSite] = useState(null);
+
+  useEffect(() => {
+    let live = true;
+    authApi.options().then(options => { if (live) setSite(options); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
 
   useEffect(() => {
     const onExpired = () => setUser(null);
@@ -31,8 +38,8 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }, []);
 
-  const register = useCallback(async (username, password) => {
-    const data = await authApi.register(username, password);
+  const register = useCallback(async (username, password, inviteCode) => {
+    const data = await authApi.register(username, password, inviteCode);
     setToken(data.token);
     setUser(data.user);
   }, []);
@@ -48,7 +55,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, site }}>
       {children}
     </AuthContext.Provider>
   );

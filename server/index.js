@@ -6,10 +6,12 @@ const config = require('./config');
 const logger = require('./utils/logger');
 
 const app = express();
+app.disable('x-powered-by');
 
 // Middleware
 app.use(cors({
   origin: (origin, callback) => {
+    if (config.publicDemo) return callback(null, false);
     // Allow requests with no origin (mobile apps, curl, etc.)
     if (!origin) return callback(null, true);
     // Allow localhost and LAN IPs
@@ -44,6 +46,8 @@ const referenceRoutes = require('./routes/reference');
 const paperWritingRoutes = require('./routes/paper-writing');
 const jobRoutes = require('./routes/jobs');
 const paperCompassRoutes = require('./routes/paper-compass');
+const v2ExportRoutes = require('./routes/v2-export');
+const v2ProxyRoutes = require('./routes/v2-proxy');
 const { authRequired } = require('./middleware/auth');
 const { seedInitialUser } = require('./db');
 const { migrateLegacyUploads, usersBaseDir } = require('./services/user-storage');
@@ -53,6 +57,26 @@ if (!fs.existsSync(usersBaseDir)) fs.mkdirSync(usersBaseDir, { recursive: true }
 const initialUser = seedInitialUser();
 if (initialUser) migrateLegacyUploads(initialUser.id);
 
+if (config.offline) {
+  if (!['127.0.0.1', '[::1]'].includes(new URL(config.aiService.url).hostname)) {
+    throw new Error('离线模式要求 AI_SERVICE_URL 使用回环 IP');
+  }
+  app.use('/api', (req, res, next) => {
+    if (/^\/(auth|v2|health)(?:\/|$)/.test(req.path)) return next();
+    return res.status(503).json({error:'当前为离线模式，请使用项目文献库、深度调研、草稿自查或组会导出。'});
+  });
+}
+if (config.publicDemo) {
+  if (new URL(config.aiService.url).hostname !== '127.0.0.1') {
+    throw new Error('公网体验要求 AI_SERVICE_URL 使用 127.0.0.1');
+  }
+  app.use('/api', (req, res, next) => {
+    res.set('Cache-Control', 'private, no-store');
+    if (/^\/(?:auth|settings|v2|health)(?:\/|$)/.test(req.path) ||
+        /^\/(?:crawl\/search|paper-writing\/export)\/?$/i.test(req.path)) return next();
+    return res.status(403).json({ error: '公网体验提供深度调研、找论文、项目文献库和组会材料。' });
+  });
+}
 app.use('/api/auth', authRoutes);
 app.use('/api/settings', authRequired, settingsRoutes);
 app.use('/api/crawl', authRequired, crawlRoutes);
@@ -61,10 +85,12 @@ app.use('/api/reference', authRequired, referenceRoutes);
 app.use('/api/paper-writing', authRequired, paperWritingRoutes);
 app.use('/api/jobs', authRequired, jobRoutes);
 app.use('/api/paper-compass', authRequired, paperCompassRoutes);
+app.use('/api/v2', authRequired, v2ExportRoutes);
+app.use('/api/v2', authRequired, v2ProxyRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', publicDemo: config.publicDemo, timestamp: new Date().toISOString() });
 });
 
 // Serve static files in production

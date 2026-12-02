@@ -1,0 +1,9 @@
+{
+  "title": "两种检索方式能找到哪些原文？",
+  "conclusion": "在这份两页示例中，关键词检索找到了包含原词的段落，改写后的问题需要进一步核对。",
+  "quote": "Keyword search found the passage containing the original phrase. The paraphrased query requires further checking.",
+  "abstract": "历史调研中的 E02 仅收录论文摘要。作者在 Kubernetes 文档问答基准上比较了 LoRA 配置；材料未提供 6G 运维实验。",
+  "page": 2,
+  "file": "/examples/retrieval-note.pdf",
+  "label": "E03"
+}

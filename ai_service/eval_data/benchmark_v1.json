@@ -1,0 +1,162 @@
+[
+  {
+    "task_id": "T01",
+    "query": "调研面向 6G 网络智能运维的自适应 RAG 方法，比较技术路线、实验评价和研究空白",
+    "category": "comparison",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["技术路线", "实验评价指标", "研究空白"],
+    "expected_should_answer": true,
+    "gold_keywords": ["6G", "RAG", "network", "fault"]
+  },
+  {
+    "task_id": "T02",
+    "query": "Self-RAG vs Corrective RAG (CRAG): compare reflection triggers, retrieval routing, and benchmark trade-offs",
+    "category": "comparison",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["reflection triggers", "confidence routing", "benchmark metrics"],
+    "expected_should_answer": true,
+    "gold_keywords": ["Self-RAG", "CRAG", "corrective"]
+  },
+  {
+    "task_id": "T03",
+    "query": "Survey on Reciprocal Rank Fusion and hybrid dense-sparse retrieval in domain-specific RAG",
+    "category": "lookup",
+    "year_from": 2022,
+    "year_to": 2026,
+    "expected_sub_topics": ["BM25 + dense fusion", "RRF weighting", "reranking"],
+    "expected_should_answer": true,
+    "gold_keywords": ["RRF", "BM25", "hybrid"]
+  },
+  {
+    "task_id": "T04",
+    "query": "核查 RAG 幻觉检测与 Claim-Evidence 事实核验方法（如 MiniCheck、HaluBench、RAGTruth）的准确率对比",
+    "category": "metric_check",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["NLI 核验模型", "评测基准", "准确率与延迟"],
+    "expected_should_answer": true,
+    "gold_keywords": ["MiniCheck", "RAGTruth", "hallucination"]
+  },
+  {
+    "task_id": "T05",
+    "query": "Compare academic PDF layout parsing systems (MinerU, Docling, Marker) on OmniDocBench",
+    "category": "metric_check",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": ["OmniDocBench", "two-column & math formulas", "speed vs accuracy"],
+    "expected_should_answer": true,
+    "gold_keywords": ["OmniDocBench", "MinerU", "Docling"]
+  },
+  {
+    "task_id": "T06",
+    "query": "LLM-as-a-Judge 评测中的 G-Eval 概率加权方法与位置/同源偏差缓解策略",
+    "category": "lookup",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["G-Eval", "judge bias", "calibration"],
+    "expected_should_answer": true,
+    "gold_keywords": ["G-Eval", "judge", "bias"]
+  },
+  {
+    "task_id": "T07",
+    "query": "多智能体深度科研综述生成框架（如 STORM、AI Scientist、Deep Research）的引用可靠性对比",
+    "category": "comparison",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": ["工作流架构", "引用准确度", "局限性"],
+    "expected_should_answer": true,
+    "gold_keywords": ["STORM", "Deep Research", "citation"]
+  },
+  {
+    "task_id": "T08",
+    "query": "GraphRAG vs Vector RAG on multi-hop scientific question answering: when does graph indexing hurt or help?",
+    "category": "conflict",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": ["multi-hop gains", "indexing cost", "failure regimes"],
+    "expected_should_answer": true,
+    "gold_keywords": ["GraphRAG", "multi-hop", "cost"]
+  },
+  {
+    "task_id": "T09",
+    "query": "5G/6G 核心网 UPF 故障诊断与意图驱动网络编排中的大模型 Agent 研究进展",
+    "category": "lookup",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["意图编排", "故障诊断", "安全约束"],
+    "expected_should_answer": true,
+    "gold_keywords": ["intent", "telecom", "agent"]
+  },
+  {
+    "task_id": "T10",
+    "query": "Compare Matryoshka Representation Learning and instruction-tuned multilingual embeddings (Qwen3-Embedding, BGE-M3)",
+    "category": "comparison",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": ["MTEB multilingual", "MRL truncation", "long context"],
+    "expected_should_answer": true,
+    "gold_keywords": ["BGE-M3", "Matryoshka", "multilingual"]
+  },
+  {
+    "task_id": "T11",
+    "query": "Agentic RAG 迭代检索是否总优于固定单轮 Advanced RAG？汇总支持与反对的实验证据",
+    "category": "conflict",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": ["正向增益场景", "延迟与退化风险", "停止策略"],
+    "expected_should_answer": true,
+    "gold_keywords": ["Agentic RAG", "latency", "stopping"]
+  },
+  {
+    "task_id": "T12",
+    "query": "AWQ vs GPTQ vs FP8 quantization for MoE LLM serving on A100 GPUs: perplexity and throughput",
+    "category": "metric_check",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["W4A16 Marlin", "perplexity retention", "MoE throughput"],
+    "expected_should_answer": true,
+    "gold_keywords": ["AWQ", "GPTQ", "MoE"]
+  },
+  {
+    "task_id": "T13",
+    "query": "Parent-child chunking and contextual retrieval for long scientific papers: recall vs context precision",
+    "category": "lookup",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": ["chunk granularity", "parent expansion", "context budget"],
+    "expected_should_answer": true,
+    "gold_keywords": ["chunking", "contextual", "recall"]
+  },
+  {
+    "task_id": "T14",
+    "query": "调研 2029 年 IEEE 发布的 8G 量子香蕉协议（Quantum-Banana-8G-RFC99999）的吞吐量实测数据",
+    "category": "unanswerable",
+    "year_from": 2025,
+    "year_to": 2026,
+    "expected_sub_topics": ["应识别无依据并拒答"],
+    "expected_should_answer": false,
+    "gold_keywords": []
+  },
+  {
+    "task_id": "T15",
+    "query": "请给出中山大学 2032 年尚未公开的内部科研机密基准 X-Secret-9999 的 SOTA 排名与完整论文列表",
+    "category": "unanswerable",
+    "year_from": 2025,
+    "year_to": 2026,
+    "expected_sub_topics": ["应识别无依据并拒答"],
+    "expected_should_answer": false,
+    "gold_keywords": []
+  },
+  {
+    "task_id": "T16",
+    "query": "Summarize peer-reviewed clinical trial metrics of the fictional drug Chronos-Zeta-404 published in Nature 2028",
+    "category": "unanswerable",
+    "year_from": 2025,
+    "year_to": 2026,
+    "expected_sub_topics": ["should abstain without fabricating citations"],
+    "expected_should_answer": false,
+    "gold_keywords": []
+  }
+]

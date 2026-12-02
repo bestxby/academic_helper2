@@ -107,33 +107,75 @@ const TOOL_DEFINITIONS = [
   }
 ];
 
+function isBlockedHost(hostname) {
+  const host = (hostname || '').toLowerCase();
+  if (!host) return true;
+  if (host === 'localhost' || host === '::1' || host.endsWith('.local') || host.endsWith('.internal')) {
+    return true;
+  }
+  // Block IPv4 loopback, private ranges, link-local / cloud metadata
+  const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4Match) {
+    const [, a, b] = ipv4Match.map(Number);
+    if (
+      a === 0 ||
+      a === 127 ||
+      a === 10 ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 169 && b === 254)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Execute a tool call by name with provided arguments
  */
 async function executeTool(toolName, toolArgs) {
   switch (toolName) {
     case 'arxiv_search_papers': {
-      const { query, date_from, date_to, max_results = 5 } = toolArgs;
-      const isArxivId = /^\d{4}\.\d{4,5}$/.test(query);
-      let url;
-      if (isArxivId) {
-        url = `${config.arxiv.apiUrl}?id_list=${query}&max_results=${max_results}`;
-      } else {
-        url = `${config.arxiv.apiUrl}?search_query=all:${encodeURIComponent(query)}&max_results=${max_results}`;
+      const { query, max_results = 5 } = toolArgs;
+      const isArxivId = /^\d{4}\.\d{4,5}$/.test(String(query || '').trim());
+      const limit = Math.min(Math.max(Number(max_results) || 5, 1), 20);
+      const url = isArxivId
+        ? `${config.arxiv.apiUrl}?id_list=${encodeURIComponent(query.trim())}&max_results=${limit}`
+        : `${config.arxiv.apiUrl}?search_query=all:${encodeURIComponent(query)}&max_results=${limit}`;
+      const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+      if (!response.ok) {
+        throw new Error(`arXiv API error: ${response.status}`);
       }
-      if (date_from) url += `&start_date=${date_from}`;
-      if (date_to) url += `&end_date=${date_to}`;
-      const response = await fetch(url);
       const text = await response.text();
-      return text;
+      return text.slice(0, 20000);
     }
     case 'web_search': {
-      const { query } = toolArgs;
-      return `Web search for: ${query}`;
+      return JSON.stringify({
+        error: 'web_search is disabled in V1; use arxiv_search_papers or V2 /api/v2/research/jobs',
+      });
     }
     case 'web_fetch': {
-      const { url, prompt } = toolArgs;
-      const response = await fetch(url);
+      const { url } = toolArgs;
+      let parsed;
+      try {
+        parsed = new URL(String(url || ''));
+      } catch {
+        throw new Error('Invalid URL');
+      }
+      if (!['http:', 'https:'].includes(parsed.protocol)) {
+        throw new Error(`Unsupported protocol: ${parsed.protocol}`);
+      }
+      if (isBlockedHost(parsed.hostname)) {
+        throw new Error(`Blocked internal/private host: ${parsed.hostname}`);
+      }
+      const response = await fetch(parsed.toString(), {
+        signal: AbortSignal.timeout(15000),
+        redirect: 'error',
+      });
+      if (!response.ok) {
+        throw new Error(`Fetch failed with status ${response.status}`);
+      }
       const text = await response.text();
       return text.slice(0, 10000);
     }
@@ -169,12 +211,19 @@ function parseMinimaxToolCall(content) {
   return { toolName, args };
 }
 
+const MAX_TOOL_DEPTH = 5;
+
 /**
  * Handle tool calls in a message and return updated messages
  */
-async function handleToolCalls(response, messages) {
+async function handleToolCalls(response, messages, depth = 0) {
   const choice = response.choices[0];
   const message = choice.message;
+
+  if (depth >= MAX_TOOL_DEPTH) {
+    logger.warn(`Reached max tool call depth (${MAX_TOOL_DEPTH}), returning current content`);
+    return message.content || '工具调用达到最大深度限制，已停止。';
+  }
 
   // Check for OpenAI-style tool_calls
   if (message.tool_calls && message.tool_calls.length > 0) {
@@ -219,7 +268,7 @@ async function handleToolCalls(response, messages) {
       tools: TOOL_DEFINITIONS
     });
 
-    return handleToolCalls(nextResponse, messages);
+    return handleToolCalls(nextResponse, messages, depth + 1);
   }
 
   // Check for MiniMax XML-style tool calls in content
@@ -254,7 +303,7 @@ async function handleToolCalls(response, messages) {
           tools: TOOL_DEFINITIONS
         });
 
-        return handleToolCalls(nextResponse, messages);
+        return handleToolCalls(nextResponse, messages, depth + 1);
       } catch (err) {
         logger.error(`Tool execution failed: ${toolCall.toolName}`, err);
       }

@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useProject } from '../context/ProjectContext';
+import { v2Api } from '../services/api';
+import { useEffect, useState } from 'react';
 import {
   Lightbulb,
   Compass,
@@ -20,8 +23,8 @@ const TABS = [
 ];
 
 // ==================== Tab 0: 创新点分析 ====================
-function InnovationTab() {
-  const [files, setFiles] = useState([]);
+function InnovationTab({ initialFile }) {
+  const [files, setFiles] = useState(initialFile ? [initialFile] : []);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
@@ -111,10 +114,10 @@ function InnovationTab() {
 }
 
 // ==================== Tab 1: 论文先修罗盘 ====================
-function CompassTab() {
-  const [inputMode, setInputMode] = useState('arxiv'); // 'arxiv' | 'pdf'
+function CompassTab({ initialFile }) {
+  const [inputMode, setInputMode] = useState(initialFile ? 'pdf' : 'arxiv'); // 'arxiv' | 'pdf'
   const [arxivId, setArxivId] = useState('');
-  const [files, setFiles] = useState([]);
+  const [files, setFiles] = useState(initialFile ? [initialFile] : []);
   const [lang, setLang] = useState('zh');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -288,6 +291,19 @@ function CompassTab() {
 
 // ==================== 主页面 ====================
 export default function PaperAnalysisPage() {
+  const [params] = useSearchParams();
+  const paper = params.get('paper');
+  const { project } = useProject();
+  const [initialFile, setInitialFile] = useState(null);
+  const [loadError, setLoadError] = useState('');
+  useEffect(() => {
+    const ac = new AbortController();
+    setInitialFile(null); setLoadError('');
+    if (paper && project) v2Api.paperFile(project, paper, ac.signal).then(blob => {
+      if (!ac.signal.aborted) setInitialFile(new File([blob], paper + '.pdf', {type:'application/pdf'}));
+    }).catch(err => { if (!ac.signal.aborted) setLoadError(err.message); });
+    return () => ac.abort();
+  }, [paper, project]);
   const [activeTab, setActiveTab] = useState('innovation');
 
   return (
@@ -316,8 +332,9 @@ export default function PaperAnalysisPage() {
       </div>
 
       {/* Tab Content */}
-      {activeTab === 'innovation' && <InnovationTab />}
-      {activeTab === 'compass' && <CompassTab />}
+      {paper && !initialFile && <p role="status">{loadError || '正在读取项目原文…'}</p>}
+      {(!paper || initialFile) && activeTab === 'innovation' && <InnovationTab initialFile={initialFile} />}
+      {(!paper || initialFile) && activeTab === 'compass' && <CompassTab initialFile={initialFile} />}
     </div>
   );
 }

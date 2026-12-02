@@ -1,0 +1,26 @@
+{
+  "source": "8410012d76aeb8c7.pdf",
+  "sha256": "1d2cea51f757a962631da2c8e67019fc2560cc0acab938301994b28f5d285ee1",
+  "pdf_pages": 125,
+  "bytes": 7221215,
+  "ingest_s": 42.469,
+  "chunk_count": 2239,
+  "status": "full_text",
+  "query": "high recall SATIR constraint satisfaction information retrieval",
+  "search_s": [
+    0.989,
+    0.652,
+    0.645,
+    0.652,
+    0.635
+  ],
+  "search_p50_s": 0.652,
+  "search_p95_s": 0.989,
+  "hits": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ]
+}

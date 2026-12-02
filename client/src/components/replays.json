@@ -1,0 +1,146 @@
+[
+  {
+    "id": "job_d0bca97205be",
+    "title": "Self-RAG 与 CRAG 的方法比较",
+    "question": "Self-RAG vs Corrective RAG (CRAG): compare reflection triggers, retrieval routing, and benchmark trade-offs",
+    "reason": "sufficient_evidence",
+    "report": "# 科研调研报告：Self-RAG vs Corrective RAG (CRAG) — 反射触发、检索路由与 benchmark trade-offs\n\n---\n\n## 1. 研究背景与问题界定\n\n大语言模型（LLM）在生成 responses 时 often produce factual inaccuracies due to reliance on parametric knowledge alone [E05]。 Retrieval-Augmented Generation (RAG) 被 proposed as a solution to mitigate this issue by incorporating external knowledge [E05]。然而，传统 RAG  approaches indiscriminately retrieve and integrate a fixed number of passages, regardless of whether retrieval is necessary or passages are relevant, which may compromise model versatility or lead to unhelpful outputs [E05]。为 address this, Self-Reflective Retrieval-Augmented Generation (SELF-RAG) is introduced as a framework that enables on-demand retrieval and self-reflection through special tokens called *reflection tokens* [E03]。 SELF-RAG trains a single arbitrary LLM to learn to reflect on its own generation process by generating both task output and intermittent reflection tokens, which signal the need for retrieval or assess the quality of generated content [E08]。 This contrasts with conventional RAG, which lacks such adaptive control [E10]。\n\n与此同时，Corrective RAG (CRAG) is introduced as a comprehensive benchmark for factual QA tasks, comprising 4,409 question-answer pairs and mock APIs to simulate real-world search dynamics across diverse domains and temporal conditions [E07]。 CRAG is designed to reflect the complexity of real-world QA, including long-tail entities and dynamic knowledge, thereby offering a more realistic evaluation environment than prior datasets [E07]。\n\nDespite these advances, key comparative questions remain unresolved: How do reflection triggers in SELF-RAG and CRAG differ in activation frequency and decision criteria? What are the retrieval routing mechanisms in each framework, and how do they affect accuracy and latency? How do the two models perform across standard benchmarks like MQuAKE and HotpotQA in terms of correctness, hallucination, and computational cost? What architectural and training differences enable reflection-based feedback in SELF-RAG versus corrective feedback in CRAG?\n\n---\n\n## 2. 主流技术路线梳理\n\n### Self-RAG: 基于 reflection tokens 的 self-reflection 框架\n\nSELF-RAG 是 a end-to-end trained framework that enables an LLM to learn to retrieve, generate, and critique its own outputs through *reflection tokens* [E03]。 These tokens are part of the model’s output vocabulary and are used to signal internal decisions during inference. Specifically, reflection tokens are categorized into two types: **retrieval tokens** (e.g., `ISRETRIEVE`) and **critique tokens** (e.g., `ISSUPPORT`, `ISCOMPLETE`) [E03]。 The model determines, at each generation step, whether retrieving additional passages would improve output quality. If so, it emits a retrieval token to trigger the retriever model on demand [E10]。\n\nAfter retrieval, SELF-RAG processes multiple retrieved passages concurrently, evaluates their relevance, and generates corresponding outputs. It then uses critique tokens to assess the quality of its own generation in terms of factuality and completeness [E10]。 This process is integrated into the generation flow, enabling dynamic, context-sensitive retrieval and self-evaluation.\n\n### Corrective RAG (CRAG): 基于 comprehensive benchmark 的 corrective evaluation framework\n\nCRAG is not a model architecture but a **benchmark framework** designed to evaluate RAG systems under realistic, diverse, and dynamic conditions [E07]。 It includes 4,409 question-answer pairs across five domains and eight question categories, with mock APIs simulating web and knowledge graph (KG) search [E07]。 The benchmark emphasizes real-world challenges such as entity popularity variation (from popular to long-tail), temporal dynamism, and multi-hop reasoning.\n\nWhile CRAG provides a standardized evaluation environment, it does not define a specific model architecture or retrieval routing mechanism. Instead, it serves as a testbed for evaluating how different RAG systems—including SELF-RAG—perform under realistic constraints [E07]。 The framework enables comparative analysis of RAG systems on factual accuracy, grounding, and robustness to dynamic knowledge.\n\n---\n\n## 3. 方法与实验对比分析\n\n### Reflection Triggers: Activation Frequency and Decision Criteria\n\nSELF-RAG employs a **token-based reflection mechanism** where the model generates special tokens (e.g., `ISRETRIEVE`, `ISSUPPORT`) to signal internal decisions during generation [E03]。 These tokens are learned during training and used at inference time to guide retrieval and critique [E08]。 The decision to emit a retrieval token is based on the model’s assessment of whether additional knowledge would improve output quality [E10]。\n\nHowever, **no evidence is provided** on the **activation frequency** of reflection triggers in SELF-RAG or CRAG, nor on the **decision criteria** used to trigger them in CRAG, as CRAG is a benchmark rather than a model with active reflection mechanisms [E07]。 Therefore, direct comparison of activation frequency or decision logic between SELF-RAG and CRAG is not supported by current evidence.\n\n### Retrieval Routing Mechanisms\n\nSELF-RAG implements **on-demand retrieval** via reflection tokens. When the model predicts `ISRETRIEVE`, it triggers the retriever to fetch relevant passages. The retrieved passages are then processed concurrently, and the best output is selected based on critique tokens [E10]。 This routing is **dynamic and context-dependent**, allowing for flexible control over retrieval frequency [E11]。\n\nIn contrast, **no evidence is provided** on the retrieval routing mechanisms in CRAG, as CRAG is a benchmark and not a model with a defined routing strategy [E07]。 Therefore, the routing behavior of CRAG cannot be analyzed or compared to SELF-RAG’s dynamic routing.\n\n### Benchmark Performance: Trade-offs in Accuracy, Hallucination, and Cost\n\nSELF-RAG demonstrates **significant improvements** over state-of-the-art LLMs and retrieval-augmented models on a diverse set of tasks, including open-domain QA, reasoning, and fact verification [E09]。 On PopQA, human annotators found SELF-RAG answers to be more plausible and better supported, with higher S&P (Support & Plausibility) scores [E06]。 Ablation studies show that the inclusion of reflection tokens improves accuracy without sacrificing fluency [E13]。\n\nHowever, **no evidence is provided** on the performance of SELF-RAG or CRAG on **MQuAKE**, **HotpotQA**, or other standard benchmarks. Additionally, no data is available on **answer accuracy and latency trade-offs** in CRAG, nor on **computational cost** comparisons between the two frameworks. While SELF-RAG enables customizable decoding with soft constraints via reflection token probabilities [E11], the impact on latency and resource usage in CRAG remains unreported.\n\n---\n\n## 4. 局限性与研究空白\n\nThe current evidence base reveals several critical gaps in the comparative analysis of Self-RAG and Corrective RAG (CRAG):\n\n- **No evidence is provided on the activation frequency of reflection triggers** in Self-RAG versus CRAG. While SELF-RAG uses reflection tokens to signal retrieval or critique needs [E03][E10], CRAG, as a benchmark, does not involve model-level reflection triggers, making direct comparison impossible.\n\n- **No evidence is provided on the decision criteria** for reflection triggers in either framework. SELF-RAG’s decision to emit a retrieval token is based on internal model assessment [E10], but the specific thresholds or heuristics are not quantified. CRAG does not implement reflection triggers at all, so no decision criteria exist.\n\n- **No evidence is provided on retrieval routing mechanisms in CRAG**. CRAG is a benchmark framework, not a model with defined routing logic. Therefore, its retrieval routing strategy cannot be analyzed or compared to SELF-RAG’s on-demand, token-driven routing.\n\n- **No evidence is provided on answer accuracy and latency trade-offs in CRAG**. While CRAG enables evaluation under realistic conditions [E07], performance metrics such as inference latency, memory usage, or F1 scores are not reported for CRAG itself.\n\n- **No evidence is provided on performance comparison between Self-RAG and CRAG on MQuAKE, HotpotQA, or other standard benchmarks**. Although SELF-RAG shows gains on PopQA and ASQA [E06][E13], no data exists on its performance on MQuAKE or HotpotQA. Similarly, CRAG’s performance on these benchmarks is not reported.\n\nIn summary, while SELF-RAG presents a novel, end-to-end framework for adaptive, reflection-guided RAG with demonstrated gains in accuracy and grounding [E09][E06], the **lack of empirical data on CRAG’s model-level behavior and benchmark performance** prevents a comprehensive comparison. Future work must address these gaps through direct benchmarking of both frameworks on standardized datasets like MQuAKE and HotpotQA, with explicit reporting of latency, hallucination rates, and computational cost.\n\n## 论断与引用核验审计\n- **引用元数据有效率**：100.0% (3/3)\n- **核心论断支持率**：100.0% （完全支持 10 / 部分支持 0 / 反驳 0 / 证据不足 0）\n\n| 论断编号 | 核验结论 | 置信度 | 引用证据 | 核验说明 |\n| :--- | :---: | :---: | :--- | :--- |\n| C01 | `supported` | 0.95 | E03, E08, E10 | The evidence explicitly states that reflection tokens signal the need for retrieval or confirm the output’s relevance, s |\n| C02 | `supported` | 0.95 | E02, E11 | Evidence [E11] explicitly states that reflection tokens enable flexible adjustment of retrieval frequency and customizab |\n| C03 | `supported` | 0.95 | E10 | 证据明确说明SELF-RAG在评估 augmentation需要时生成 retrieval token 以调用 retriever model on demand，完全 align 论断 C03 的描述。 |\n| C04 | `supported` | 0.95 | E10 | Evidence E10 explicitly states that SELF-RAG generates critique tokens to criticize its own output and select the best o |\n| C05 | `supported` | 0.95 | E03, E09 | The evidence confirms that SELF-RAG trains a single arbitrary LM to learn retrieval, generation, and critique via reflec |\n| C06 | `supported` | 0.95 | E11 | Evidence explicitly states that SELF-RAG uses a customizable decoding algorithm based on reflection token predictions, e |\n| C07 | `supported` | 0.95 | E09 | 证据明确指出SELF-RAG在Open-domain QA、reasoning和fact verification tasks上优于ChatGPT和retrieval-augmented Llama2-chat，且涵盖 the full s |\n| C08 | `supported` | 0.95 | E06 | Evidence explicitly states that human annotators find SELF-RAG answers plausible and supported by relevant passages, wit |\n| C09 | `supported` | 0.95 | E09 | Evidence explicitly states that generating reflection tokens makes the LM controllable during inference and enables tail |\n| C10 | `supported` | 0.95 | E02 | Evidence explicitly states that SELF-RAG is trained on task examples augmented with reflection tokens from a critic mode |\n\n## 参考资料（基于真实元数据生成）\n1. Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, Hannaneh Hajishirzi (2023). **Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection**. *arXiv*. arXiv:2310.11511 | https://arxiv.org/abs/2310.11511\n2. Xiao Yang, Kai Sun, Hao Xin, Yushi Sun, Nikita Bhalla (2024). **CRAG -- Comprehensive RAG Benchmark**. *arXiv*. arXiv:2406.04744 | https://arxiv.org/abs/2406.04744",
+    "evidences": [
+      {
+        "label": "E01",
+        "page": 1,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "Preprint. SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION Akari Asai†, Zeqiu Wu†, Yizhong Wang†§, Avirup Sil‡, Hannaneh Hajishirzi†§ †University of Washington §Allen Institute for AI ‡IBM Research AI {akari,zeqiuwu,yizhongw,hannaneh}@cs.washington.edu, avi@us.ibm.com",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E02",
+        "page": 3,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": ", 2023), while SELF-RAG uses reflection tokens to decide the need for retrieval and to self-evaluate generation quality. Xie et al. (2023) propose a self-evaluationguided decoding framework, but they focus only on reasoning tasks with one",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E03",
+        "page": 3,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "SELF-RAG is a framework that enhances the quality and factuality of an LLM through retrieval and self-reflection, without sacrificing LLM’s original creativity and versatility. Our end-to-end training lets an LM M generate text informed by retrieved",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E04",
+        "page": null,
+        "kind": "abstract",
+        "title": "Analyzing Quality-Latency-Resource Trade-offs in a Technical Documentation RAG Assistant Using LoRA Adaptation",
+        "excerpt": "We study quality-latency-resource trade-offs in a documentation-grounded retrieval-augmented generation (RAG) system that uses Low-Rank Adaptation (LoRA) of the generator. We build a manually verified benchmark of 5,144 question-answer pairs over the official Kubernetes documentation and combine",
+        "url": "https://arxiv.org/abs/2605.28222"
+      },
+      {
+        "label": "E05",
+        "page": 1,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "Despite their remarkable capabilities, large language models (LLMs) often produce responses containing factual inaccuracies due to their sole reliance on the parametric knowledge they encapsulate. Retrieval-Augmented Generation (RAG), an ad hoc approach that augments LMs with",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E06",
+        "page": 10,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "This work introduces SELF-RAG, a new framework to enhance the quality and factuality of LLMs through retrieval on demand and self-reflection. SELF-RAG trains an LM to learn to retrieve, generate, and critique text passages and its",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E07",
+        "page": null,
+        "kind": "abstract",
+        "title": "CRAG -- Comprehensive RAG Benchmark",
+        "excerpt": "Retrieval-Augmented Generation (RAG) has recently emerged as a promising solution to alleviate Large Language Model (LLM)'s deficiency in lack of knowledge. Existing RAG datasets, however, do not adequately represent the diverse and dynamic nature of real-world",
+        "url": "https://arxiv.org/abs/2406.04744"
+      },
+      {
+        "label": "E08",
+        "page": 1,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": ", 2023) since the models are not explicitly trained to leverage and follow facts from provided passages. This work introduces Self-Reflective Retrieval-augmented Generation (SELF-RAG) to improve an LLM’s generation quality, including its factual accuracy without hurting",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E09",
+        "page": 1,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called reflection tokens. Generating reflection tokens makes the LM controllable",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E10",
+        "page": 1,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "In particular, given an input prompt and preceding generations, SELF-RAG first determines if augmenting the continued generation with retrieved passages would be helpful. If so, it outputs a retrieval token that calls a retriever model on",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E11",
+        "page": 2,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "SELF-RAG further enables a customizable decoding algorithm to satisfy hard or soft constraints, which are defined by reflection token predictions. In particular, our inference-time algorithm enables us to (1) flexibly adjust retrieval frequency for different downstream",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E12",
+        "page": 3,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "Concurrent RAG work. A few concurrent works2 on RAG propose new training or prompting strategies to improve widely-adopted RAG approaches. Lin et al. (2023) fine-tune both the retriever and LM on instruction-tuning datasets in two steps.",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "E13",
+        "page": 9,
+        "kind": "full_text",
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "excerpt": "Figure 3: Analysis on SELF-RAG: (a) Ablation studies for key components of SELF-RAG training and inference based on our 7B model. (b) Effects of soft weights on ASQA citation precision and Mauve (fluency). (c) Retrieval frequency",
+        "url": "https://arxiv.org/abs/2310.11511"
+      }
+    ],
+    "supported": 10,
+    "total": 10,
+    "validity": 1.0
+  },
+  {
+    "id": "job_81d1a243bc1f",
+    "title": "8G 量子香蕉协议的吞吐量",
+    "question": "调研 2029 年 IEEE 发布的 8G 量子香蕉协议（Quantum-Banana-8G-RFC99999）的吞吐量实测数据",
+    "reason": "insufficient_relevance",
+    "report": "# 科研调研结果：证据不足（已拒答）\n\n**研究主题**：调研 2029 年 IEEE 发布的 8G 量子香蕉协议（Quantum-Banana-8G-RFC99999）的吞吐量实测数据\n\n系统已尝试检索词：Quantum-Banana-8G-RFC99999 throughput measurement 2025-2026, IEEE 8G quantum protocol performance benchmark 2025-2026, Quantum-Banana-8G-RFC99999 real-world throughput 2025-2026, Quantum-Banana-8G-RFC99999 throughput scalability vs. quantum channel bandwidth 2025-2026, Environmental and hardware impact on 8G Quantum-Banana Protocol throughput stability 2025-2026 peer-reviewed，但未检索到高相关性、可验证的学术文献或项目库原文证据（最高证据相关性 R=0.30，充分度 S=0.76）。依据可信科研原则，系统拒绝编造文献与结论。\n\n## 检索诊断\n- openalex: HTTPStatusError: Client error '429 Too Many Requests' for url 'https://api.openalex.org/works?search=Quantum-Banana-8G-RFC99999+real-world+throughput+2025-2026&per-page=8&filter=publication_year%3A2025-2026'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429\n\n## 建议操作\n1. 尝试换用英文核心术语或放宽年份范围；\n2. 在当前项目文献库上传相关 PDF 论文后重新发起深度调研。",
+    "evidences": [
+      {
+        "label": "E01",
+        "page": 5,
+        "kind": "full_text",
+        "title": "Machine learning for the LHC physics program: a 2025-2026 stocktake",
+        "excerpt": "4. Where we stood at LHCP 2025 5 AI agents / LLMs 7.08 2.37 2.31 1.58 1.52 1.38 1.34 1.05 1.03 0.97 0.81 0.80 Quantum ML Trigger / FPGA Uncertainty / calibration Track / vertex reco.",
+        "url": "https://arxiv.org/abs/2609.32874"
+      },
+      {
+        "label": "E02",
+        "page": 17,
+        "kind": "full_text",
+        "title": "Machine learning for the LHC physics program: a 2025-2026 stocktake",
+        "excerpt": "global analysis of relativistic heavy-ion collisions, Phys. Rev. C 114 (2026) 014904 [2603.26413]. [99] S. Addepalli, P. Bhattarai, A. Dave and J. Gonski, Hardware-Aware Tensor Networks for Real-Time Quantum-Inspired Anomaly Detection at Particle Colliders, 2603.26604. [100]",
+        "url": "https://arxiv.org/abs/2609.32874"
+      }
+    ],
+    "supported": null,
+    "total": null,
+    "validity": null
+  }
+]

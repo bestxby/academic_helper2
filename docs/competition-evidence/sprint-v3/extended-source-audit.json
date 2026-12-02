@@ -1,0 +1,687 @@
+[
+  {
+    "task": "X01",
+    "job_id": "job_X01_c8d3c1",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "no_evidence",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X02",
+    "job_id": "job_X02_b96e80",
+    "year_from": null,
+    "year_to": null,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X03",
+    "job_id": "job_X03_376feb",
+    "year_from": null,
+    "year_to": null,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X04",
+    "job_id": "job_X04_50a076",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "Atomic Insights into the Oxidative Degradation Mechanisms of Sulfide Solid Electrolytes",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2310.00794",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Favorable Interfacial Chemomechanics Enables Stable Cycling of High Li-Content Li-In/Sn Anodes in Sulfide Electrolyte Based Solid-State Batteries",
+        "year": 2021,
+        "doi": null,
+        "arxiv_id": "2108.00843",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Investigation of the doping effects of Sr-Ta on the Ionic Conductivity of Garnet Li7La3Zr2O12 Solid Electrolyte",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2411.07583",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "OBELiX: A Curated Dataset of Crystal Structures and Experimentally Measured Ionic Conductivities for Lithium Solid-State Electrolytes",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2502.14234",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Optimizing Ti substitution for the enhanced densification, ionic conductivity, and microstructure of garnet-type Li$_7$La$_3$Zr$_2$O$_{12}$ solid electrolytes",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2606.31669",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "The Effect of Tetrahedral versus Octahedral Network-Blocking Atom Substitutions on Lithium Ion Conduction in LLZO Garnet",
+        "year": 2016,
+        "doi": null,
+        "arxiv_id": "1605.08598",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 5,
+      "insufficient": 1
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X05",
+    "job_id": "job_X05_5fba39",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "insufficient_relevance",
+    "evidence": [
+      {
+        "title": "Assessing the potential of deep learning for protein-ligand docking",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2405.14108",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "DecoyDB: A Dataset for Graph Contrastive Learning in Protein-Ligand Binding Affinity Prediction",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2507.06366",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking",
+        "year": 2022,
+        "doi": null,
+        "arxiv_id": "2210.01776",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Generating 3D Molecular Structures Conditional on a Receptor Binding Site with Deep Generative Models",
+        "year": 2020,
+        "doi": null,
+        "arxiv_id": "2010.14442",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "ISLAND: In-Silico Prediction of Proteins Binding Affinity Using Sequence Descriptors",
+        "year": 2017,
+        "doi": "10.1186/s13040-020-00231-w",
+        "arxiv_id": "1711.10540",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Leak Proof PDBBind: A Reorganized Dataset of Protein-Ligand Complexes for More Generalizable Binding Affinity Prediction",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2308.09639",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Stream3D: Sequential Multi-View 3D Generation via Evidential Memory",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2605.21472",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Synthetic Protein-Ligand Complex Generation for Deep Molecular Docking",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2509.12915",
+        "verified_status": "metadata_grounded"
+      }
+    ],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X06",
+    "job_id": "job_X06_7ac727",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "insufficient_relevance",
+    "evidence": [
+      {
+        "title": "Advancing C-C Coupling of Electrocatalytic CO2 Reduction Reaction for C2+ Products",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2502.16138",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Atomic-scale effect of 2D π-conjugated metal-organic frameworks as electrocatalysts for CO2 reduction reaction towards highly selective products",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2403.01730",
+        "verified_status": "metadata_grounded"
+      }
+    ],
+    "verdicts": {
+      "unverified": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X07",
+    "job_id": "job_X07_235f1a",
+    "year_from": null,
+    "year_to": null,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X08",
+    "job_id": "job_X08_474a38",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "A comparison of human and LLM-simulated participants in a writing style task",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2606.16778",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Can LLMs Replace Human Evaluators? An Empirical Study of LLM-as-a-Judge in Software Engineering",
+        "year": 2025,
+        "doi": "10.1145/3728963",
+        "arxiv_id": "2502.06193",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Plausible but Not Valid: A Psychometric Audit of LLMs as Synthetic Survey Respondents",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2608.14606",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "When Synthetic Users Fail: A Cross-Domain Benchmark of LLM-Simulated Human Survey Responses",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2607.26348",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 7
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X09",
+    "job_id": "job_X09_6c051c",
+    "year_from": null,
+    "year_to": null,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X10",
+    "job_id": "job_X10_a3c67e",
+    "year_from": null,
+    "year_to": null,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X11",
+    "job_id": "job_X11_9513a7",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "High-level robot programming based on CAD: dealing with unpredictable environments",
+        "year": 2013,
+        "doi": "10.1108/01439911211217125",
+        "arxiv_id": "1309.2086",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "RL Bootstrapping of OpenVLA-OFT for a Novel Robot Embodiment",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2608.01013",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 1,
+      "insufficient": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X12",
+    "job_id": "job_X12_1f6172",
+    "year_from": null,
+    "year_to": null,
+    "status": "failed",
+    "stop_reason": "timeout",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X13",
+    "job_id": "job_X13_8704bb",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "A Communication-Centric 6G-LLM Architecture for Scalable Tactical Autonomous Defense Vehicle Networks",
+        "year": 2026,
+        "doi": "10.1109/mnet.2026.3694711",
+        "arxiv_id": "2606.01312",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Direct-to-Cell Satellite Communications: Task-Oriented Paradigm for 6G Closed-Loop Autonomous Operations",
+        "year": 2026,
+        "doi": "10.1109/mvt.2026.3751627",
+        "arxiv_id": "2602.11195",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Millimeter-wave and Terahertz Spectrum for 6G Wireless",
+        "year": 2021,
+        "doi": null,
+        "arxiv_id": "2102.10267",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "insufficient": 2,
+      "supported": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X14",
+    "job_id": "job_X14_7dab69",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "no_evidence",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X15",
+    "job_id": "job_X15_877689",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "Cross-Lingual Consistency of Factual Knowledge in Multilingual Language Models",
+        "year": 2023,
+        "doi": "10.18653/v1/2023.emnlp-main.658",
+        "arxiv_id": "2310.10378",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Cross-Lingual Pitfalls: Automatic Probing Cross-Lingual Weakness of Multilingual Large Language Models",
+        "year": 2025,
+        "doi": "10.18653/v1/2025.acl-long.404",
+        "arxiv_id": "2505.18673",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Evaluating GPT-4 and ChatGPT on Japanese Medical Licensing Examinations",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2303.18027",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "HuaTuo: Tuning LLaMA Model with Chinese Medical Knowledge",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2304.06975",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "insufficient": 3,
+      "supported": 1
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429",
+      "pdf_download(Segment Anything Model for Medical Image) error"
+    ]
+  },
+  {
+    "task": "X16",
+    "job_id": "job_X16_950595",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "Bayesian Sensitivity Analysis for Causal Estimation with Time-varying Unmeasured Confounding",
+        "year": 2025,
+        "doi": "10.1002/sim.70481",
+        "arxiv_id": "2506.11322",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Calibration of clinical trial sample size based on design utility",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2608.20997",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Enhancing Longitudinal Clinical Trial Efficiency with Digital Twins and Prognostic Covariate-Adjusted Mixed Models for Repeated Measures (PROCOVA-MMRM)",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2404.17576",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Flexible sensitivity analysis for causal inference in observational studies subject to unmeasured confounding",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2305.17643",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Sensitivity Analysis of Causal Treatment Effect Estimation for Clustered Observational Data with Unmeasured Confounding",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2301.12396",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Small-Sample Behavior of Novel Phase I Cancer Trial Designs",
+        "year": 2012,
+        "doi": "10.1177/1740774512469311",
+        "arxiv_id": "1202.4962",
+        "verified_status": "verified_doi"
+      }
+    ],
+    "verdicts": {
+      "supported": 4,
+      "insufficient": 1
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X17",
+    "job_id": "job_X17_f38d52",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "insufficient_relevance",
+    "evidence": [
+      {
+        "title": "Design, Testing, and Commissioning of the Sun Yat-sen University (SYSU) 80 cm Infrared Telescope",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2605.02339",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Evaluating Modern Large Language Models on Low-Resource and Morphologically Rich Languages:A Cross-Lingual Benchmark Across Cantonese, Japanese, and Turkish",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2511.10664",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "Fact-Controlled Diagnosis of Hallucinations in Medical Text Summarization",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2506.00448",
+        "verified_status": "metadata_grounded"
+      }
+    ],
+    "verdicts": {
+      "unverified": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X18",
+    "job_id": "job_X18_69f8a0",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "Hyperbolic Geometry in Computer Vision: A Survey",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2304.10764",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "ICLR Reproducibility Challenge Report (Padam : Closing The Generalization Gap Of Adaptive Gradient Methods in Training Deep Neural Networks)",
+        "year": 2019,
+        "doi": null,
+        "arxiv_id": "1901.09517",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "insufficient": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv 429",
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X19",
+    "job_id": "job_X19_20a003",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "insufficient_relevance",
+    "evidence": [
+      {
+        "title": "Quantized Distributed Estimation with Event-triggered Communication and Packet Loss",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2511.21906",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "The IEEE-IS2 2024 Music Packet Loss Concealment Challenge",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2409.18564",
+        "verified_status": "metadata_grounded"
+      }
+    ],
+    "verdicts": {
+      "unverified": 4
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv 429",
+      "openalex 429",
+      "pdf_download(Predictive Position Estimation for Remot) error"
+    ]
+  },
+  {
+    "task": "X20",
+    "job_id": "job_X20_c638a1",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "On ADMM in Deep Learning: Convergence and Saturation-Avoidance",
+        "year": 2019,
+        "doi": null,
+        "arxiv_id": "1902.02060",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 1,
+      "insufficient": 3
+    },
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X21",
+    "job_id": "job_X21_8379be",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "no_evidence",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv 429",
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X22",
+    "job_id": "job_X22_1d7224",
+    "year_from": null,
+    "year_to": null,
+    "status": "finished",
+    "stop_reason": "duplicate_query",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv 429",
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X23",
+    "job_id": "job_X23_4a125e",
+    "year_from": 2025,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "duplicate_query",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv 429",
+      "openalex 429"
+    ]
+  },
+  {
+    "task": "X24",
+    "job_id": "job_X24_a3041d",
+    "year_from": 2024,
+    "year_to": 2024,
+    "status": "finished",
+    "stop_reason": "duplicate_query",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": [],
+    "upstream_diagnostics": [
+      "arxiv 429",
+      "openalex 429"
+    ]
+  }
+]

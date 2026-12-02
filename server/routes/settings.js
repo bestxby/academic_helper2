@@ -3,6 +3,15 @@ const router = express.Router();
 const { getLlmConfig, saveLlmConfig, clearLlmConfig, maskApiKey } = require('../services/user-storage');
 const { chat, llmContext } = require('../services/llm');
 const logger = require('../utils/logger');
+const config = require('../config');
+
+router.use('/llm', (req, res, next) => {
+  if (!config.publicDemo) return next();
+  if (req.method === 'GET' && req.path === '/') {
+    return res.json({ managed: true, configured: true, model: config.llm.model });
+  }
+  return res.status(403).json({ error: '公网体验使用站点统一配置的模型。' });
+});
 
 // 读取当前用户的 LLM 配置（key 掩码显示，不回传明文）
 router.get('/llm', (req, res) => {

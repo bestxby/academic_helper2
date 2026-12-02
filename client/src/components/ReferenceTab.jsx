@@ -1,3 +1,5 @@
+import ReferenceFormats from './ReferenceFormats';
+import { useDraft } from '../context/ProjectContext';
 import { useState } from 'react';
 import { BookCheck, Plus, X, AlertCircle, Upload, Download } from 'lucide-react';
 import { referenceApi } from '../services/api';
@@ -15,7 +17,7 @@ const STATUS_LABELS = {
 
 export default function ReferenceTab() {
   const [mode, setMode] = useState('text'); // 'text' | 'pdf'
-  const [references, setReferences] = useState(['']);
+  const [references, setReferences] = useDraft('reference-list', ['']);
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
@@ -197,7 +199,8 @@ export default function ReferenceTab() {
             </span>
           </div>
 
-          <div className="space-y-3">
+          <ReferenceFormats sources={(results.results || []).filter(r => r.status === "found" && r.found).map(r => r.found)}/>
+    <div className="space-y-3">
             {results.results?.map((item, i) => {
               const statusInfo = STATUS_LABELS[item.status] || STATUS_LABELS.error;
               return (

@@ -1,0 +1,220 @@
+{
+  "B0_to_Ours_Run2": {
+    "before_run_id": "20261129-122049-B0_plain_llm-5df6aa",
+    "after_run_id": "20261129-124921-Ours_full-8681d1",
+    "before_group": "B0_plain_llm",
+    "after_group": "Ours_full",
+    "eval_set_sha256": "90b1eb3ba6161884f0d42ee0e6a2e4b66cbe01d45902636da1a57bb1c704ffa7",
+    "deltas": {
+      "task_completion_rate": 0.0,
+      "abstention_accuracy": 0.0,
+      "mean_citation_validity": 1.0,
+      "mean_claim_support": 0.9238,
+      "mean_sub_question_coverage": 0.35
+    },
+    "gates": {
+      "no_regression:task_completion_rate": true,
+      "no_regression:abstention_accuracy": true,
+      "no_regression:mean_citation_validity": true,
+      "no_regression:mean_claim_support": true,
+      "no_regression:mean_sub_question_coverage": true,
+      "at_least_one_improvement": true
+    },
+    "accepted": true
+  },
+  "B2_to_Ours_Run2": {
+    "before_run_id": "20261129-122235-B2_fixed_rag-2f7ccc",
+    "after_run_id": "20261129-124921-Ours_full-8681d1",
+    "before_group": "B2_fixed_rag",
+    "after_group": "Ours_full",
+    "eval_set_sha256": "90b1eb3ba6161884f0d42ee0e6a2e4b66cbe01d45902636da1a57bb1c704ffa7",
+    "deltas": {
+      "task_completion_rate": 0.0,
+      "abstention_accuracy": -0.0625,
+      "mean_citation_validity": 0.1173,
+      "mean_claim_support": -0.0121,
+      "mean_sub_question_coverage": -0.0385
+    },
+    "gates": {
+      "no_regression:task_completion_rate": true,
+      "no_regression:abstention_accuracy": false,
+      "no_regression:mean_citation_validity": true,
+      "no_regression:mean_claim_support": false,
+      "no_regression:mean_sub_question_coverage": false,
+      "at_least_one_improvement": true
+    },
+    "accepted": false
+  },
+  "Ablation_no_reflect_to_Ours_Run2": {
+    "before_run_id": "20261129-130515-Ablation_no_reflect-fb9208",
+    "after_run_id": "20261129-124921-Ours_full-8681d1",
+    "before_group": "Ablation_no_reflect",
+    "after_group": "Ours_full",
+    "eval_set_sha256": "90b1eb3ba6161884f0d42ee0e6a2e4b66cbe01d45902636da1a57bb1c704ffa7",
+    "deltas": {
+      "task_completion_rate": 0.0,
+      "abstention_accuracy": 0.0625,
+      "mean_citation_validity": 0.0,
+      "mean_claim_support": -0.0454,
+      "mean_sub_question_coverage": 0.0577
+    },
+    "gates": {
+      "no_regression:task_completion_rate": true,
+      "no_regression:abstention_accuracy": true,
+      "no_regression:mean_citation_validity": true,
+      "no_regression:mean_claim_support": false,
+      "no_regression:mean_sub_question_coverage": true,
+      "at_least_one_improvement": true
+    },
+    "accepted": false
+  },
+  "Ours_Run1_to_Ours_Run2": {
+    "before_run_id": "20261129-123029-Ours_full-125e95",
+    "after_run_id": "20261129-124921-Ours_full-8681d1",
+    "before_group": "Ours_full",
+    "after_group": "Ours_full",
+    "eval_set_sha256": "90b1eb3ba6161884f0d42ee0e6a2e4b66cbe01d45902636da1a57bb1c704ffa7",
+    "deltas": {
+      "task_completion_rate": 0.0,
+      "abstention_accuracy": 0.125,
+      "mean_citation_validity": 0.2269,
+      "mean_claim_support": 0.1814,
+      "mean_sub_question_coverage": -0.1063
+    },
+    "gates": {
+      "no_regression:task_completion_rate": true,
+      "no_regression:abstention_accuracy": true,
+      "no_regression:mean_citation_validity": true,
+      "no_regression:mean_claim_support": true,
+      "no_regression:mean_sub_question_coverage": false,
+      "at_least_one_improvement": true
+    },
+    "accepted": false
+  },
+  "run4": {
+    "run_id": "20261130-152925-Ours_full-37d363",
+    "gates": {
+      "task_completion_rate": {
+        "value": 1.0,
+        "range": [
+          1.0,
+          1.0
+        ],
+        "passed": true
+      },
+      "failure_count": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "mean_citation_validity": {
+        "value": 1.0,
+        "range": [
+          0.98,
+          1.0
+        ],
+        "passed": true
+      },
+      "mean_claim_support": {
+        "value": 0.7391,
+        "range": [
+          0.9,
+          1.0
+        ],
+        "passed": false
+      },
+      "mean_sub_question_coverage": {
+        "value": 0.8462,
+        "range": [
+          0.88,
+          1.0
+        ],
+        "passed": false
+      },
+      "abstention_accuracy": {
+        "value": 1.0,
+        "range": [
+          0.9375,
+          1.0
+        ],
+        "passed": true
+      },
+      "mean_invalid_citations": {
+        "value": 0.0,
+        "range": [
+          0,
+          0
+        ],
+        "passed": true
+      },
+      "latency_p50_ms": {
+        "value": 135065.0,
+        "range": [
+          0,
+          150000
+        ],
+        "passed": true
+      },
+      "latency_p95_ms": {
+        "value": 224023.0,
+        "range": [
+          0,
+          220000
+        ],
+        "passed": false
+      }
+    },
+    "accepted": false,
+    "relative_comparisons": [
+      {
+        "before_run_id": "20261129-124921-Ours_full-8681d1",
+        "after_run_id": "20261130-152925-Ours_full-37d363",
+        "before_group": "Ours_full",
+        "after_group": "Ours_full",
+        "eval_set_sha256": "90b1eb3ba6161884f0d42ee0e6a2e4b66cbe01d45902636da1a57bb1c704ffa7",
+        "deltas": {
+          "task_completion_rate": 0.0,
+          "abstention_accuracy": 0.0625,
+          "mean_citation_validity": 0.0,
+          "mean_claim_support": -0.1847,
+          "mean_sub_question_coverage": -0.0038
+        },
+        "gates": {
+          "no_regression:task_completion_rate": true,
+          "no_regression:abstention_accuracy": true,
+          "no_regression:mean_citation_validity": true,
+          "no_regression:mean_claim_support": false,
+          "no_regression:mean_sub_question_coverage": false,
+          "at_least_one_improvement": true
+        },
+        "accepted": false
+      },
+      {
+        "before_run_id": "20261130-065147-Ours_full-195f88",
+        "after_run_id": "20261130-152925-Ours_full-37d363",
+        "before_group": "Ours_full",
+        "after_group": "Ours_full",
+        "eval_set_sha256": "90b1eb3ba6161884f0d42ee0e6a2e4b66cbe01d45902636da1a57bb1c704ffa7",
+        "deltas": {
+          "task_completion_rate": 0.8125,
+          "abstention_accuracy": 0.875,
+          "mean_citation_validity": 0.0,
+          "mean_claim_support": 0.7391,
+          "mean_sub_question_coverage": -0.1538
+        },
+        "gates": {
+          "no_regression:task_completion_rate": true,
+          "no_regression:abstention_accuracy": true,
+          "no_regression:mean_citation_validity": true,
+          "no_regression:mean_claim_support": true,
+          "no_regression:mean_sub_question_coverage": false,
+          "at_least_one_improvement": true
+        },
+        "accepted": false
+      }
+    ]
+  }
+}

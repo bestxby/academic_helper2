@@ -1,8 +1,12 @@
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
 
+const publicDemo = /^(1|true|yes|on)$/i.test(process.env.PUBLIC_DEMO || '');
 const config = {
-  host: process.env.HOST || '0.0.0.0',
+  publicDemo,
+  registerInviteCode: process.env.REGISTER_INVITE_CODE?.trim() || '',
+  offline: /^(1|true|yes|on)$/i.test(process.env.RESEARCH_OFFLINE || ''),
+  host: publicDemo ? '127.0.0.1' : (process.env.HOST || '0.0.0.0'),
   port: process.env.PORT || 3000,
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
 
@@ -18,6 +22,10 @@ const config = {
 
   googleScholar: {
     mirrorUrl: process.env.GOOGLE_SCHOLAR_MIRROR_URL || 'https://scholar.lanfanshu.cn/',
+  },
+
+  aiService: {
+    url: process.env.AI_SERVICE_URL || 'http://127.0.0.1:8001',
   },
 
   paths: {

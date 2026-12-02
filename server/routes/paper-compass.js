@@ -66,12 +66,27 @@ router.post('/analyze', upload.array('files', 10), async (req, res, next) => {
       logger.info(`Paper Compass: PDF input, path=${pdfPath}`);
     }
 
-    // Load memory if provided
+    // Load memory if provided (restricted to safe user or skill directories)
     let memoryLevels = { mastered: [], familiar: [], basic: [], unknown: [] };
-    if (memoryPath && fs.existsSync(memoryPath)) {
-      const memoryContent = fs.readFileSync(memoryPath, 'utf-8');
-      memoryLevels = pc.parseMemory(memoryContent);
-      logger.info(`Paper Compass: loaded memory, mastered=${memoryLevels.mastered.length}, familiar=${memoryLevels.familiar.length}`);
+    if (memoryPath) {
+      const resolvedMemory = path.resolve(String(memoryPath));
+      const { getUserDir } = require('../services/user-storage');
+      const allowedRoots = [
+        req.user?.id ? path.resolve(getUserDir(req.user.id)) : null,
+        path.resolve(__dirname, '../../skills/paper-compass'),
+      ].filter(Boolean);
+      const isAllowed = allowedRoots.some(
+        (root) => resolvedMemory === root || resolvedMemory.startsWith(root + path.sep)
+      );
+      if (!isAllowed) {
+        logger.warn(`Paper Compass: rejected unsafe memoryPath=${memoryPath}`);
+        return res.status(403).json({ error: '不允许访问该 memoryPath 路径' });
+      }
+      if (fs.existsSync(resolvedMemory)) {
+        const memoryContent = fs.readFileSync(resolvedMemory, 'utf-8');
+        memoryLevels = pc.parseMemory(memoryContent);
+        logger.info(`Paper Compass: loaded memory, mastered=${memoryLevels.mastered.length}, familiar=${memoryLevels.familiar.length}`);
+      }
     }
 
     // Get template

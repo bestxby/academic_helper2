@@ -1,6 +1,7 @@
 const { getSessionUser } = require('../db');
 const { getLlmConfig } = require('../services/user-storage');
 const { llmContext } = require('../services/llm');
+const config = require('../config');
 
 function authRequired(req, res, next) {
   const header = req.headers.authorization || '';
@@ -11,7 +12,7 @@ function authRequired(req, res, next) {
   }
   req.user = user;
   req.token = token;
-  const llmConfig = getLlmConfig(user);
+  const llmConfig = config.publicDemo ? null : getLlmConfig(user);
   llmContext.run({ userId: user.id, llmConfig }, () => next());
 }
 

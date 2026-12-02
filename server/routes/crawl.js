@@ -9,11 +9,19 @@ const express = require('express');
 const router = express.Router();
 const { collectPapers, searchBySource, generateReport } = require('../services/research-report');
 const logger = require('../utils/logger');
+const config = require('../config');
 
 // Search papers (多源、多关键词)
 router.post('/search', async (req, res) => {
   try {
     const { query, sources = ['arxiv'], maxResults = 10, dateFrom, dateTo } = req.body;
+
+    if (config.publicDemo && (typeof query !== 'string' || query.length > 400 ||
+        !Array.isArray(sources) || sources.length < 1 || sources.length > 2 ||
+        sources.some(s => s !== 'arxiv' && s !== 'google_scholar') ||
+        !Number.isInteger(maxResults) || maxResults < 1 || maxResults > 20)) {
+      return res.status(400).json({ error: '请使用 400 字以内的检索式，每个来源最多检索 20 篇。' });
+    }
 
     if (!query) {
       return res.status(400).json({ error: '请提供搜索关键词' });

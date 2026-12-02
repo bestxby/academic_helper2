@@ -75,6 +75,12 @@ export default function SettingsPage() {
   if (!info) {
     return <div className="text-sm text-gray-500">加载设置中…</div>;
   }
+  if (info.managed) {
+    return <section className="card">
+      <h2 className="font-semibold">站点提供的模型</h2>
+      <p className="mt-2 text-sm text-slate-600">公网体验使用站点统一管理的模型 {info.model}。</p>
+    </section>;
+  }
 
   return (
     <div className="p-6 max-w-2xl mx-auto space-y-6">

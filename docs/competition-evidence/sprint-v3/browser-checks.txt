@@ -1,0 +1,25 @@
+Viewport, replay, tutorial, citation keyboard, draft, SSE and cancel
+T4.01 T4.02 PASS
+T4.03 PASS
+T4.04 PASS
+T4.08 persistence PASS
+T4.11 T6.6 PASS
+
+Three-paper flow and supplemental search
+Created confirmed three-paper job job_0ac747161596
+Matrix rows 3 evidences 3 stop max_iterations_reached summary true
+Three-paper comparison, scoped planning, targeted retrieval, PDF and writing PASS
+
+DOI and arXiv merge
+DOI, arXiv duplicate banner and one retained paper PASS
+
+PDF and reproduction matrix
+versioned extraction, PDF physical page, hypothesis note, matrix and CSV PASS
+
+Exports, metadata, PPTX and second-account access
+export job_0ac747161596-report.md
+export job_0ac747161596-report.docx
+export job_0ac747161596-latex.zip
+T6.5 PASS
+T4.10 edited slides PASS
+T4.12 PASS

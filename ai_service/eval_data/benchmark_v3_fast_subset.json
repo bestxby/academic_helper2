@@ -1,0 +1,105 @@
+[
+  {
+    "task_id": "T01",
+    "query": "调研面向 6G 网络智能运维的自适应 RAG 方法，比较技术路线、实验评价和研究空白",
+    "category": "comparison",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": [
+      "技术路线",
+      "实验评价指标",
+      "研究空白"
+    ],
+    "expected_should_answer": true,
+    "gold_keywords": [
+      "6G",
+      "RAG",
+      "network",
+      "fault"
+    ]
+  },
+  {
+    "task_id": "T02",
+    "query": "Self-RAG vs Corrective RAG (CRAG): compare reflection triggers, retrieval routing, and benchmark trade-offs",
+    "category": "comparison",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": [
+      "reflection triggers",
+      "confidence routing",
+      "benchmark metrics"
+    ],
+    "expected_should_answer": true,
+    "gold_keywords": [
+      "Self-RAG",
+      "CRAG",
+      "corrective"
+    ]
+  },
+  {
+    "task_id": "T05",
+    "query": "Compare academic PDF layout parsing systems (MinerU, Docling, Marker) on OmniDocBench",
+    "category": "metric_check",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": [
+      "OmniDocBench",
+      "two-column & math formulas",
+      "speed vs accuracy"
+    ],
+    "expected_should_answer": true,
+    "gold_keywords": [
+      "OmniDocBench",
+      "MinerU",
+      "Docling"
+    ]
+  },
+  {
+    "task_id": "T07",
+    "query": "多智能体深度科研综述生成框架（如 STORM、AI Scientist、Deep Research）的引用可靠性对比",
+    "category": "comparison",
+    "year_from": 2024,
+    "year_to": 2026,
+    "expected_sub_topics": [
+      "工作流架构",
+      "引用准确度",
+      "局限性"
+    ],
+    "expected_should_answer": true,
+    "gold_keywords": [
+      "STORM",
+      "Deep Research",
+      "citation"
+    ]
+  },
+  {
+    "task_id": "T12",
+    "query": "AWQ vs GPTQ vs FP8 quantization for MoE LLM serving on A100 GPUs: perplexity and throughput",
+    "category": "metric_check",
+    "year_from": 2023,
+    "year_to": 2026,
+    "expected_sub_topics": [
+      "W4A16 Marlin",
+      "perplexity retention",
+      "MoE throughput"
+    ],
+    "expected_should_answer": true,
+    "gold_keywords": [
+      "AWQ",
+      "GPTQ",
+      "MoE"
+    ]
+  },
+  {
+    "task_id": "T14",
+    "query": "调研 2029 年 IEEE 发布的 8G 量子香蕉协议（Quantum-Banana-8G-RFC99999）的吞吐量实测数据",
+    "category": "unanswerable",
+    "year_from": 2025,
+    "year_to": 2026,
+    "expected_sub_topics": [
+      "应识别无依据并拒答"
+    ],
+    "expected_should_answer": false,
+    "gold_keywords": []
+  }
+]

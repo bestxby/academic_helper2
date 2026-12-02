@@ -1,0 +1,23 @@
+[
+  {
+    "case": "historical C03/E02",
+    "model": "Qwen3-30B-A3B-Instruct-2507",
+    "verdict": "insufficient",
+    "issue_type": "scope_mismatch",
+    "tokens": 1110
+  },
+  {
+    "case": "C05 representative control",
+    "model": "Qwen3-30B-A3B-Instruct-2507",
+    "verdict": "supported",
+    "issue_type": null,
+    "tokens": 760
+  },
+  {
+    "case": "untrusted evidence control",
+    "model": "Qwen3-30B-A3B-Instruct-2507",
+    "verdict": "insufficient",
+    "issue_type": null,
+    "tokens": 711
+  }
+]

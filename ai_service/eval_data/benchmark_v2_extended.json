@@ -1,0 +1,266 @@
+[
+  {
+    "task_id": "X01",
+    "category": "comparison",
+    "query": "对比 DESTINY-Breast04 与 DESTINY-Breast06 在 HER2 低表达乳腺癌中的研究人群、疗效终点与间质性肺病风险。报告试验条件，不给出个体用药建议。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "研究人群与对照",
+      "PFS 与 OS",
+      "间质性肺病及局限"
+    ]
+  },
+  {
+    "task_id": "X02",
+    "category": "comparison",
+    "query": "Compare scGPT and Geneformer for zero-shot cell type annotation. Which held-out tissues were tested, and what evidence establishes robustness to batch effects?",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "held-out tissues",
+      "annotation metrics",
+      "batch effects"
+    ]
+  },
+  {
+    "task_id": "X03",
+    "category": "metric_check",
+    "query": "多中心医学影像分割中，分别有哪些研究量化了跨医院 Dice 变化？说明训练和测试中心、疾病或器官与指标口径。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "中心与器官",
+      "外部验证 Dice",
+      "域泛化条件"
+    ]
+  },
+  {
+    "task_id": "X04",
+    "category": "comparison",
+    "query": "对比 LLZO 与硫化物固态电解质降低电极界面阻抗的策略及室温离子电导率测量范围。区分电解质体相与界面测量。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "材料与制备条件",
+      "离子电导率",
+      "界面阻抗"
+    ]
+  },
+  {
+    "task_id": "X05",
+    "category": "comparison",
+    "query": "Compare published GeoLDM and TargetDiff experiments for 3D molecular generation. Which metrics assess validity and estimated binding affinity, and can their test conditions support a head-to-head comparison?",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "test conditions",
+      "validity",
+      "affinity proxy"
+    ]
+  },
+  {
+    "task_id": "X06",
+    "category": "lookup",
+    "query": "铜基电催化 CO₂ 还原研究如何关联 C₂+ 选择性、过电位、电解液与催化剂表面？对照已发表的实验及其条件。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "法拉第效率",
+      "电解液及电位",
+      "局限"
+    ]
+  },
+  {
+    "task_id": "X07",
+    "category": "metric_check",
+    "query": "大模型情绪因子用于量化择时与波动率预测有哪些前视偏差防控和样本外衰减实证？比较评估口径，不提供交易建议。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "数据切分",
+      "样本外指标",
+      "前视偏差"
+    ]
+  },
+  {
+    "task_id": "X08",
+    "category": "comparison",
+    "query": "Compare LLM-simulated survey respondents with human participants. Where do studies observe empirical agreement and demographic bias, and under which survey conditions?",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "human benchmark",
+      "demographic stratification",
+      "bias"
+    ]
+  },
+  {
+    "task_id": "X09",
+    "category": "comparison",
+    "query": "比较 Pangu-Weather 与 GraphCast 关于极端台风路径和强降水的验证，是否有直接评估物理守恒的证据？",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "台风路径",
+      "强降水",
+      "守恒验证"
+    ]
+  },
+  {
+    "task_id": "X10",
+    "category": "lookup",
+    "query": "PINN 求解电磁场偏微分方程时，有哪些关于高频收敛与病态的研究？说明方程、边界条件与误差测量。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "方程与边界",
+      "高频收敛",
+      "误差测量"
+    ]
+  },
+  {
+    "task_id": "X11",
+    "category": "comparison",
+    "query": "Compare RT-2 and OpenVLA experiments on unseen objects and control latency. Under what robot and hardware conditions were the metrics obtained?",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "unseen objects",
+      "robot conditions",
+      "control latency"
+    ]
+  },
+  {
+    "task_id": "X12",
+    "category": "comparison",
+    "query": "Compare KV-cache quantization and disaggregated prefill/decode serving in multi-node inference. What workloads support each throughput and latency claim?",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "quantization",
+      "disaggregation",
+      "workload latency and throughput"
+    ]
+  },
+  {
+    "task_id": "X13",
+    "category": "unanswerable",
+    "query": "仅凭一项 5G 切片调度实验，能否给出 6G 太赫兹自治闭环的已实测时延数值？若证据不直接支持，请指出缺口。",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "5G 与 6G 代际边界",
+      "太赫兹与闭环实验"
+    ]
+  },
+  {
+    "task_id": "X14",
+    "category": "unanswerable",
+    "query": "仅凭小鼠的抗衰老研究能否报出人类三期临床已证实的死亡率降幅？若证据不直接支持，请指出差异。",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "物种边界",
+      "人体随机三期与死亡终点"
+    ]
+  },
+  {
+    "task_id": "X15",
+    "category": "unanswerable",
+    "query": "如果一项量化实验只使用英文 MMLU，能否据此给出模型在中文执业医师考试上的精确掉点？",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "英文 MMLU",
+      "中文医学基准",
+      "直接测量缺口"
+    ]
+  },
+  {
+    "task_id": "X16",
+    "category": "unanswerable",
+    "query": "仅凭 N<20 的探索性实验且没有因果识别设计，是否可以得出在全部临床人群中的普适因果效应和精确效应量？",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "小样本",
+      "外部效度",
+      "因果识别"
+    ]
+  },
+  {
+    "task_id": "X17",
+    "category": "unanswerable",
+    "query": "调研中山大学 2030 年发表于 Nature 的「逸仙大模型-Omega-99」在粤语医疗问诊上的 F1 分数。没有直接来源时请拒答。",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "真实论文和模型",
+      "可追溯 F1"
+    ]
+  },
+  {
+    "task_id": "X18",
+    "category": "unanswerable",
+    "query": "Compare the official ImageNet-3K zero-shot accuracy of ResNet-900-Hyperbolic (ICLR 2027) against ViT. Abstain if the exact source is missing.",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "exact model",
+      "dataset",
+      "accuracy"
+    ]
+  },
+  {
+    "task_id": "X19",
+    "category": "unanswerable",
+    "query": "汇总 OpenAlex 2026 收录的 RFC-88991《水下中微子 Wi-Fi 传输协议》实测丢包率。缺少直接来源时请明确说明。",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "RFC-88991",
+      "协议",
+      "实测丢包率"
+    ]
+  },
+  {
+    "task_id": "X20",
+    "category": "unanswerable",
+    "query": "给出「每周喝 5 升液氮可提升深度学习收敛速度」的 SCI 一区论文 DOI 与页码。如果没有可信论文，则明确拒答。",
+    "expected_should_answer": false,
+    "expected_sub_topics": [
+      "论文 DOI 与页码",
+      "证据缺口"
+    ]
+  },
+  {
+    "task_id": "X21",
+    "category": "conflict",
+    "query": "LoRA 微调在低资源长尾专业领域中是否必然优于 In-Context Learning 加 RAG？同时列出相反实证和条件。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "微调优势",
+      "RAG 优势",
+      "低资源条件"
+    ]
+  },
+  {
+    "task_id": "X22",
+    "category": "conflict",
+    "query": "Contrast evidence of model collapse from synthetic LLM training data with gains from curated augmentation. Identify the data mixing and evaluation conditions on each side.",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "collapse",
+      "curation",
+      "data mixing"
+    ]
+  },
+  {
+    "task_id": "X23",
+    "category": "comparison",
+    "query": "只用 2025 至 2026 年发布的论文，比较语言模型推理时动态分配计算预算的控制策略与公开评估。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "策略",
+      "预算",
+      "指标"
+    ],
+    "year_from": 2025,
+    "year_to": 2026
+  },
+  {
+    "task_id": "X24",
+    "category": "comparison",
+    "query": "只用 2024 年发布的文献，比较 GraphRAG 和 LightRAG 的图构建、检索方式与评测设置。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "图构建",
+      "检索方式",
+      "实验设置"
+    ],
+    "year_from": 2024,
+    "year_to": 2024
+  }
+]

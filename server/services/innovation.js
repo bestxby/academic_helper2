@@ -89,10 +89,10 @@ async function analyzeInnovation(filePaths) {
     // Load reference files for argument_builder
     const references = [];
 
-    // Load structure_architect reference for context
+    // Load structure_architect reference path for context (AgentExecutor reads file paths)
     const structArchPath = path.join(ACADEMIC_PAPER_SKILL, 'agents', 'structure_architect_agent.md');
     if (fs.existsSync(structArchPath)) {
-      references.push(fs.readFileSync(structArchPath, 'utf-8'));
+      references.push(structArchPath);
     }
 
     const result = await agentExecutor.execute({

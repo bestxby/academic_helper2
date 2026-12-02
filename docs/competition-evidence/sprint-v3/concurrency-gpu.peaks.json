@@ -1,0 +1,7 @@
+{
+  "peak_mib": {
+    "0": 66854,
+    "1": 71654
+  },
+  "note": "shared host total GPU allocation sampled every 3 seconds"
+}

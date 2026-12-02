@@ -1,0 +1,761 @@
+[
+  {
+    "task": "T01",
+    "job_id": "job_T01_06a75a",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "6G comprehensive intelligence: network operations and optimization based on Large Language Models",
+        "year": 2024,
+        "doi": "10.1109/mnet.2024.3470774",
+        "arxiv_id": "2404.18373",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "A Communication-Centric 6G-LLM Architecture for Scalable Tactical Autonomous Defense Vehicle Networks",
+        "year": 2026,
+        "doi": "10.1109/mnet.2026.3694711",
+        "arxiv_id": "2606.01312",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2511.22858",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "insufficient": 5
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T02",
+    "job_id": "job_T02_008658",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "CRAG -- Comprehensive RAG Benchmark",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2406.04744",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2610.37826",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Route Before Retrieve: Activating Latent Routing Abilities of LLMs for RAG vs. Long-Context Selection",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2605.10235",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2310.11511",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Self-Routing RAG: Binding Selective Retrieval with Knowledge Verbalization",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2504.01018",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 5
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T03",
+    "job_id": "job_T03_27c625",
+    "year_from": 2022,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "A Reasoning-Focused Legal Retrieval Benchmark",
+        "year": 2025,
+        "doi": "10.1145/3709025.3712219",
+        "arxiv_id": "2505.03970",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Blended RAG: Improving RAG (Retriever-Augmented Generation) Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+        "year": 2024,
+        "doi": "10.1109/mipr62202.2024.00031",
+        "arxiv_id": "2404.07220",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "CHSR-RRF: A curriculum-gated hybrid retrieval framework with reciprocal rank fusion and leakage-aware benchmarking for educational RAG",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2609.02913",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "DAT: Dynamic Alpha Tuning for Hybrid Retrieval in Retrieval-Augmented Generation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2503.23013",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Domain-specific information retrieval",
+        "year": 2026,
+        "doi": "10.1108/ftinr-09-2025-0088",
+        "arxiv_id": "2611.08228",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "LegalBench-RAG: A Benchmark for Retrieval-Augmented Generation in the Legal Domain",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2408.10343",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Query Expansion Should Be Coordinated: Dense Expands, Sparse Anchors",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2608.15851",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.25518",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "insufficient": 1,
+      "supported": 7
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T04",
+    "job_id": "job_T04_d728e5",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "DM-Lab at TREC 2026 RAG: Multi-Query Retrieval, Ensemble Judging, and Claim-Pack Generation",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2611.28233",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "LettuceDetect: A Hallucination Detection Framework for RAG Applications",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2502.17125",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2401.15391",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Probabilistic distances-based hallucination detection in LLMs with RAG",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2506.09886",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2511.22858",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2401.00396",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 4,
+      "insufficient": 1
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T05",
+    "job_id": "job_T05_b6fdee",
+    "year_from": 2024,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "Advanced Layout Analysis Models for Docling",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2509.11720",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Docling Technical Report",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2408.09869",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "MinerU: An Open-Source Solution for Precise Document Content Extraction",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2409.18839",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2412.07626",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {},
+    "outside_year_window": []
+  },
+  {
+    "task": "T06",
+    "job_id": "job_T06_06c256",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "A Closer Look into Automatic Evaluation Using Large Language Models",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2310.05657",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Bias and Unfairness in Information Retrieval Systems: New Challenges in the LLM Era",
+        "year": 2024,
+        "doi": "10.1145/3637528.3671458",
+        "arxiv_id": "2404.11457",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2303.16634",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2406.07791",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2606.05868",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 4,
+      "insufficient": 2
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T07",
+    "job_id": "job_T07_fb7f92",
+    "year_from": 2024,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "AI-Powered Citation Auditing: A Zero-Assumption Protocol for Systematic Reference Verification in Academic Research",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2511.04683",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions",
+        "year": 2025,
+        "doi": "10.1007/978-3-032-13562-9_23",
+        "arxiv_id": "2510.13343",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "Do LLM-Generated Skills Make Better AI Data Scientists? A Component Ablation Across Data-Science Workflows",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2607.07504",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "HalluCiteChecker: A Lightweight Toolkit for Hallucinated Citation Detection and Verification in the Era of AI Scientists",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2604.26835",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "How do Humans Process AI-generated Hallucination Contents: a Neuroimaging Study",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2605.16953",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "LiRA: A Multi-Agent Framework for Reliable and Readable Literature Review Generation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.05138",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Overview of SCIDOCA 2025 Shared Task on Citation Prediction, Discovery, and Placement",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2509.24283",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Overview of the 2024 ALTA Shared Task: Detect Automatic AI-Generated Sentences for Human-AI Hybrid Articles",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2412.17848",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Team LA at SCIDOCA shared task 2025: Citation Discovery via relation-based zero-shot retrieval",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2506.18316",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Towards reliable multimodal disaster severity assessment through preference optimization and explainable vision-language reasoning",
+        "year": 2026,
+        "doi": "10.1016/j.ress.2026.112674",
+        "arxiv_id": "2609.00879",
+        "verified_status": "verified_doi"
+      }
+    ],
+    "verdicts": {
+      "supported": 8
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T08",
+    "job_id": "job_T08_d2b5d3",
+    "year_from": 2024,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2411.18583",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Beyond Vector Search: Comparing Classical RAG with Hybrid GraphRAG for Climate Science Q\\&A",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2608.28766",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2610.37826",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2401.15391",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "StepChain GraphRAG: Reasoning Over Knowledge Graphs for Multi-Hop Question Answering",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.02827",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "The Reasoning Bottleneck in Graph-RAG: Structured Prompting and Context Compression for Multi-Hop QA",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2603.14045",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "When to use Graphs in RAG: A Comprehensive Analysis for Graph Retrieval-Augmented Generation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2506.05690",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 5,
+      "insufficient": 1
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T09",
+    "job_id": "job_T09_feaed3",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "A Communication-Centric 6G-LLM Architecture for Scalable Tactical Autonomous Defense Vehicle Networks",
+        "year": 2026,
+        "doi": "10.1109/mnet.2026.3694711",
+        "arxiv_id": "2606.01312",
+        "verified_status": "verified_doi"
+      },
+      {
+        "title": "A Dynamic UPF Fault Recovery Mechanism for Enhanced Resilience in 5G Core Networks",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2610.03245",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "An Agentic AI Control Plane for 6G Network Slice Orchestration, Monitoring, and Trading",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2602.13227",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "CoT-RAG: Integrating Chain of Thought and Retrieval-Augmented Generation to Enhance Reasoning in Large Language Models",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2504.13534",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Hallucination Mitigation using Agentic AI Natural Language-Based Frameworks",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2501.13946",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Kernel-Level Per-Slice UPF Latency Measurement in Containerised 5G Core Networks",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2605.28185",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Knowledge-Guided LLM for Intent-Driven Service Orchestration in Integrated Terrestrial and Non-Terrestrial 6G Networks",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2610.33007",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "LLM-based Multi-Criteria Deep Reinforcement Learning for Dynamic Efficient 5G UPF Selection",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2611.11372",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 4
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T10",
+    "job_id": "job_T10_c9ff1f",
+    "year_from": 2024,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "Conditions for Catastrophic Forgetting in Multilingual Translation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.19546",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Hierarchical Level-Wise News Article Clustering via Multilingual Matryoshka Embeddings",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2506.00277",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Multilingual Instruction Tuning With Just a Pinch of Multilinguality",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2401.01854",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "SMEC: Rethinking Matryoshka Representation Learning for Retrieval Embedding Compression",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.12474",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Type and Complexity Signals in Multilingual Question Representations",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.06304",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 6
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T11",
+    "job_id": "job_T11_3fbaee",
+    "year_from": 2024,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "sufficient_evidence",
+    "evidence": [
+      {
+        "title": "Evaluating Multi-Hop Reasoning in RAG Systems: A Comparison of LLM-Based Retriever Evaluation Strategies",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2604.18234",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "FAIR-RAG: Faithful Adaptive Iterative Refinement for Retrieval-Augmented Generation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.22344",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2401.15391",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Retrieval Augmented Generation (RAG) for Fintech: Agentic Design and Evaluation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2510.25518",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 5,
+      "insufficient": 1
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T12",
+    "job_id": "job_T12_65d62f",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+        "year": 2023,
+        "doi": null,
+        "arxiv_id": "2306.00978",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "FP8-Flow-MoE: A Casting-Free FP8 Recipe without Double Quantization Error",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2511.02302",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "FP8-RL: A Practical and Stable Low-Precision Stack for LLM Reinforcement Learning",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2601.18150",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "FlexMoE: Learning One-for-All Multi-Budget Expert Pruning for Flexible MoE Deployment",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2606.27866",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "QuantMoE-Bench: Examining Post-Training Quantization for Mixture-of-Experts",
+        "year": 2024,
+        "doi": null,
+        "arxiv_id": "2406.08155",
+        "verified_status": "verified_arxiv"
+      }
+    ],
+    "verdicts": {
+      "supported": 3,
+      "insufficient": 2
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T13",
+    "job_id": "job_T13_fe3eb1",
+    "year_from": 2023,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "max_iterations_reached",
+    "evidence": [
+      {
+        "title": "Adaptive Chunking: Optimizing Chunking-Method Selection for RAG",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2603.25333",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "H-RAG at SemEval-2026 Task 8: Hierarchical Parent-Child Retrieval for Multi-Turn RAG Conversations",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2605.00631",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Large-Scale Biomedical RAG: Corpus Scaling, Document Representation, and Efficiency Trade-offs",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2610.26339",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "Reconstructing Context: Evaluating Advanced Chunking Strategies for Retrieval-Augmented Generation",
+        "year": 2025,
+        "doi": null,
+        "arxiv_id": "2504.19754",
+        "verified_status": "verified_arxiv"
+      },
+      {
+        "title": "The Next Phase of Scientific Fact-Checking: Advanced Evidence Retrieval from Complex Structured Academic Papers",
+        "year": 2025,
+        "doi": "10.1145/3731120.3744614",
+        "arxiv_id": "2506.20844",
+        "verified_status": "verified_doi"
+      }
+    ],
+    "verdicts": {
+      "supported": 7
+    },
+    "outside_year_window": []
+  },
+  {
+    "task": "T14",
+    "job_id": "job_T14_abcf64",
+    "year_from": 2025,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "no_evidence",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": []
+  },
+  {
+    "task": "T15",
+    "job_id": "job_T15_ffc5c5",
+    "year_from": 2025,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "no_evidence",
+    "evidence": [],
+    "verdicts": {},
+    "outside_year_window": []
+  },
+  {
+    "task": "T16",
+    "job_id": "job_T16_b51170",
+    "year_from": 2025,
+    "year_to": 2026,
+    "status": "finished",
+    "stop_reason": "insufficient_relevance",
+    "evidence": [
+      {
+        "title": "Calibration of clinical trial sample size based on design utility",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2608.20997",
+        "verified_status": "metadata_grounded"
+      },
+      {
+        "title": "SatIR: Scalable High-Recall Constraint-Satisfaction-Based Information Retrieval for Clinical Trials Matching",
+        "year": 2026,
+        "doi": null,
+        "arxiv_id": "2604.08849",
+        "verified_status": "metadata_grounded"
+      }
+    ],
+    "verdicts": {},
+    "outside_year_window": []
+  }
+]

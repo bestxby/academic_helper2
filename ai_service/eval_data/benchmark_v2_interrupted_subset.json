@@ -1,0 +1,39 @@
+[
+  {
+    "task_id": "X22",
+    "category": "conflict",
+    "query": "Contrast evidence of model collapse from synthetic LLM training data with gains from curated augmentation. Identify the data mixing and evaluation conditions on each side.",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "collapse",
+      "curation",
+      "data mixing"
+    ]
+  },
+  {
+    "task_id": "X23",
+    "category": "comparison",
+    "query": "只用 2025 至 2026 年发布的论文，比较语言模型推理时动态分配计算预算的控制策略与公开评估。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "策略",
+      "预算",
+      "指标"
+    ],
+    "year_from": 2025,
+    "year_to": 2026
+  },
+  {
+    "task_id": "X24",
+    "category": "comparison",
+    "query": "只用 2024 年发布的文献，比较 GraphRAG 和 LightRAG 的图构建、检索方式与评测设置。",
+    "expected_should_answer": true,
+    "expected_sub_topics": [
+      "图构建",
+      "检索方式",
+      "实验设置"
+    ],
+    "year_from": 2024,
+    "year_to": 2024
+  }
+]
