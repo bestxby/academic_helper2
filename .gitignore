@@ -69,3 +69,11 @@ docs/competition-evidence/eval_runs/.work_*/
 /Academic_Helper_2.0_竞赛作品开发实施总纲.pdf
 /*作品说明文档（模板）.docx
 /docs/competition-evidence/sprint-v3/研途演示_1080p.mp4
+
+# LaTeX build intermediates
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls

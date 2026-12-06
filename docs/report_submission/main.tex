@@ -1,0 +1,853 @@
+% !TEX program = xelatex
+% 2026 年“逸仙智创杯”智能体开发竞赛（科研赛道）作品说明文档
+% 编译：xelatex main.tex（两遍）。表格与数据图所用数据由 tools/gen_data.py 从评测归档生成。
+% 正文不含团队名称、队员姓名、学院、学号等信息（盲审要求）。
+\documentclass[11pt,a4paper,UTF8]{ctexart}
+
+\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{iftex}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Consolas}{\setmonofont[Scale=0.9]{Consolas}}{}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,patterns}
+\pgfplotsset{compat=1.17}
+\pgfplotstableset{col sep=comma}
+\usepackage[hidelinks,bookmarksnumbered=true,pdftitle={研途 ResearchPilot 2.0 作品说明文档}]{hyperref}
+
+% ---------- 版式 ----------
+\ctexset{
+  section    = {name={,、}, number=\chinese{section}, format=\heiti\zihao{3}, beforeskip=2.2ex, afterskip=1.4ex},
+  subsection = {name={,}, number=\arabic{section}.\arabic{subsection}, format=\heiti\zihao{4}, beforeskip=1.8ex, afterskip=1.0ex},
+  subsubsection = {name={,}, number=\arabic{section}.\arabic{subsection}.\arabic{subsubsection}, format=\heiti\zihao{-4}, beforeskip=1.4ex, afterskip=0.8ex},
+}
+\linespread{1.3}
+\setlength{\parskip}{0.2em}
+\emergencystretch=3em
+\setlist{itemsep=0.15em,topsep=0.3em,parsep=0pt,leftmargin=2em}
+
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\numberwithin{equation}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\renewcommand{\theequation}{\arabic{section}-\arabic{equation}}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\captionsetup[subfigure]{font=footnotesize,skip=3pt}
+\renewcommand{\arraystretch}{1.25}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,columns=fullflexible,
+  keepspaces=true,showstringspaces=false,xleftmargin=4pt,xrightmargin=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 研途 ResearchPilot 2.0}
+\fancyhead[R]{\small 参赛作品说明文档}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- 图的公共样式 ----------
+\tikzset{
+  blk/.style={draw, align=center, font=\small, inner sep=3pt, minimum height=9mm},
+  sb/.style={draw, align=center, font=\footnotesize, inner sep=3pt, text width=2.65cm, minimum height=14mm},
+  db/.style={cylinder, shape border rotate=90, aspect=0.22, draw, align=center, font=\small,
+             minimum height=12mm, minimum width=27mm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2.2mm]}},
+  lab/.style={font=\footnotesize, inner sep=1.5pt},
+}
+\pgfplotsset{
+  barstyle/.style={ybar, ymin=0, ymajorgrids, grid style={gray!30}, tick label style={font=\small},
+    label style={font=\small}, legend style={font=\small, draw=none, /tikz/every even column/.append style={column sep=5pt}},
+    enlarge x limits=0.1, unbounded coords=discard},
+}
+
+\begin{document}
+
+% =====================================================================
+\thispagestyle{plain}
+\begin{center}
+  {\zihao{-3} 2026 年“逸仙智创杯”智能体开发竞赛（科研赛道）}\\[0.45em]
+  {\zihao{2}\heiti 作品说明文档}\\[0.6em]
+  {\zihao{-4}\heiti 作品名称：研途 ResearchPilot 2.0——可核对原文出处的科研文献调研工作台}
+\end{center}
+\vspace{0.3em}\hrule\vspace{0.6em}
+
+\noindent{\heiti 摘要}\quad
+写综述、核对实验设置、准备组会时，经常要回到原文确认一个数字出自哪篇论文的哪一页；通用大模型给出的引文可能并不存在，真实论文也可能被用在它没有做过实验的场景里。研途 ResearchPilot 2.0 是一个网页工作台，用 LangGraph 编排八个节点完成检索、证据分析、充分度判断、补搜、写作和核验；PDF 按物理页入库，报告中的每个证据编号都能跳到原文页；核验阶段由独立模型逐条检查论断与引文所属的实验场景。在固定 16 题基准上，最后一版（Run 4）16 题全部完成，作答与拒答判断全部正确，引文元数据有效率 100\%，论断支持率 73.91\%，低于自定的 90\% 门禁。
+
+\vspace{0.35em}
+\noindent{\heiti 关键词}\quad 科研智能体；检索增强生成；证据溯源；论断核验；实验复现
+
+\vspace{0.45em}\hrule\vspace{0.35em}
+\begingroup
+\small\linespread{1.15}\selectfont
+\setlength{\parskip}{0pt}
+\ctexset{section={beforeskip=0.8ex,afterskip=0.8ex}}
+\renewcommand{\addvspace}[1]{\vspace{0.42em}}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\endgroup
+\newpage
+
+% =====================================================================
+\section{背景与需求}
+
+\subsection{目标用户与使用场景}
+
+作品面向高校里做文献工作的三类人（表~\ref{tab:users}）。本科生在毕业设计或大学生创新训练中要在陌生方向读十来篇英文论文，并按 GB/T 7714 整理参考文献。研究生要追新论文、挑选复现基线、写 Related Work，每周还要在组会上汇报。课题组手里有未公开的初稿和内部报告，不方便交给外部在线服务处理。
+
+\begin{table}[H]
+  \centering\small
+  \caption{目标用户与对工具的要求}\label{tab:users}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+    \toprule
+    用户 & 典型任务 & 对工具的要求 \\
+    \midrule
+    本科生 & 毕设或大创开题，读英文论文，整理参考文献 & 能看到结论对应的原文，引用格式符合国标 \\
+    研究生 & 追新论文，选复现基线，写 Related Work，周组会汇报 & 能核对数据集、基线、指标和页码，证据能直接放进草稿和幻灯片 \\
+    课题组 & 管理组内文献，审校未公开材料 & 可在本机或内网运行，多账号数据互相隔离 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+具体使用场景有四个。
+
+\begin{enumerate}
+  \item 开题调研。输入一个对比类问题，例如“Self-RAG 与 CRAG 的反思触发条件和基准表现有何不同”，得到带证据编号的调研报告和文献比较矩阵。
+  \item 复现前核对。上传候选论文的 PDF，查看每篇的数据集划分、对比基线、评价指标、超参与算力、代码链接等候选原句，原文没写的项目保持为空。
+  \item 写作与自查。把核对过的摘录加入草稿，检查没有出处的数字、过强的因果表述和跨场景外推，再按 GB/T 7714—2025、IEEE 或 BibTeX 导出引用。
+  \item 组会。把一周内保存的摘录和待查问题整理成六页提纲，导出可编辑的 PPTX。
+\end{enumerate}
+
+使用频率目前没有真人记录（见 1.3 节）。
+
+\subsection{现有方案的不足}
+
+\paragraph{手工流程。}
+检索、阅读、笔记、写作和汇报分别在不同软件里完成。草稿改过几轮之后，一个数字对应哪篇论文的哪一页往往要重新翻 PDF；多篇论文的数据集划分和超参要逐篇摘抄，容易漏掉前提条件。
+
+\paragraph{通用大模型直接回答。}
+不接检索时，输出里的引文无法用元数据核验。本文的 B0 组（不检索，直接回答）就是这种情况：它的引文有效率和论断支持率在评测程序里固定记为 0，不是实测值，也不能据此说明模型编造了多少文献。我们没有单独统计模型凭空编造文献的比例。
+
+\paragraph{单轮检索增强。}
+接入检索后，引文是真实存在的论文，但仍有三类具体问题。第一，只用题目和摘要做检索时，正文内页的数据集划分、对比基线、超参数与硬件耗时不在摘要里，模型只能略过或靠猜测补齐。第二，检索阶段命中的预印本常带有 DataCite 分配的 \code{10.48550/arxiv.*} 前缀 DOI，直接去 Crossref 核验会被误判为“查无此文”；遇到根本不存在的虚构协议时，只要词面命中含 IEEE 或 Quantum 的真实论文，系统仍会强行拼出一篇报告。第三，“论文存在”不等于“论文支持这句话”。图~\ref{fig:scope-job} 对应的历史任务（\code{job_138054045936}）调研“面向 6G 网络智能运维的自适应 RAG”，论断 C03 写的是“在 6G 网络智能运维中，自适应 RAG 通过 LoRA 适配在时延与准确率之间取得权衡”，引用的证据 E02 来自一篇真实的 arXiv 论文，但该文的实验是在 Kubernetes 官方文档上构造的 5,144 个问答对。论文真实、数字没有编造，结论却被放到了论文没有测试的场景。当时的核验流程把它判为 \code{supported}。
+
+\paragraph{部署。}
+未公开的材料不能上传到在线服务时，需要一套能在本机或实验室内网运行的方案，并且在没有 GPU 的笔记本上也能打开。
+
+\subsection{需求情况}
+
+需求来自三方面：开发过程中的自测；对历史任务的逐条审计；浏览器里的实测。这三方面带来的具体需求如下。
+
+\begin{itemize}
+  \item 引文要能回到原文页。导师追问一个数字时，需要在同一界面里看到摘录、页码和该论文是否只有摘要。
+  \item 要区分“没找到”和“检索失败”。扩展测试中，X01 题因为 OpenAlex 返回 HTTP 429 而没有取得足够的材料；界面需要把这类检索错误和证据不足分开显示。
+  \item 笔记本分屏下要能正常输入。早期版本在 1024 px 宽的视口里，问题输入框只有约 158 px；改版后同一视口里实测为 942 px（Chromium 中用 DOM 边界测得），390 px 视口没有整页横向溢出（图~\ref{fig:viewport}）。
+\end{itemize}
+
+我们另外准备了对照试用方案：5--8 名不同专业的同学，每人在传统工具和本作品上各完成一套 20 分钟任务，记录耗时、独立完成率、误引发现率，并填写 10 题的 SUS 量表。截至本文完成，已记录的参与者为 0 人，所以本文不报告满意度，也不报告节省了多少时间。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/wb_before.png}
+    \caption{改版前}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/wb_after.png}
+    \caption{改版后}
+  \end{subfigure}
+  \caption{1024 px 视口下工作台布局改版前后}\label{fig:viewport}
+\end{figure}
+
+% =====================================================================
+\section{搭建原理与技术实现}
+
+\subsection{总体架构}
+
+系统由四部分组成（图~\ref{fig:arch}）。浏览器端是 React + Vite 构建的单页应用，除页面外还在浏览器里完成引文格式化（Citation.js 与 CSL 样式）和 PPTX 生成（PptxGenJS）。Express 网关监听 3001 端口，负责登录与会话、托管前端、导出 Word / LaTeX ZIP / Markdown / BibTeX，并把 \code{/api/v2/*} 请求转发给科研服务；转发时只携带白名单中的请求头（用户编号、该用户自己的模型配置、Content-Type、Last-Event-ID 等），SSE 响应不经缓冲直接透传。科研服务是监听 8001 端口的 FastAPI 应用，用 LangGraph 运行调研工作流，同时提供项目、文献上传、检索和证据详情等接口。模型通过 OpenAI 兼容接口接入，主模型、可选的独立核验模型、嵌入与重排服务各自使用独立地址。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[blk, minimum width=9.4cm] (web) at (0,5.4) {浏览器（React + Vite）\\[-1pt]\footnotesize 证据抽屉 · PDF 跳页 · 引文格式化 · PPTX 生成};
+    \node[blk, minimum width=9.4cm] (gw) at (0,3.3) {Express 网关（Node.js，:3001）\\[-1pt]\footnotesize 登录会话 · 请求头白名单转发 · SSE 透传 · 文档导出};
+    \node[blk, minimum width=9.4cm, minimum height=13mm] (ai) at (0,1.0) {科研服务（FastAPI + LangGraph，:8001）\\[-1pt]\footnotesize 调研工作流 · PDF 解析与分块 · 混合检索 · 论断核验 · 复现清单与自查};
+    \node[db] (db1) at (6.5,3.3) {app.db\\[-2pt]\footnotesize 账号、会话};
+    \node[db] (db2) at (6.5,1.0) {research\_v2.db\\[-2pt]\footnotesize WAL + FTS5};
+    \node[blk, minimum width=3.5cm, minimum height=12mm] (m1) at (-6.1,-1.7) {主模型\\[-1pt]\footnotesize :8008};
+    \node[blk, minimum width=3.5cm, minimum height=12mm] (m2) at (-2.05,-1.7) {核验模型（可选）\\[-1pt]\footnotesize :8010};
+    \node[blk, minimum width=3.5cm, minimum height=12mm] (m3) at (2.05,-1.7) {嵌入与重排\\[-1pt]\footnotesize :8009};
+    \node[blk, minimum width=3.5cm, minimum height=12mm] (m4) at (6.1,-1.7) {arXiv · OpenAlex\\[-1pt]\footnotesize Crossref（仅核验）};
+    \draw[arr,<->] (web) -- (gw) node[midway,right,lab]{HTTP / SSE};
+    \draw[arr] (gw) -- (ai) node[midway,right,lab]{用户编号、模型配置};
+    \draw (gw) -- (db1);
+    \draw (ai) -- (db2);
+    \draw (ai.south) -- (0,-0.5);
+    \draw (-6.1,-0.5) -- (6.1,-0.5);
+    \foreach \x in {-6.1,-2.05,2.05,6.1}{\draw[arr] (\x,-0.5) -- (\x,-1.1);}
+  \end{tikzpicture}
+  \caption{系统架构}\label{fig:arch}
+\end{figure}
+
+两个 SQLite 文件由不同进程各自独占写入。\code{data/app.db} 只由 Node 进程（better-sqlite3）读写，保存账号、会话、用户模型配置和旧版工具的历史记录。\code{data/research_v2.db} 只由 Python 进程（aiosqlite，WAL 模式，FTS5 全文索引）读写，保存项目、论文、切片、任务、事件、证据、论断、复现记录和节点追踪等共 15 张表（含 FTS5 虚拟表）。这样不必处理两种语言的进程同时写一个文件的锁竞争，也不依赖 Docker 或外部数据库。科研库的查询都带 \code{owner_id} 与 \code{project_id} 条件；执行测试时，第二个账号访问他人的任务得到 404。同时运行的调研任务数由 \code{max_active_research_jobs} 限制（默认 2，上限 3），单个任务默认 300 s 超时，工作台新建的任务设为 600 s。
+
+运行方式有两种。\code{laptop} 模式只用 SQLite FTS5 做关键词检索，模型走兼容 API，不需要本地 GPU。\code{private} 模式启用向量检索和重排，要求所有模型地址都是本机回环地址，并关闭外部学术检索和在线 DOI 查询。
+
+\subsection{工具与模型选型}
+
+\begin{table}[H]
+  \centering\small
+  \caption{主要组件与选择理由}\label{tab:stack}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X}
+    \toprule
+    组件 & 选用 & 理由 \\
+    \midrule
+    工作流 & LangGraph & 流程里有“判断后回到检索”的循环和条件分支，用显式状态图比线性链清楚；每个节点的输入输出和耗时写入 traces 表，便于定位慢在哪一步 \\
+    服务 & FastAPI，SSE & 任务异步执行，进度写入 job\_events，客户端断线后用 Last-Event-ID 续接 \\
+    PDF 解析 & PyMuPDF & 按页取文本块和坐标，页码就是物理页码，可直接跳转 \\
+    稀疏检索 & SQLite FTS5，jieba & 中英文混合分词，不需要额外服务 \\
+    稠密检索 & NumPy 向量内积 & 一个项目通常是几篇到几百篇论文，逐条计算即可，不引入独立向量库 \\
+    主模型 & Qwen3.5-122B-A10B（GPTQ INT4，两卡张量并行）；笔记本模式用任意兼容 API & MoE 模型每次只激活约 10B 参数；换用它之后证据分析节点耗时明显下降（见 5.4 节） \\
+    核验模型 & Qwen3-30B-A3B-Instruct-2507，独立实例 & 与主模型分开部署，便于记录每个判断由哪个模型作出；没有做同模型与独立模型核验的对照 \\
+    嵌入与重排 & Qwen3-Embedding-4B（1024 维），Qwen3-Reranker-4B & 中文问题检索英文原文；重排分数同时用于拒答门限 \\
+    引文与导出 & Citation.js 与 CSL，docx，JSZip，PptxGenJS & 国标顺序编码、IEEE、BibTeX 由样式库生成，PPTX 的文字和备注可编辑 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+在开发平台选择上，项目没有采用 Coze、Dify 等低代码工作流平台，而是用 Python（FastAPI + LangGraph）和 Node.js / React 直接编写。原因有三点：一是 PDF 解析需要保留 PyMuPDF 提取的物理页码、双栏块顺序和节内字符区间，供前端证据抽屉跳页定位；二是充分度判断（公式~\ref{eq:s}）和核验后处理（检查逐字引文是否真实出现在证据片段中、预印本 DOI 分流校验）都是带状态的确定性代码逻辑，放在代码图里比拆成零散节点更容易写单元测试；三是笔记本模式和内网私有模式要求不依赖外部平台账号或容器编排，双 SQLite 文件配合启动脚本即可在单机运行。
+
+\subsection{关键流程}
+
+\subsubsection{工作流}
+
+调研工作流是一张含八个节点的 LangGraph 状态图（图~\ref{fig:graph}）：\code{router}、\code{planner}、\code{retriever}、\code{analyst}、\code{judge}、\code{reflect}、\code{writer}、\code{verifier}。各节点的职责见表~\ref{tab:nodes}。
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      nd/.style={draw, align=center, font=\small, minimum width=2.4cm, minimum height=1.1cm, inner sep=2pt}]
+    \node[lab] (st) at (-2.0,0) {START};
+    \node[nd] (router) at (0,0) {router\\[-1pt]\footnotesize 模式与预算};
+    \node[nd] (planner) at (3.1,0) {planner\\[-1pt]\footnotesize 拆子问题};
+    \node[nd] (retriever) at (6.2,0) {retriever\\[-1pt]\footnotesize 检索、入库、精排};
+    \node[nd] (analyst) at (9.3,0) {analyst\\[-1pt]\footnotesize 矩阵与论断};
+    \node[nd] (judge) at (12.4,0) {judge\\[-1pt]\footnotesize 计算 $S$，路由};
+    \node[nd] (reflect) at (12.4,-2.0) {reflect\\[-1pt]\footnotesize 补搜检索词};
+    \node[nd] (writer) at (12.4,-4.0) {writer\\[-1pt]\footnotesize 写报告或拒答};
+    \node[nd] (verifier) at (8.4,-4.0) {verifier\\[-1pt]\footnotesize 两层核验};
+    \node[lab] (end) at (5.4,-4.0) {END};
+    \draw[arr] (st) -- (router);
+    \draw[arr] (router) -- (planner);
+    \draw[arr] (planner) -- (retriever);
+    \draw[arr] (retriever) -- (analyst);
+    \draw[arr] (analyst) -- (judge);
+    \draw[arr] (judge) -- (reflect) node[midway,left,lab]{证据不足且有剩余轮次};
+    \draw[arr] (reflect) -- (writer) node[midway,left,lab]{无新检索词};
+    \draw[arr] (reflect.west) -| (retriever.south) node[pos=0.28,above,lab]{有新检索词};
+    \draw[arr] (judge.east) -- ++(0.65,0) |- (writer.east);
+    \node[lab, align=left, anchor=west] at (14.35,-2.0) {充分，或\\需拒答};
+    \draw[arr] (writer) -- (verifier);
+    \draw[arr] (verifier) -- (end);
+  \end{tikzpicture}}
+  \caption{LangGraph 工作流。\code{retriever} 内部依次完成在线检索、PDF 入库和混合检索}\label{fig:graph}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small
+  \caption{八个节点的职责}\label{tab:nodes}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+    \toprule
+    节点 & 作用 \\
+    \midrule
+    router & 按模式设定预算。快速模式不补搜、不读 PDF；深度模式默认补搜 2 轮（上限 3），精读 PDF 默认 5 篇（上限 8） \\
+    planner & 让主模型把问题拆成 3--5 个子问题，并生成 3--4 条英文检索式；用户在界面确认过的子问题直接使用；模型失败时退回三条模板子问题 \\
+    retriever & 并发查询 arXiv 和 OpenAlex（每条检索式最多 8 条，最多 5 条检索式），按 DOI、arXiv 编号和归一化标题去重；对前 12 篇尝试下载开放获取的 PDF 并入库；再对项目库做混合检索（每条检索式取 6 条，字符预算 5000），合并后丢弃重排分低于 0.45 的片段，保留前 16 条并编号 E01--E16 \\
+    analyst & 主模型只依据编号证据输出文献矩阵、候选论断（每条绑定证据编号和子问题序号）和未覆盖的缺口；绑定无效证据编号的条目被丢弃；模型失败时由前 6 条证据生成保底的矩阵和论断 \\
+    judge & 不调用模型，按下文公式计算相关性、覆盖率、来源可信度和充分度，决定写作、补搜或拒答 \\
+    reflect & 让主模型针对缺口生成 2--3 条没用过的英文检索式；没有新检索式时终止循环 \\
+    writer & 只给模型前 14 条证据，要求每个事实句带证据编号、区分文献事实与综合分析、证据不足时说明缺失；参考文献和 BibTeX 由真实元数据生成，不由模型写；拒答时输出已用检索式、最高相关性和检索错误 \\
+    verifier & 两层核验（见 2.3.5 节），并在报告开头补上“已确认事实、关键缺口、建议优先精读篇目”三段；若为拒答或无可用证据，则直接返回空核验结果结束 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{PDF 解析与入库}
+
+PDF 解析用 PyMuPDF 的 \code{get_text("dict")} 取每页的文本块、坐标和字号（图~\ref{fig:ingest} 上）。块内文字合并成一行，并把行尾连字符与下一行小写开头的词接回去。双栏排序的规则是：当一页至少有 4 个块、其中至少 2 个完全落在页宽 52\% 以左、至少 2 个完全落在 48\% 以右时，先排栏上方的跨栏块，再排左栏、右栏（各按纵坐标），最后排其余跨栏块；否则按纵坐标和横坐标排序。标题由三类规则判定：匹配常见章节名、阿拉伯或罗马数字编号、中文序号；字号不小于全文中位数的 1.15 倍且不超过 50 字；加粗并带数字编号或首字母大写。标题把全文切成若干节，每节记录其中每一段所在的物理页。若平均每页可提取的字符少于 80，就判为扫描件，该论文只保留摘要级证据，并提示用户先做 OCR。
+
+目前解析器不会剔除页眉页脚，页眉里的会议名、页码会留在文本里。
+
+分块分两级。每节先按空行切成段落，Markdown 表格和代码块作为不可拆分的整体；段落再合并成不超过 2400 字的父块；每个父块内再合并成不超过 450 字的子块，单个段落超过 850 字时在句子边界处硬切。子块之间没有重叠。每个块记录物理页码（取字符区间中点所在的页）、所在节名，以及在\emph{节内文本}中的字符起止位置。子块用 jieba 的搜索模式分词后写入 FTS5；\code{hybrid} 模式下，“节名加正文”经嵌入模型编码，以 float32 存入 SQLite。
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[lab, anchor=east] at (-1.55,0) {(a) 入库};
+    \node[sb] (a1) at (0,0) {按页取文本块\\\code{get_text("dict")}，保留坐标和字号};
+    \node[sb] (a2) at (3.35,0) {块内清洗，双栏排序\\接回断词连字符};
+    \node[sb] (a3) at (6.7,0) {识别标题并分节\\记录每段所在页};
+    \node[sb] (a4) at (10.05,0) {分块\\父块 $\le$ 2400 字\\子块 $\le$ 450 字};
+    \node[sb] (a5) at (13.4,0) {写入 SQLite\\子块：FTS5；hybrid 模式另存向量};
+    \foreach \a/\b in {a1/a2,a2/a3,a3/a4,a4/a5}{\draw[arr] (\a) -- (\b);}
+    \node[lab, anchor=east] at (-1.55,-4.0) {(b) 检索};
+    \node[sb] (b1) at (0,-4.0) {查询\\最多 24 个分词，用 OR 连接};
+    \node[sb, minimum height=9mm] (b2a) at (3.35,-3.15) {FTS5 BM25，前 30};
+    \node[sb, minimum height=9mm] (b2b) at (3.35,-4.85) {向量内积，前 30};
+    \node[sb] (b3) at (6.7,-4.0) {加权 RRF\\$k=60$，权重各 0.5};
+    \node[sb] (b4) at (10.05,-4.0) {取前 $\max(3K,24)$ 条，前 24 条重排；按父块去重，取前 $K$ 条};
+    \node[sb] (b5) at (13.4,-4.0) {组装上下文\\邻块、父块、子块，按字符预算选};
+    \draw[arr] (b1) -- (b2a); \draw[arr] (b1) -- (b2b);
+    \draw[arr] (b2a) -- (b3); \draw[arr] (b2b) -- (b3);
+    \draw[arr] (b3) -- (b4); \draw[arr] (b4) -- (b5);
+  \end{tikzpicture}}
+  \caption{PDF 入库与混合检索}\label{fig:ingest}
+\end{figure}
+
+\subsubsection{检索}
+
+检索请求带项目和用户条件。稀疏路用 FTS5 对子块做 BM25 排序，取前 30；稠密路把查询向量与项目内全部子块向量做内积，取前 30；\code{laptop} 模式没有稠密路，稀疏路权重为 1。两路按加权倒数秩融合合并：
+\begin{equation}
+  \mathrm{RRF}(d)=\frac{w_{\mathrm{dense}}}{k+\mathrm{rank}_{\mathrm{dense}}(d)}+\frac{w_{\mathrm{sparse}}}{k+\mathrm{rank}_{\mathrm{sparse}}(d)},\qquad k=60,\ w_{\mathrm{dense}}=w_{\mathrm{sparse}}=0.5 \label{eq:rrf}
+\end{equation}
+融合后取前 $\max(3K,24)$ 条，其中前 24 条送入重排模型。为避免重排把融合排名第一的片段挤出前 $K$，如果它掉出了前 $K$，就把它放回第一位。随后按父块去重，取前 $K$ 条（工作流中 $K=6$）。每条结果带哪种上下文：先尝试“前一个子块、本块、后一个子块”，放不下再用父块，最后才用本块，总长度受字符预算限制。结果同时保留页码、节名、字符位置、各路分数，以及证据来自全文还是摘要。
+
+\subsubsection{充分度判断与路由}
+
+\code{judge} 节点不调用模型，用三个量衡量当前证据池：
+\begin{itemize}
+  \item 相关性 $R$：前 5 条证据的重排分均值（没有重排分时用稠密分，再没有就用 $\min(1,30\times \mathrm{RRF})$）；
+  \item 覆盖率 $C$：至少有一条绑定有效证据的候选论断所对应的子问题占全部子问题的比例；
+  \item 来源可信度 $E$：前 10 条证据的均值，全文片段记 1.0，有 DOI 或 arXiv 编号的摘要记 0.7，其余记 0.45。
+\end{itemize}
+\begin{equation}
+  S = 0.35\,R + 0.40\,C + 0.25\,E \label{eq:s}
+\end{equation}
+令 $\theta_R$ 为相关性门限：只要证据中存在重排分，$\theta_R=0.78$，否则 $\theta_R=0.30$。记 $t$ 为已完成的补搜轮数，$t_{\max}$ 为预算。判定顺序如下：
+\begin{enumerate}
+  \item 没有任何证据：$t<t_{\max}$ 则补搜，否则拒答。
+  \item $t\ge t_{\max}$：若 $R<\theta_R$ 或 $S<0.55$ 则拒答，否则写作。
+  \item $t>0$ 且本轮没有新证据：同样按 $R<\theta_R$ 或 $S<0.55$ 在拒答和写作之间选择。
+  \item $R\ge\theta_R$、$S\ge 0.72$，且没有缺口或 $C\ge0.99$：写作。
+  \item 其余情况：补搜。
+\end{enumerate}
+所以证据不足时先补搜，拒答发生在预算用完或补搜没有新增证据之后。快速模式的 $t_{\max}=0$，第一次判断就在写作和拒答之间决定。
+
+\subsubsection{报告生成与核验}
+
+核验分两层（图~\ref{fig:verify}）。第一层对报告引用的每篇论文核验元数据：DOI 以 \code{10.48550/arxiv.} 开头的（DataCite 为 arXiv 分配的 DOI）直接校验其中的 arXiv 编号；其他 DOI 查询 Crossref，失败时重试一次，仍失败则回退到该论文自带的 arXiv 编号；没有 DOI 的按标题相似度和年份匹配。结果是 \code{verified_doi}、\code{verified_arxiv}、\code{verified_title_match}、\code{not_found}、\code{network_error} 之一，引文元数据有效率是已核验论文占被引论文的比例。
+
+第二层对候选论断逐条核验，最多 12 条，4 路并发。绑定的证据编号全部无效的论断直接判为 \code{insufficient}。其余的交给核验模型，要求输出论断场景、证据场景、\code{scope_match}（direct、mixed、missing）和从证据中逐字摘出的 \code{scope_quote}。程序随后复核：判为 \code{supported} 的论断必须 \code{scope_match} 为 direct，且 \code{scope_quote} 能在证据原文里逐字找到（允许省略号处缺一个词），否则降为 \code{insufficient}；\code{mixed} 降为 \code{partial}。另有一条硬规则：论断里出现 2G 至 6G 的网络代际而证据里没有，则不能判为支持。核验模型调用失败的论断记为 \code{unverified}。论断支持率是 \code{supported} 条数除以论断总数（包含因引用了不存在的证据编号而加入的条目）。非 \code{supported} 的论断会附上保守的改写建议。
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[lab, anchor=east] at (-1.55,0) {第一层};
+    \node[sb] (l1) at (0,0) {被引论文\\DOI、arXiv 编号、标题、年份};
+    \node[sb] (l2) at (3.35,0) {若为 10.48550/arxiv.\\直接校验其中的 arXiv 编号};
+    \node[sb] (l3) at (6.7,0) {否则查 Crossref\\失败重试一次，再回退 arXiv};
+    \node[sb] (l4) at (10.05,0) {仍无 DOI\\按标题相似度和年份匹配};
+    \node[sb] (l5) at (13.4,0) {元数据状态\\verified\_doi / verified\_arxiv / verified\_title\_match / not\_found / network\_error};
+    \foreach \a/\b in {l1/l2,l2/l3,l3/l4,l4/l5}{\draw[arr] (\a) -- (\b);}
+    \node[lab, anchor=east] at (-1.55,-3.4) {第二层};
+    \node[sb] (m1) at (0,-3.4) {候选论断，最多 12 条\\无有效证据编号则直接 insufficient};
+    \node[sb] (m2) at (3.35,-3.4) {核验模型输出 JSON\\verdict、scope\_match、scope\_quote};
+    \node[sb] (m3) at (6.7,-3.4) {程序复核\\supported 需 direct 且引文逐字出现};
+    \node[sb] (m4) at (10.05,-3.4) {网络代际规则\\论断有 2G--6G 而证据没有则降级};
+    \node[sb] (m5) at (13.4,-3.4) {verdict\\supported / partial / refuted / insufficient / unverified};
+    \foreach \a/\b in {m1/m2,m2/m3,m3/m4,m4/m5}{\draw[arr] (\a) -- (\b);}
+  \end{tikzpicture}}
+  \caption{两层核验}\label{fig:verify}
+\end{figure}
+
+\subsubsection{下游功能}
+
+\paragraph{实验复现清单。}
+对已入库的全文 PDF，逐页取排序后的文本，用正则表达式匹配六类线索：数据集与划分、对比基线、评价指标、超参与算力、开源代码链接、局限与前提。每类最多保留 5 条，每条是命中处所在的句子加页码。结果按论文的文件版本缓存。这是规则匹配，不是模型抽取，没有命中的类别如实显示为 0 条。
+
+\paragraph{投稿前自查。}
+先用规则检查：句子里的数值（百分比、倍数、个百分点、毫秒）没有出现在所引原文中，标为“无依据数据”；出现“全面超越”“必然导致”“完全证明”等措辞，标为“过强因果”。再让模型对照所引原文检查“跨场景外推”和“缺实验条件”。模型给出的改写如果引入了原句没有的数字或引文编号，就被丢弃；模型调用失败时只保留规则检查的结果，并在界面上说明。
+
+\paragraph{组会幻灯片。}
+勾选项目研究记录后生成六页提纲：本周研究进展、方法比较与进展、原文依据、分歧与待证问题、下一步实验、来源索引。每页的正文和演讲备注可以编辑，由浏览器端的 PptxGenJS 生成 PPTX。
+
+\subsection{难点与解决}
+
+\subsubsection{真实论文被用在没有做过实验的场景}
+
+这是 1.2 节那个 6G 案例的问题。最初的核验提示只问“证据是否支持论断的方法和指标”，E02 里确有 LoRA、时延和准确率，所以判为支持。改进有两处：要求核验模型分别写出论断所述场景和证据实际场景，并给出逐字引文；程序再按上一节的规则复核，场景不是 direct 或引文找不到就降级。对同一条历史输入（C03 与 E02）重跑，核验模型返回 \code{insufficient} 和 \code{scope_mismatch}，置信度 0.95，并给出改写建议（表~\ref{tab:scope}）。
+
+这个办法的限制是：硬规则只覆盖网络代际一类条件，其他场景差异依赖核验模型的判断。Run 4 的论断支持率低于 Run 2，其中一部分可能来自更严格的核验，但这两次运行同时更换了主模型、核验模型和核验规则，我们没有把原因拆开验证。
+
+\subsubsection{预印本 DOI 与越界引用编号}
+
+Run 1 的引文元数据有效率只有 77.31\%，其中 T03 为 16.67\%。原因是 OpenAlex 给 arXiv 论文附带的 DOI 前缀是 \code{10.48550/arxiv.}，由 DataCite 注册，Crossref 查不到，真实论文被判为未找到。同一轮里 T04 的报告还出现了证据池里没有的编号 [E16]，平均每题 0.125 个无效编号。我们让核验器直接识别这类 DOI 并校验其中的 arXiv 编号，给 Crossref 查询加重试和回退，并在分析与写作提示里限定允许引用的编号集合、要求论断只写证据里出现过的实体。Run 2 的引文元数据有效率为 100\%，无效编号为 0，T04、T07 的论断支持率分别由 42.86\%、25.00\% 升到 100\%（表~\ref{tab:r1r2}）。需要说明的是，检索来自实时的外部来源，两次运行检索到的论文并不完全相同，这些差异不全是修复带来的。
+
+\begin{table}[H]
+  \centering\small
+  \caption{Run 1 与 Run 2 部分题目对比}\label{tab:r1r2}
+  \input{fig/tables/tab_r1r2.tex}
+\end{table}
+
+\subsubsection{拒答门限}
+
+固定集里 T14（虚构的 8G 量子协议）、T15（虚构的内部基准）和 T16（虚构的药物试验）应当拒答。Run 1 中三题都被回答，原因是检索仍会命中含 IEEE、Quantum 等词的真实论文，全文 PDF 的来源可信度 $E=1.0$，把综合分 $S$ 抬了上去。统计 Run 1 各题的重排相关性，13 道可答题的 $R$ 在 0.8598 到 0.9931 之间，三道不可答题都不超过 0.7368（图~\ref{fig:gate}），于是把单条证据保留线定为 0.45，作答门限定为 0.78。之后 Run 2 拒答判断 15/16 正确（T15 仍被回答），Run 4 为 16/16。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=14cm,y=1cm]
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (1.04,0) node[right,lab]{$R$};
+    \foreach \v in {0,0.2,0.4,0.6,0.8,1.0}{\draw (\v,0) -- (\v,-0.1) node[below,lab]{\v};}
+    \draw[line width=2.2pt] (0.0,1.0) -- (0.7368,1.0);
+    \node[lab,anchor=south] at (0.37,1.1) {T14--T16（应拒答）：$R \le 0.7368$};
+    \draw[line width=2.2pt] (0.8598,0.4) -- (0.9931,0.4);
+    \node[lab,anchor=south] at (0.9265,0.5) {T01--T13：0.8598--0.9931};
+    \draw[dashed] (0.45,-0.1) -- (0.45,1.9) node[above,lab]{保留线 0.45};
+    \draw[dashed] (0.78,-0.1) -- (0.78,1.9) node[above,lab]{作答门限 0.78};
+  \end{tikzpicture}
+  \caption{Run 1 中各题相关性 $R$ 的范围与门限（数值取自评测记录，仅有范围，没有逐题点）}\label{fig:gate}
+\end{figure}
+
+这个门限是在同一批 16 题上定的，没有留出验证集。它只在存在重排分数时使用；\code{laptop} 模式没有重排，用的是 0.30 的备用门限，我们没有单独评测。
+
+\subsubsection{耗时}
+
+在每题 240 s 的预算下，Run 3（27B 稠密主模型加独立核验）有 13 题超时。按节点统计，\code{analyst} 的中位耗时是 73.27 s；换成 122B-A10B 的 Run 4 为 22.90 s，16 题全部完成（图~\ref{fig:stage}）。Run 4 仍有长尾：T12 经过三轮检索，总耗时 224.0 s，接近预算。需要注意，两次运行之间外部检索内容和核验规则也有变化，Run 3 又只统计了实际完成的节点，所以这个对照不能只归因于模型结构。
+
+% =====================================================================
+\section{功能清单}
+
+\begin{table}[H]
+  \centering\small
+  \caption{功能清单}\label{tab:features}
+  \begin{tabularx}{\textwidth}{c>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}}
+    \toprule
+    序号 & 功能 & 说明 & 对应场景 \\
+    \midrule
+    1 & 深度调研 & 输入问题，可先确认子问题；检索 arXiv、OpenAlex 和项目 PDF；设置年份、补搜轮数（0--3）和精读 PDF 篇数（至多 8）；输出带证据编号的报告 & 开题、综述 \\
+    2 & 证据抽屉与原文跳转 & 点击证据编号，看论文题名、全文或摘要、物理页码、节内字符位置、RRF 与重排分、元数据核验状态；全文证据可打开 PDF 对应页 & 回答“这句话出自哪一页” \\
+    3 & 论断核验表 & 每条论断的判定、置信度、依据和改写建议；顶部给出引文元数据有效率和论断支持率 & 组会和答辩前自查 \\
+    4 & 文献库与混合检索 & 按项目上传 PDF，关键词与向量混合检索，结果带页码和耗时分解 & 查找某个数字或定义的原句 \\
+    5 & 实验复现清单 & 按页匹配数据集、基线、指标、超参与算力、代码链接和局限，每类至多 5 条；可导入实验计划 & 复现前核对实验设置 \\
+    6 & 文献比较矩阵 & 多篇论文并列比较，缺失单元格可补搜，可导出 CSV & 选择复现基线 \\
+    7 & 论文写作 & 证据带来源加入草稿；投稿前自查；GB/T 7714—2025、IEEE、BibTeX 引文格式；导出 Word 与 LaTeX & Related Work 写作、格式整理 \\
+    8 & 研究记录与组会 PPTX & 保存摘录、复现计划、证据缺口；勾选后生成六页提纲，编辑后导出 PPTX & 每周组会 \\
+    9 & 历史回放与教程 & 内置一份有证据的报告和一份拒答案例，点击引文不触发后端请求；内置两页教学 PDF & 没有模型时体验流程 \\
+    10 & 旧版工具 & 找论文、论文先修分析、多 PDF 创新点分析、参考文献检查 & 补充工具 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig/shots/home.png}
+  \caption{深度调研首页：问题输入、调研模式、研究范围}\label{fig:ui-home}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/report.png}
+    \caption{报告，证据编号可点击}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/drawer.png}
+    \caption{证据抽屉}
+  \end{subfigure}
+  \caption{调研报告与证据抽屉}\label{fig:ui-report}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/verify.png}
+    \caption{论断与核验表}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/library.png}
+    \caption{文献库混合检索}
+  \end{subfigure}
+  \caption{核验表与文献库}\label{fig:ui-verify}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/repro.png}
+    \caption{实验复现清单}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/slides.png}
+    \caption{组会提纲与 PPTX 导出}
+  \end{subfigure}
+  \caption{复现清单与组会材料（取自演示录屏的画面）}\label{fig:ui-repro}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/writing.png}
+    \caption{论文写作}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/citefmt.png}
+    \caption{引文格式切换（GB/T 7714—2025）}
+  \end{subfigure}
+  \caption{论文写作与引文格式}\label{fig:ui-write}
+\end{figure}
+
+% =====================================================================
+\section{使用说明}
+
+\subsection{运行环境}
+
+浏览器访问运行机器的 \code{http://127.0.0.1:3001}。依赖：Node.js 22 以上、npm、Python 3.12、\code{uv}；Linux 或 macOS，Windows 建议用 WSL2（启动脚本是 Bash）。三种使用方式见表~\ref{tab:env}。
+
+\begin{table}[H]
+  \centering\small
+  \caption{三种使用方式}\label{tab:env}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}}
+    \toprule
+    方式 & 硬件 & 模型与检索 & 实测 \\
+    \midrule
+    历史回放 & 能开浏览器即可 & 不需要模型；读取随前端打包的两份历史任务 & 回放期间业务请求为 0 \\
+    笔记本模式 & 普通笔记本，无需 GPU & 兼容 OpenAI 的 API；SQLite FTS5 关键词检索，可联网检索 arXiv 和 OpenAlex & 冷启动 2.054 s；健康检查返回 \code{sparse} \\
+    私有模式 & 多卡 GPU 服务器 & 本地主模型、核验模型、嵌入与重排；混合检索；外部检索关闭 & 冷启动 2.022 s（不含模型加载）；健康检查返回 \code{hybrid} 与 \code{offline: true} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{使用步骤}
+
+\paragraph{步骤 1：安装并启动。}
+\begin{lstlisting}
+npm ci
+npm --prefix client ci && npm --prefix client run build
+(cd ai_service && uv sync --frozen --python 3.12)
+test -f .env || cp .env.example .env
+
+# 笔记本模式：在 .env 中填写 LLM_API_BASE_URL、LLM_API_KEY、LLM_MODEL
+./scripts/start_profile.sh laptop
+# 私有模式：本地模型已启动
+./scripts/start_profile.sh private
+\end{lstlisting}
+端口被占用时可用 \code{PORT=3101 AI_SERVICE_PORT=8101 ./scripts/start_profile.sh laptop} 另起一个实例。
+
+\paragraph{步骤 2：不注册、不配模型，先看历史任务。}
+在登录页点“看一份有证据的报告”，打开 Self-RAG 与 CRAG 的比较报告；点击报告顶部的 [E02]，应看到“全文·第 3 页”和英文原句；再返回，点“看系统何时拒答”，查看对虚构协议提问时的拒答页（图~\ref{fig:replay}）。
+
+\paragraph{步骤 3：上传 PDF 并检索。}
+注册登录后进入“智能文献库”，新建项目，上传可选中文字的 PDF（也可用仓库自带的 \code{client/public/examples/retrieval-note.pdf}）。输入关键词（例如对教学 PDF 输入 \code{original phrase}）点“混合检索”，点击“打开 PDF 第 X 页”核对原文。展开论文下方的“实验复现清单”，点“导入实验计划卡”。
+
+\paragraph{步骤 4：发起调研。}
+在“深度调研”输入问题，必要时展开“研究范围”设置年份、补搜轮数和精读 PDF 篇数；点“先确认子问题”修改拆解结果，或直接“开始调研”。完成后点证据编号查看原文，在“文献矩阵”和“论断与核验表”中查看比较结果和核验判定。
+
+\paragraph{步骤 5：写作与汇报。}
+在证据卡片上点“加入写作草稿”，到“论文写作”运行“投稿前自查”，在“参考文献格式与复制”中切换格式或导出 Word、LaTeX。回到文献库的“项目研究记录”，勾选记录，生成六页提纲，编辑后下载 PPTX。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/login.png}
+    \caption{登录页的历史回放入口}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/evidence_modal.png}
+    \caption{点击 [E02] 查看原文页}
+  \end{subfigure}
+  \caption{免配置的历史回放（取自演示录屏的画面）}\label{fig:replay}
+\end{figure}
+
+% =====================================================================
+\section{实际效果}
+
+\subsection{评测设置}
+
+固定评测集 \code{benchmark_v1.json}（SHA-256 以 \code{90b1eb3b} 开头）共 16 题：对比 4、查找 4、指标核查 3、观点分歧 2，以及 3 道应当拒答的题（T14--T16，题目涉及不存在的协议、基准和药物）。我们跑了 7 组配置，每组 16 题（共 112 次运行），配置见表~\ref{tab:cfg}。每题超时 240 s；R3、R4 并发为 1。
+
+\begin{table}[H]
+  \centering\small
+  \caption{七组配置（归档目录在 \code{docs/competition-evidence/eval\_runs/}）}\label{tab:cfg}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.6cm}}
+    \toprule
+    组别 & 流程 & 主模型 / 核验模型 & 归档编号 \\
+    \midrule
+    B0 & 直接回答，不检索；是否拒答由输出中的关键词判断 & Qwen3-30B-A3B / -- & 20261129-122049 \\
+    B2 & 快速模式：只用摘要级证据，不读 PDF，不补搜 & Qwen3-30B-A3B / 同主模型 & 20261129-122235 \\
+    无反思补搜 & 深度模式，读至多 3 篇 PDF，不补搜 & Qwen3-30B-A3B / 同主模型 & 20261129-130515 \\
+    Run 1 & 深度模式，至多 3 篇 PDF，补搜至多 2 轮 & Qwen3-30B-A3B / 同主模型 & 20261129-123029 \\
+    Run 2 & 同 Run 1，修复 DOI 识别、编号约束与拒答门限后 & Qwen3-30B-A3B / 同主模型 & 20261129-124921 \\
+    Run 3 & 同 Run 2 & Qwen3.5-27B / Qwen3-30B-A3B & 20261130-065147 \\
+    Run 4 & 同 Run 2 & Qwen3.5-122B-A10B / Qwen3-30B-A3B & 20261130-152925 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+指标按程序中的定义计算。引文元数据有效率是通过第一层核验的被引论文占被引论文的比例；论断支持率是判为 \code{supported} 的论断占论断总数的比例；覆盖率是 \code{judge} 节点算出的 $C$，即有证据支撑的子问题占比，是工作流自己的统计量，不是人工或独立裁判的评分；拒答判断正确数是“可答题作答、不可答题拒答”的题数。引文有效率、论断支持率和覆盖率只在“未失败且未拒答”的题上取平均，表中 $n$ 是这类题的数量。B0 不检索，评测程序把它的这三项固定记为 0、0、0.5，所以表中不列。
+
+\subsection{固定基准的结果}
+
+\begin{table}[H]
+  \centering\small
+  \caption{固定 16 题基准结果}\label{tab:eval}
+  {\setlength{\tabcolsep}{4.5pt}\input{fig/tables/tab_eval.tex}}\par\vspace{2pt}
+  {\footnotesize $^{*}$Run 3 有 13 题超时，这三项只由唯一作答且未拒答的 T16 得出，不代表整组。}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[barstyle, width=\textwidth, height=6.4cm, bar width=5.5pt, ymax=118,
+      ytick={0,20,40,60,80,100}, ylabel={\%}, xtick={0,1,2,3,4,5,6},
+      xticklabels={{B0},{B2},{无反思补搜},{Run 1},{Run 2},{Run 3},{Run 4}},
+      legend style={at={(0.5,-0.14)},anchor=north,legend columns=4}]
+      \addplot[draw=black, fill=black!85] table[x expr=\coordindex,y=citation] {fig/data/eval_summary.csv};
+      \addplot[draw=black, fill=black!55] table[x expr=\coordindex,y=support] {fig/data/eval_summary.csv};
+      \addplot[draw=black, fill=black!25] table[x expr=\coordindex,y=coverage] {fig/data/eval_summary.csv};
+      \addplot[draw=black, fill=white] table[x expr=\coordindex,y=abstain] {fig/data/eval_summary.csv};
+      \legend{引文有效率,论断支持率,覆盖率,拒答判断正确率}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{与表~\ref{tab:eval} 同一数据。B0 的三项无实测值，Run 3 的三项只来自 1 题}\label{fig:eval}
+\end{figure}
+
+表~\ref{tab:delta} 给出相邻配置之间的差值（百分点；耗时为 P50 的秒数差）。
+
+\begin{table}[H]
+  \centering\small
+  \caption{配置之间的差值}\label{tab:delta}
+  \input{fig/tables/tab_delta.tex}
+\end{table}
+
+从这些数据可以得到几点判断。
+
+\begin{itemize}
+  \item 相对 B2（快速模式，只用摘要），Run 2 的引文元数据有效率提高 11.73 个百分点，但论断支持率低 1.21、覆盖率低 3.85、拒答判断少对一题，P50 耗时多 59.8 s。完整流程的优势主要在于证据来自全文并带页码，在这些汇总指标上并没有全面超过快速模式。
+  \item 相对没有补搜的版本，Run 2 的覆盖率高 5.77 个百分点、拒答判断多对一题，论断支持率低 4.54 个百分点。图~\ref{fig:cov} 给出 T01--T12 的逐题覆盖率；T13 在无补搜时被判为证据不足而拒答，补搜之后作答。
+  \item Run 1 到 Run 2，引文有效率与论断支持率分别提高 22.69 和 18.14 个百分点，覆盖率下降 10.63 个百分点。这里 $n$ 由 16 变为 14：Run 1 回答了全部三道不可答题，覆盖率是在这 16 题上取的平均。
+  \item Run 2 到 Run 4，论断支持率下降 18.47 个百分点，拒答判断全部正确。这两次运行的主模型、核验模型和核验规则都不同，结论不能归于单一因素。
+  \item 以项目自定的发布门禁衡量（论断支持率 90\%、覆盖率 88\%），Run 4 的支持率、覆盖率和 P95 耗时三项没有达标；其中 T01 和 T05 的论断支持率为 0（表~\ref{tab:run4}）。
+  \item 每个配置只跑了一次，检索来自实时的外部来源，没有重复试验，也没有做显著性检验。
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[barstyle, width=\textwidth, height=5.4cm, bar width=6pt, ymax=118,
+      ytick={0,25,50,75,100}, ylabel={覆盖率（\%）}, xtick={0,1,2,3,4,5,6,7,8,9,10,11},
+      xticklabels from table={fig/data/cov_nr_r2.csv}{task},
+      legend style={at={(0.5,-0.16)},anchor=north,legend columns=2}]
+      \addplot[draw=black, fill=black!30] table[x expr=\coordindex,y=nr] {fig/data/cov_nr_r2.csv};
+      \addplot[draw=black, fill=black!80] table[x expr=\coordindex,y=r2] {fig/data/cov_nr_r2.csv};
+      \legend{无反思补搜,Run 2}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{无补搜与 Run 2 在 T01--T12 上的覆盖率（两组都作答的题）}\label{fig:cov}
+\end{figure}
+
+\begin{table}[H]
+  \centering\footnotesize
+  \caption{Run 4 逐题结果}\label{tab:run4}
+  {\setlength{\tabcolsep}{4pt}\input{fig/tables/tab_run4.tex}}
+\end{table}
+
+\subsection{案例}
+
+\paragraph{跨场景误引。}
+表~\ref{tab:scope} 是 1.2 节案例的原始记录。同一条论断、同一段证据，在改进后的核验流程下由 \code{supported} 变为 \code{insufficient}。
+
+\begin{table}[H]
+  \centering\small
+  \caption{C03 与 E02 的两次判定}\label{tab:scope}
+  \begin{tabularx}{\textwidth}{lX}
+    \toprule
+    论断 C03 & In 6G network intelligent operations, self-adaptive RAG systems achieve a trade-off between real-time latency and accuracy through LoRA adaptation, where different LoRA configurations on Llama-3 models are evaluated on groundedness and correctness. \\
+    证据 E02 摘要 & We study quality-latency-resource trade-offs in a documentation-grounded RAG system that uses LoRA of the generator. We build a manually verified benchmark of 5,144 question-answer pairs over the official Kubernetes documentation \dots \\
+    历史判定 & \code{supported} \\
+    重跑判定 & \code{insufficient}，\code{scope_mismatch}，置信度 0.95；核验模型 Qwen3-30B-A3B-Instruct-2507 \\
+    改写建议 & 该引文报告的是其他场景中的实验，目标网络场景的效果仍需单独验证。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig/shots/scope_job.png}
+  \caption{历史任务 \code{job_138054045936} 在工作台中的回放：左侧为充分度，右侧为 E02 的原文摘录（摘要级证据）}\label{fig:scope-job}
+\end{figure}
+
+\paragraph{作答与拒答。}
+图~\ref{fig:pair} 左为 Self-RAG 与 CRAG 比较的历史任务：13 条候选证据，历史核验中 10 条论断全部被判为支持，引文元数据有效率 100\%。右为对“2029 年 IEEE 8G 量子香蕉协议吞吐量”的提问：检索到两条候选证据，任务以 \code{insufficient\_relevance} 结束，页面给出已尝试的检索式、记录下的最高相关性 $R=0.30$ 与 $S=0.76$，以及检索期间 OpenAlex 返回 HTTP 429 的诊断。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/positive.png}
+    \caption{作答}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \includegraphics[width=\textwidth]{fig/shots/abstain.png}
+    \caption{拒答}
+  \end{subfigure}
+  \caption{两份历史任务的回放}\label{fig:pair}
+\end{figure}
+
+\subsection{工程测试}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[barstyle, width=\textwidth, height=5.2cm, bar width=6pt, enlarge x limits=0.18, ymax=90,
+        ylabel={中位耗时 (s)}, xtick={0,1,2,3}, xticklabels={规划,检索,分析,核验},
+        nodes near coords,
+        every node near coord/.append style={font=\tiny, inner sep=1pt, yshift=1pt, /pgf/number format/.cd, fixed, precision=1},
+        point meta=y,
+        legend style={at={(0.5,-0.18)},anchor=north,legend columns=2}]
+        \addplot[draw=black, fill=black!30] coordinates {(0,8.52) (1,11.01) (2,73.27) (3,9.36)};
+        \addplot[draw=black, fill=black!80] coordinates {(0,2.49) (1,19.89) (2,22.90) (3,6.43)};
+        \legend{Run 3（27B）,Run 4（122B-A10B）}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{节点中位耗时}\label{fig:stage}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[width=\textwidth, height=5.2cm, ymajorgrids, grid style={gray!30},
+        xlabel={采样序号（约 12 s 一次）}, ylabel={显存 (GiB)}, ymin=0, ymax=80,
+        tick label style={font=\small}, label style={font=\small},
+        legend style={font=\scriptsize, at={(0.03,0.35)}, anchor=west, draw=none}]
+        \addplot[black, thick] table[x expr=\coordindex, y expr=\thisrow{gpu1_mib}/1024] {fig/data/gpu.csv};
+        \addplot[black!50, thick, dashed] table[x expr=\coordindex, y expr=\thisrow{gpu0_mib}/1024] {fig/data/gpu.csv};
+        \legend{GPU 1,GPU 0}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{连续运行期间的显存}\label{fig:gpu}
+  \end{subfigure}
+  \caption{耗时与显存。(a) 来自评测归档的节点追踪，Run 3 只统计了实际完成的节点；(b) 共 279 个采样，末尾的下降对应主模型进程退出}\label{fig:perf}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small
+  \caption{其他工程测试}\label{tab:eng}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X}
+    \toprule
+    项目 & 条件 & 结果 \\
+    \midrule
+    大体积 PDF & 一份 125 页、7.22 MB 的论文，切成 2,239 个切片 & 入库 42.469 s；入库后 5 次混合检索耗时 0.989、0.652、0.645、0.652、0.635 s（P50 0.652 s） \\
+    并发任务 & 3 个调研任务同时使用同一个科研库，均调用独立核验模型 & 分别耗时 60.621、68.744、62.705 s，节点追踪均无错误 \\
+    连续运行 & 固定集与扩展集连跑，共 279 个资源采样 & GPU 0 显存峰值 69,188 MiB，GPU 1 为 70,890 MiB；北京时间 12 月 1 日 00:26:46 之后主模型进程退出，原因没有独立记录，连续可用性的门禁未通过，受影响的测试恢复后重跑 \\
+    故障注入 & 扫描件、Crossref 504、核验模型超时 & 扫描件提示需要 OCR；504 记为 \code{network_error}；核验超时标为降级和未核验 \\
+    界面 & 390、768、1024、1440 px 四档视口 & 五个页面可用；390 px 无整页横向溢出；断网后提示，恢复后凭 Last-Event-ID 续接 \\
+    幻灯片 & 隔离项目中选三条记录生成 PPTX & 六页、六组备注；用 LibreOffice 转换得到六页 PDF \\
+    自动化测试 & 后端测试，Ruff，前端构建 & 44 项后端测试通过，Ruff 与构建通过 \\
+    扩展测试 & 24 题跨学科题集 & 18 题生成报告，拒答判断 6/24 正确；引文有效率 100\%，论断支持率 50\%。其中 X22--X24 的模型调用出现连接错误，补跑 3 题中 2 题正常完成，X23 再次触及 240 s 预算 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{创新点与应用价值}
+
+\subsection{与常见做法的不同之处}
+
+\paragraph{核验引文所属的实验场景，而不只核验引文是否存在。}
+多数文献问答工具在生成后只检查 DOI 能否查到，或者比较生成句与检索片段的向量相似度。本作品把核验拆成两层：第一层单独处理 \code{10.48550/arxiv.*} 预印本 DOI、Crossref 查询重试和标题年份回退，避免真实预印本被当成错引；第二层要求核验模型同时写出“论断声称的场景”和“证据实际的实验场景”，并从证据中逐字摘出依据句，再由程序核对该句是否确实出现在证据原文里。这样既能拦住引用不存在编号的句子，也能把 6G 案例这类“论文真实、数字无误，但实验其实做在 Kubernetes 文档上”的论断降为 \code{insufficient}，并附上保守改写建议。目前硬规则只覆盖网络代际条件，其余场景差异仍靠核验模型判断（见 7.1 节）。
+
+\paragraph{页码与节内字符位置在后续产物中一直保留。}
+文献入库时，每个子块都记录物理页码、节名、节内字符起止位置和文件哈希，同时标明证据来自全文还是摘要。后续四个环节共用这组定位字段：调研报告中点击 [E02] 可打开 PDF 对应页；实验复现清单按页给出数据集、基线和超参原句；写作草稿做投稿前自查时，程序直接拿草稿中的数值去比对所引片段的原文；组会 PPTX 的第六页自动汇总本页引用的来源索引。材料从检索走到写作和组会时，不需要重新翻找原 PDF。
+
+\paragraph{证据不够时按门限拒答，并把“无文献”与“接口异常”分开显示。}
+\code{judge} 节点综合前 5 条重排均值 $R$、子问题覆盖率 $C$、来源可信度 $E$ 和补搜预算作决定，避免因为命中几篇含相同专业词汇的全文 PDF（$E=1.0$）就在虚构题目上强行作答。拒答页同时列出已尝试的英文检索式、最高 $R$ 与 $S$，以及检索期间是否遇到 OpenAlex HTTP 429 等上游错误，方便使用者判断是题目本身没有公开文献，还是外部接口限流导致没拉到材料。固定 16 题上 Run 4 的作答与拒答判断为 16/16，但门限是在这批题上标定的，24 题跨学科扩展集上只有 6/24 正确。
+
+\paragraph{单机双库隔离，同一套界面兼容无 GPU 笔记本与离线内网。}
+账号会话库（\code{app.db}）和科研库（\code{research_v2.db}）分别由 Node 与 Python 进程独占写入，省去了外部向量数据库和容器依赖。\code{laptop} 模式只用 SQLite FTS5 和远程兼容 API，普通笔记本就能跑；\code{private} 模式强制检查所有模型地址均为本机回环地址并关闭外网检索，适合处理未发表初稿；未配置任何模型时，前端还能直接回放内置的两份历史任务。
+
+表~\ref{tab:cap} 把以上能力与评测里的三种流程对应起来。
+
+\begin{table}[H]
+  \centering\small
+  \caption{三种流程具备的能力}\label{tab:cap}
+  \begin{tabular}{lccc}
+    \toprule
+    能力 & B0 & B2 & 完整流程 \\
+    \midrule
+    检索外部文献 & 否 & 是 & 是 \\
+    全文入库与页码 & 否 & 否（摘要级） & 是 \\
+    反思补搜 & 否 & 否 & 是 \\
+    元数据与论断核验 & 否 & 是 & 是 \\
+    相关性不足时拒答 & 按输出关键词判断 & 是 & 是 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{应用价值}
+
+目前没有真人计时和量表数据，下面只按实际做出来的功能说明用途与适用边界，不报告节省时间的比例（表~\ref{tab:val}）。
+
+\begin{table}[H]
+  \centering\small
+  \caption{不同使用者的具体用途与适用边界}\label{tab:val}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}}
+    \toprule
+    使用者 & 对应功能 & 解决的具体问题 & 当前适用边界 \\
+    \midrule
+    本科生 & 历史回放、教学样本 PDF、证据抽屉跳页、国标引文导出 & 初读英文文献时能从中文综述句直接跳回原文页核对；参考文献格式由 CSL 样式库生成，减少手改格式出错 & 扫描版教材或老论文需先做外部 OCR \\
+    研究生 & 深度调研、文献矩阵、实验复现清单、投稿前自查、组会 PPTX & 选基线时并列查看多篇论文的数据集与指标；写初稿时筛查没有原文出处的百分比或倍数；勾选本周记录即可生成带备注的六页组会初稿 & 复现清单基于正则匹配，非标准表述仍需人工通读实验章节 \\
+    课题组 & 私有模式、多账号隔离、项目级文献与研究记录归档 & 审阅未公开初稿时关闭外网调用，PDF 与推理留在实验室内网；不同成员的文献、摘录和待查问题按账号与项目隔离保存 & 本地多模型部署需要多卡显存资源 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{不足与后续计划}
+
+\subsection{不足}
+
+\begin{enumerate}
+  \item 核验结果与耗时。Run 4 的论断支持率为 73.91\%，低于自定的 90\% 门禁，T01 和 T05 为 0；P95 耗时 224.0 s。每个配置只跑了一次，没有重复试验和置信区间。
+  \item 拒答的泛化。门限在固定集上标定，没有留出验证集；笔记本模式用的备用门限没有评测；24 题扩展集上拒答判断只有 6/24 正确。
+  \item 核验的覆盖面。硬规则只处理网络代际，其余依赖核验模型；没有做独立模型与同一模型核验的对照实验，也没有人工标注来评估核验本身的准确率。
+  \item PDF 解析。页眉页脚没有剔除；扫描件需要外部 OCR；表格按文本流处理；实验复现清单是正则匹配，其召回和精度没有评测。
+  \item 真人使用。对照试用的参与者为 0 人，缺少用户反馈。
+\end{enumerate}
+
+\subsection{后续计划}
+
+\begin{table}[H]
+  \centering\small
+  \caption{后续计划}\label{tab:plan}
+  \begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+    \toprule
+    阶段 & 内容 & 对应不足 \\
+    \midrule
+    近期 & 逐条复核 Run 4 中支持率低的题（T01、T05），区分是检索缺证据、写作越界还是核验过严；增加页眉页脚过滤；同一配置重复运行并报告波动 & 1、4 \\
+    中期 & 组织 5--8 名同学执行已准备的对照任务，记录原页查找成功率、耗时和 SUS；在笔记本模式下单独评测拒答门限；扩大跨学科题集并留出验证部分 & 2、5 \\
+    之后 & 对核验结果做人工标注，比较同一模型与独立模型核验；接入扫描件 OCR；评测复现清单的召回与精度 & 3、4 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\end{document}
+
